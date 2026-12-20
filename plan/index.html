@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أكزان: أعلى وأفضل استخدام وخطة التطوير</title>
+<meta name="claude:search" content="A private Arabic planning page for a Riyadh land owner: a highest-and-best-use table that tests apartments, villas, offices, mixed use and warehouses on each plot, and a five-year quarterly cash flow plan for building the plots with the least starting capital. Sliders set how many units to keep, off-plan sales and bank finance; a chart, a phasing timeline and a cash flow table update as you change them. Also called a development feasibility model or HBU analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08101f);--ink:light-dark(#0d1526,#e8ecf3);--soft:light-dark(#4a5568,#a7b2c6);--line:light-dark(#e2e6ee,#1e2b47);--panel:light-dark(#f4f6fa,#0d1830);--navy:light-dark(#061432,#040b1a);--gold:light-dark(#86661f,#d1b06a);--in:light-dark(#b8882f,#b48a32);--out:light-dark(#2f5aa8,#6f93d8);--tint:light-dark(#dfe7f6,#1b2b4d);--warm:light-dark(#f6efdf,#2a2414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;line-height:1.2;margin:0;font-weight:600}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+bdi{unicode-bidi:isolate}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--in);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;padding:26px 0 30px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand b{font:700 24px Alexandria,sans-serif;letter-spacing:0}.brand b span{color:#c9a95c}
+.priv{background:#b89c5d;color:#0d1526;font-size:14px;font-weight:600;border-radius:3px;padding:2px 10px}
+header h1{font-size:clamp(28px,4.2vw,46px);line-height:1.12;margin:22px 0 10px;max-width:24ch}
+header p{color:#c9d2e4;max-width:70ch;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:#22345e;margin-top:24px;border:1px solid #22345e}
+.kpis div{background:var(--navy);padding:14px 16px}.kpis b{display:block;font:600 clamp(22px,2.6vw,30px)/1.2 Alexandria,sans-serif}.kpis b.gold{color:#d8b96f}.kpis span{color:#b5c0d6;font-size:14px}
+nav.scroll{display:flex;gap:6px;margin-top:20px;white-space:nowrap}nav a{color:#fff;text-decoration:none;border:1px solid #2c4170;border-radius:999px;padding:6px 14px;font-size:15px}nav a:hover{border-color:#c9a95c}
+</style>
+<header>
+  <div class="wrap">
+    <div class="brand"><b>أكز<span>ا</span>ن</b><span class="priv">نسخة خاصة، لا تُنشر</span></div>
+    <h1 id="title">خطة بناء أراضي أكزان خلال 5 سنوات بأقل رأس مال</h1>
+    <p id="lede">أعلى وأفضل استخدام لكل أرض، ثم تدفقات نقدية ربع سنوية تبدأ في يناير 2027. غيّر نسبة ما تحتفظ به أو التمويل، وتتحدث الخطة.</p>
+    <div class="kpis" id="kpis"></div>
+    <nav class="scroll" aria-label="أقسام الصفحة"><a href="#plan">الخطة والتدفقات</a><a href="#keep-s">كم تحتفظ</a><a href="#phases">المراحل</a><a href="#flows">جدول التدفقات</a><a href="#hbu">أعلى وأفضل استخدام</a><a href="#assume">الافتراضات</a></nav>
+  </div>
+</header>
+
+<style>
+#plan{padding:30px 0 10px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 22px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.ctl label{display:grid;gap:4px;font-size:15px;color:var(--soft)}.ctl label b{color:var(--ink);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--in);height:44px}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;font-weight:500}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.say{font-size:17px;margin:22px 0 6px;max-width:78ch}.say b{color:var(--gold)}
+.chartbox{position:relative;margin-top:10px}#chart{display:block;width:100%;height:340px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-inline-end:6px;vertical-align:middle}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13.5px;box-shadow:0 4px 18px rgba(0,0,0,.12);min-width:190px;display:none;z-index:2}
+.tip b{display:block;font-size:14px}.tip div{display:flex;justify-content:space-between;gap:14px}
+.warn{color:light-dark(#9a3412,#fdba74);font-weight:500}
+</style>
+<section id="plan" class="wrap" aria-labelledby="planh">
+  <h2 id="planh" style="font-size:clamp(24px,3vw,32px);margin-bottom:14px">الخطة والتدفقات النقدية</h2>
+  <div class="ctl">
+    <div><span style="font-size:15px;color:var(--soft)">مدة إنهاء البناء</span><div class="seg" id="years"><button data-y="3">3 سنوات</button><button data-y="4">4 سنوات</button><button data-y="5">5 سنوات</button></div></div>
+    <label>نحتفظ من كل مشروع بـ <b id="keepOut"></b><input type="range" id="keep" min="0" max="70" step="5"></label>
+    <label>المباع على الخارطة من الوحدات السكنية <b id="opOut"></b><input type="range" id="offplan" min="0" max="100" step="10"></label>
+    <label>يدفعه مشتري الخارطة أثناء البناء <b id="payOut"></b><input type="range" id="opPay" min="0" max="90" step="10"></label>
+    <label>تمويل البنك من تكلفة البناء <b id="ltcOut"></b><input type="range" id="ltc" min="0" max="70" step="5"></label>
+    <label>فائدة القرض السنوية <b id="rateOut"></b><input type="range" id="rate" min="4" max="12" step="0.5"></label>
+    <div class="btns"><button class="btn" id="opt">رتّب المراحل بأقل رأس مال</button><button class="btn ghost" id="reset">إعادة الضبط</button></div>
+  </div>
+  <p class="say" id="say"></p>
+  <div class="chartbox"><svg id="chart" role="img" aria-label="التدفق النقدي الربع سنوي والرصيد التراكمي"></svg><div class="tip" id="tip"></div></div>
+  <div class="legend"><span><i style="background:var(--in)"></i>صافي داخل في الربع</span><span><i style="background:var(--out)"></i>صافي خارج في الربع</span><span><i style="background:var(--ink);height:3px"></i>الرصيد التراكمي (أدنى نقطة = أقل رأس مال تحتاجه)</span><span>بالمليون ريال</span></div>
+</section>
+
+<style>
+#keep-s{padding:34px 0 10px}
+.curve{display:grid;gap:8px;margin-top:14px;max-width:820px}
+.curve button{display:grid;grid-template-columns:7.5em minmax(0,1fr) 7em;align-items:center;gap:12px;background:none;border:0;padding:4px 0;cursor:pointer;text-align:start;min-height:36px}
+.curve .bar{height:22px;background:var(--tint);border-radius:0 4px 4px 0;position:relative}.curve .bar i{position:absolute;inset-inline-start:0;top:0;bottom:0;background:var(--out);border-radius:4px}
+.curve button[aria-pressed=true] .bar i{background:var(--in)}.curve button[aria-pressed=true] span{font-weight:600}
+.curve em{font-style:normal;color:var(--soft);font-size:14px}
+</style>
+<section id="keep-s" class="wrap" aria-labelledby="keeph">
+  <h2 id="keeph" style="font-size:clamp(22px,2.6vw,28px)">كم تحتفظ، وكم تحتاج أن تبدأ به</h2>
+  <p class="say" id="curveSay" style="margin-top:8px">كلما احتفظت بوحدات أكثر قلّ ما تبيعه لتمويل البناء، فيرتفع رأس المال المطلوب. اضغط على نسبة لتطبيقها.</p>
+  <div class="curve" id="curve"><em>يحسب…</em></div>
+</section>
+
+<style>
+#phases{padding:34px 0 10px}
+.g{border-top:1px solid var(--line);margin-top:14px}
+.gr{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.gr.off{opacity:.55}
+.gname b{display:block;font-weight:600}.gname small{color:var(--soft);font-size:13.5px}
+.gctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center}
+.gctl select,.gctl input[type=number]{min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 8px;font-size:15px}
+.gctl input[type=number]{width:5.5em}.gctl label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}
+.gctl input[type=checkbox]{width:20px;height:20px;accent-color:var(--in)}
+.tl{direction:ltr;display:grid;height:30px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--n) - 1px),var(--line) calc(100%/var(--n) - 1px) calc(100%/var(--n)));border-radius:4px;position:relative}
+.tl i{grid-row:1;height:22px;align-self:center;border-radius:3px}
+.tl .pre{background:var(--tint)}.tl .bld{background:var(--out)}.tl .sel{background:var(--in)}.tl .rnt{height:6px;background:var(--in);opacity:.45}
+.tl .hz{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.5}
+.gnum{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:6px}.gnum b{color:var(--ink);font-weight:600}
+.axis{direction:ltr;display:grid;font-size:12.5px;color:var(--soft);margin-right:calc(min(330px,100%) + 14px)}
+.mix{display:inline-flex;height:10px;width:90px;border-radius:2px;overflow:hidden;vertical-align:middle;background:var(--tint);gap:2px}.mix i{background:var(--in)}.mix u{background:var(--out)}
+@media(max-width:760px){.gr{grid-template-columns:minmax(0,1fr)}.axis{margin-right:0}}
+</style>
+<section id="phases" class="wrap" aria-labelledby="phh">
+  <h2 id="phh" style="font-size:clamp(22px,2.6vw,28px)">المراحل: متى يبدأ كل مشروع، وكم نبيع منه وكم نحتفظ</h2>
+  <p class="say" style="margin-top:8px">لكل أرض: الاستخدام (الافتراضي هو أعلى وأفضل استخدام)، وربع البدء، ونسبة ما تحتفظ به. تغيير ربع البدء يدويًا يوقف الترتيب التلقائي إلى أن تضغط «رتّب المراحل بأقل رأس مال».</p>
+  <div class="legend"><span><i style="background:var(--tint)"></i>تصميم ورخصة</span><span><i style="background:var(--out)"></i>بناء</span><span><i style="background:var(--in)"></i>تسليم وبيع</span><span><i style="background:var(--in);opacity:.45;height:5px"></i>إيجار ما نحتفظ به</span><span><i style="background:var(--ink);opacity:.5;width:3px"></i>نهاية مدة البناء</span></div>
+  <div class="axis" id="axis"></div>
+  <div class="g" id="gantt"></div>
+</section>
+
+<style>
+#flows{padding:34px 0 10px}
+.cf{border-collapse:collapse;font-size:14px;white-space:nowrap;width:100%}
+.cf th,.cf td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:end}.cf th:first-child,.cf td:first-child{text-align:start;position:sticky;inset-inline-start:0;background:var(--bg)}
+.cf thead th{color:var(--soft);font-weight:500}.cf tr.sum td{font-weight:600}.cf td.n{color:light-dark(#9a3412,#fdba74)}
+.cf td.low{background:var(--warm)}
+</style>
+<section id="flows" class="wrap" aria-labelledby="cfh">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap"><h2 id="cfh" style="font-size:clamp(22px,2.6vw,28px)">جدول التدفقات النقدية الربع سنوي (مليون ريال)</h2><button class="btn ghost" id="copy">نسخ الجدول</button></div>
+  <div class="scroll" style="margin-top:14px"><table class="cf" id="cf"></table></div>
+</section>
+
+<style>
+#hbu{padding:40px 0 10px}
+.hb{border-collapse:collapse;width:100%;font-size:14.5px;min-width:960px}
+.hb th,.hb td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.hb thead th{background:var(--navy);color:#fff;font-weight:500}
+.hb td.u label{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft);margin-top:3px}.hb td.u input{width:18px;height:18px;accent-color:var(--in)}
+.hb td.best{background:var(--warm);font-weight:600}.hb td.no{color:var(--soft)}.hb .v{font-size:15.5px}
+.hb small{display:block;color:var(--soft);font-size:12.5px;font-weight:400}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.tests div{border-inline-start:3px solid var(--in);padding:4px 12px}.tests b{display:block}.tests span{color:var(--soft);font-size:14.5px}
+</style>
+<section id="hbu" class="wrap" aria-labelledby="hbh">
+  <h2 id="hbh" style="font-size:clamp(24px,3vw,32px)">أعلى وأفضل استخدام لكل أرض</h2>
+  <p class="say" id="hbSay" style="margin-top:8px"></p>
+  <div class="tests">
+    <div><b>1. مسموح نظامًا</b><span>الاستخدامات المسموحة مستنتجة من عامل البناء (لم تصلنا اشتراطات الأمانة). غيّرها من المربعات في الجدول.</span></div>
+    <div><b>2. ممكن فعليًا</b><span>مساحة البناء = المساحة × عامل البناء، والفلل 3 أدوار كحد أعلى، و25% من الأراضي الكبيرة للشوارع.</span></div>
+    <div><b>3. مجدٍ ماليًا</b><span>قيمة الأرض المتبقية موجبة: قيمة المشروع ÷ (1 + هامش المطوّر) − تكلفة البناء.</span></div>
+    <div><b>4. الأعلى إنتاجية</b><span>الاستخدام صاحب أعلى قيمة متبقية، ثم نقارنها بالقيمة السوقية للأرض: إن كانت أقل فالأرض أعلى قيمة من تطويرها الآن.</span></div>
+  </div>
+  <div class="scroll"><table class="hb" id="hb"></table></div>
+  <p style="color:var(--soft);font-size:14px">الأرقام: قيمة الأرض المتبقية لكل استخدام بالمليون ريال. الخلية الذهبية هي أعلى وأفضل استخدام. ✕ غير مسموح.</p>
+</section>
+
+<style>
+#assume{padding:40px 0 50px}
+details{border:1px solid var(--line);border-radius:10px;padding:0 16px;margin-top:12px}summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}
+.as{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 18px;padding-bottom:16px}
+.as label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14.5px;color:var(--soft)}
+.as input,.dt input{width:6.5em;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 8px;font-size:16px;text-align:end}
+.dt{border-collapse:collapse;font-size:14.5px;margin-bottom:16px}.dt th,.dt td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:start}
+.src{color:var(--soft);font-size:14.5px;display:grid;gap:6px;padding-inline-start:20px}.src a{color:var(--gold)}
+footer{background:var(--navy);color:#b5c0d6;font-size:14px;padding:22px 0}
+</style>
+<section id="assume" class="wrap" aria-labelledby="ash">
+  <h2 id="ash" style="font-size:clamp(22px,2.6vw,28px)">الافتراضات والمصادر</h2>
+  <p class="say" style="margin-top:8px">كل رقم هنا قابل للتعديل، وتتحدث الصفحة فورًا. ضع أرقام مهندس المشتريات وعروض المقاولين والمقيّم المعتمد مكانها.</p>
+  <details open><summary>التكاليف والأسعار والعوائد</summary><div class="as" id="as"></div></details>
+  <details><summary>أسعار الأحياء</summary><div class="scroll"><table class="dt" id="dt"></table></div></details>
+  <details><summary>المصادر وطريقة الحساب</summary><ul class="src">
+    <li>قيمة الأرض السوقية: متوسط صفقات الحي 2026 من <a href="https://raghdan.sa/ar/market/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/">رغدان</a> (أراضٍ ومبانٍ معًا، وتتغير بسرعة: المربع مثلًا 4,744 كوسيط سكني في آخر 12 شهرًا).</li>
+    <li>سعر الشقق: متوسط الرياض 6,245 ريال للمتر والفلل 5,640 لعام 2025، وجنوب الرياض 3,200–5,500، والنرجس 6,200–8,500، من <a href="https://www.bayut.sa/blog/en/market-intelligence/riyadh-real-estate-prices-q1-2026-trends-yields-best-districts/">بيوت</a>. لا توجد أسعار منشورة لكل حي من أحيائنا، فهي تقدير.</li>
+    <li>إيجار المكاتب: الفئة B في الرياض تجاوزت 1,500 ريال للمتر سنويًا في 2025 (<a href="https://content.knightfrank.com/research/2931/documents/en/saudi-arabia-commercial-market-overview-spring-2025-12233.pdf">نايت فرانك</a>)، والفئة A بين 2,465 و2,860 في 2026 (<a href="https://www.savills.co.uk/insight-and-opinion/savills-news/396702/riyadh-office-rents-stabilise-as-grade-a-occupancy-holds-at-98-">سافيلز</a>). أحياؤنا خارج محاور الأعمال، فقدّرنا أقل.</li>
+    <li>إيجار المستودعات: متوسط الرياض نحو 208 ريال للمتر سنويًا (<a href="https://www.arabnews.pk/node/2598878/business-economy">نايت فرانك عبر عرب نيوز</a>).</li>
+    <li>تكلفة البناء: تسليم المفتاح 1,200–3,500 ريال للمتر في 2026 حسب الجودة (<a href="https://www.bayut.sa/blog/تحليلات-السوق-السعودي/تكاليف-البناء-السعودية/">بيوت</a>). المكاتب والمستودعات تقدير.</li>
+    <li>إيجار الشقق 4% من السعر سنويًا: متوسط العقود المسجلة 30,742 ريال لشقة نحو 125 م² (<a href="https://www.bayut.sa/blog/en/saudi-market-insights/riyadh-neighborhoods-with-the-highest-average-rental-prices/">بيوت</a>).</li>
+    <li>التدفقات: 10% من التكلفة في ربعي التصميم والرخصة و90% بالتساوي أثناء البناء. البيع على الخارطة للوحدات السكنية فقط (يحتاج ترخيص وافي وحساب ضمان، ويُصرف للمطوّر حسب الإنجاز)، ويُستلم الباقي عند التسليم، وتُباع بقية الوحدات في الربعين بعد التسليم. البنك يموّل نسبة مما لا يغطيه مال الخارطة، ويُسدَّد القرض من المبيعات أولًا. الوحدات المحتفظ بها تؤجَّر من الربع التالي للتسليم.</li>
+    <li>العائد الداخلي يشمل قيمة الأرض السوقية في البداية وقيمة الوحدات المحتفظ بها في النهاية، وقبل التمويل.</li>
+  </ul></details>
+</section>
+<footer><div class="wrap">تقدير لدعم القرار وليس نصيحة استثمارية. قبل التنفيذ: اشتراطات الأمانة لكل أرض، وتقييم معتمد، وعروض مقاولين، وموافقة البنك وترخيص وافي.</div></footer>
+
+<script src="model.js"></script>
+<script>
+{
+const P = [{"id":"land01","name":"أرض رقم 25 في المربع","da":"المربع","area":4448,"coverage":35,"far":5.75,"floors":16.43,"use":"tbd"},{"id":"land02","name":"أرض في شمال المربع","da":"الوزارات","area":10150,"coverage":60,"far":2.4,"floors":4,"use":"tbd"},{"id":"land03","name":"أرض رقم 2296 في الصحافة","da":"الصحافة","area":2500,"coverage":35,"far":4.75,"floors":13.57,"use":"tbd"},{"id":"land04","name":"أرض في شرق الملز","da":"الملز","area":4278,"coverage":60,"far":1.5,"floors":2.5,"use":"tbd"},{"id":"land05","name":"أرض في الملز","da":"الملز","area":2500,"coverage":60,"far":2.1,"floors":3.5,"use":"tbd"},{"id":"land06","name":"أرض في البديعة","da":"البديعة","area":10560.48,"coverage":60,"far":1.5,"floors":2.5,"use":"tbd"},{"id":"land07","name":"أرض الحائر في جنوب الرياض","da":"المصانع","area":10000,"coverage":60,"far":2.7,"floors":4.5,"use":"tbd"},{"id":"land08","name":"أرض رقم 3817 في المصانع","da":"المصانع","area":625,"coverage":50,"far":0.5,"floors":1,"use":"tbd"},{"id":"land09","name":"قطعتا 3813 و3815 ومبنى 3814 في المصانع","da":"المصانع","area":3219.5,"coverage":50,"far":0.5,"floors":1,"use":"tbd"},{"id":"land10","name":"أرض رقم 201/5 في شمال المربع","da":"المربع","area":1800,"coverage":60,"far":1.5,"floors":2.5,"use":"tbd"},{"id":"land11","name":"فيلا رقم 10 في شمال المربع","da":"المربع","area":659,"coverage":35,"far":5.75,"floors":16.43,"use":"res"},{"id":"land12","name":"أرض رقم 29 و31 في شمال المربع","da":"المربع","area":1529.85,"coverage":60,"far":1.5,"floors":2.5,"use":"tbd"},{"id":"land13","name":"أرض رقم 69 و70 و71 في النموذجية","da":"النموذجية","area":1305.5,"coverage":60,"far":1.5,"floors":2.5,"use":"tbd"},{"id":"land14","name":"فيلا رقم 602/6 في المربع","da":"المربع","area":643.5,"coverage":60,"far":1.5,"floors":2.5,"use":"res"},{"id":"land15","name":"فيلا رقم 602/8 في المربع","da":"المربع","area":840,"coverage":60,"far":1.5,"floors":2.5,"use":"res"},{"id":"land16","name":"فلل في البديعة","da":"البديعة","area":3925.92,"coverage":60,"far":1.5,"floors":2.5,"use":"res"},{"id":"land17","name":"أرض زراعية في صياح","da":"صياح","area":19894.6,"coverage":60,"far":1.5,"floors":2.5,"use":"other"},{"id":"land18","name":"أرض في الديرة","da":"الديرة","area":2085,"coverage":60,"far":2.5,"floors":4.17,"use":"tbd"}];
+const NOTE = { land06: 'موقعها على الخريطة غير مؤكد', land09: 'عليها مبنى 3814', land11: 'فيلا مبنية ومؤجرة: إدخالها يعني هدمها', land14: 'فيلا مبنية ومؤجرة: إدخالها يعني هدمها', land15: 'فيلا مبنية ومؤجرة: إدخالها يعني هدمها', land16: 'فلل مبنية ومؤجرة: إدخالها يعني هدمها', land17: 'أرض زراعية: البناء يحتاج تغيير استخدامها' };
+const ASS = [['aptCost', 'تكلفة بناء الشقق للمتر'], ['vilCost', 'تكلفة بناء الفلل للمتر'], ['offCost', 'تكلفة بناء المكاتب للمتر'], ['whCost', 'تكلفة بناء المستودعات للمتر'], ['soft', 'تصميم ورخص واحتياطي ٪'], ['margin', 'هامش المطوّر ٪'], ['brok', 'عمولة البيع ٪'],
+  ['aptNet', 'المساحة القابلة للبيع في الشقق ٪'], ['aptUnit', 'مساحة الشقة م²'], ['vilUnit', 'مساحة الفيلا م²'], ['offUnit', 'مساحة وحدة المكاتب م²'], ['whUnit', 'مساحة وحدة المستودع م²'], ['vilRoads', 'نصيب الشوارع في مخططات الفلل ٪'],
+  ['resYield', 'إيجار السكن السنوي من سعره ٪'], ['resOpex', 'مصاريف وتعثر السكن ٪'], ['offOcc', 'إشغال المكاتب ٪'], ['offYield', 'عائد بيع المكاتب ٪'], ['whRent', 'إيجار متر المستودعات'], ['whYield', 'عائد بيع المستودعات ٪'], ['mixOff', 'المكاتب في متعدد الاستخدام ٪'],
+  ['preQ', 'أرباع التصميم والرخصة'], ['readyQ', 'أرباع بيع الوحدات الجاهزة']];
+const DEF = { H: 5, keep: 30, offplan: 60, opPay: 60, ltc: 50, rate: 8, auto: true, proj: {}, allow: {}, A: {}, D: {} }, KEY = 'akzan-plan-v1';
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const mil = n => (n / 1e6).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), MR = n => `<bdi>${mil(n)}</bdi> مليون`;
+const pct = x => x === null || x === undefined ? '—' : `<bdi dir="ltr">${(x * 100).toFixed(1)}%</bdi>`, qn = q => `ر${q % 4 + 1} ${2027 + Math.floor(q / 4)}`;
+let S;
+try { S = { ...DEF, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { S = { ...DEF }; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const A = () => ({ ...M.A, ...S.A, offplan: S.offplan, opPay: S.opPay, ltc: S.ltc, rate: S.rate });
+const D = () => { const d = JSON.parse(JSON.stringify(M.DIST)); for (const k in S.D) Object.assign(d[k], S.D[k]); return d; };
+const allow = p => S.allow[p.id] || M.allowed(p), Q = () => S.H * 4;
+const usable = h => h.uses.filter(u => u.legal && u.physical).map(u => u.use);
+function pick(h) { // the owner's choices for a plot, falling back to its highest and best use
+  const o = S.proj[h.p.id] || {}, ok = usable(h), use = ok.includes(o.use) ? o.use : h.best ? h.best.use : ok[0] || null;
+  return { on: use ? (o.on ?? (!!h.best && h.p.use === 'tbd')) : false, use, start: o.start ?? 0, keep: o.keep ?? null };
+}
+const projOf = (hb, keep) => hb.map(h => [h, pick(h)]).filter(([, s]) => s.on).map(([h, s]) => ({ p: h.p, use: s.use, start: s.start, keep: (s.keep ?? keep) / 100 }));
+let C; // the latest result
+function compute(reopt) {
+  const a = A(), d = D(), hb = P.map(p => M.hbu(p, a, d, allow(p)));
+  let pr = projOf(hb, S.keep);
+  if (S.auto || reopt) { pr = M.optimise(pr, Q(), a, d); pr.forEach(x => (S.proj[x.p.id] ||= {}).start = x.start); if (reopt) S.auto = true; }
+  C = { a, d, hb, pr, res: M.plan(pr, Q(), a, d) };
+}
+
+function head() {
+  const r = C.res, units = r.rows.reduce((s, x) => s + x.r.units, 0), sold = r.rows.reduce((s, x) => s + x.soldUnits, 0), loan = Math.max(0, ...r.rows.length ? r.tot.draw.map((_, q) => r.rows.reduce((s, x) => s + x.f.bal[q], 0)) : [0]);
+  $('title').textContent = r.rows.length ? `تبدأ بـ ${mil(r.peak)} مليون ريال وتنهي ${r.rows.length} مشروعًا خلال ${S.H} سنوات` : 'اختر مشروعًا واحدًا على الأقل';
+  $('kpis').innerHTML = [[MR(r.peak) + ' ريال', 'أقل رأس مال تحتاجه (أعلى ما يخرج من جيبك)', 'gold'], [MR(loan), 'أعلى رصيد للقرض البنكي'], [`<bdi>${sold}</bdi> / <bdi>${units - sold}</bdi>`, 'وحدات نبيعها / نحتفظ بها'],
+    [MR(r.rent), 'إيجار سنوي صافٍ مما نحتفظ به'], [MR(r.kept), 'قيمة ما نحتفظ به'], [pct(r.irr), 'العائد الداخلي للمشروع، مع قيمة الأرض']].map(([v, l, c]) => `<div><b class="${c || ''}">${v}</b><span>${l}</span></div>`).join('');
+  const late = r.rows.filter(x => x.late).map(x => x.p.name);
+  $('say').innerHTML = r.rows.length ? `أعلى ما تحتاجه من مالك <b>${mil(r.peak)} مليون ريال</b> في ${qn(r.peakQ)}، ولا تحتاجه كله في اليوم الأول: يخرج تدريجيًا حتى تلك النقطة ثم تبدأ المبيعات تغطيه. تكلفة البناء ${MR(r.cost)}، والمبيعات ${MR(r.sales)}، والفوائد ${MR(r.interest)}.${late.length ? ` <span class="warn">لا يكتمل خلال المدة: ${late.map(esc).join('، ')}.</span>` : ''}` : '';
+}
+
+function chart() {
+  const svg = $('chart'), W = svg.clientWidth || 800, Hh = 340, r = C.res, T = r.T, padL = 54, padR = 14, padT = 30, padB = 30;
+  if (!r.rows.length) { svg.innerHTML = ''; return; }
+  const cf = r.tot.cf, cum = r.cum, lo = Math.min(0, ...cf, ...cum), hi = Math.max(0, ...cf, ...cum), span = hi - lo || 1;
+  const padT2 = padT, x = q => padL + (q + 0.5) * (W - padL - padR) / T, bw = Math.max(3, (W - padL - padR) / T - 6), y = v => padT + (hi - v) / span * (Hh - padT - padB);
+  const step = [1, 2, 5, 10, 20, 50, 100, 200].map(s => s * 1e6).find(s => span / s <= 6) || 5e8, ticks = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
+  let s = `<g direction="ltr">`;
+  s += ticks.map(v => `<line x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v === 0 ? 'stroke-width="1.5" style="stroke:var(--soft)"' : ''}/><text x="${padL - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="var(--soft)">${(v / 1e6).toLocaleString('en-US')}</text>`).join('');
+  s += cf.map((v, q) => { const top = y(Math.max(v, 0)), h = Math.max(1, Math.abs(y(v) - y(0))); return `<rect x="${x(q) - bw / 2}" y="${top}" width="${bw}" height="${h}" rx="3" fill="${v >= 0 ? 'var(--in)' : 'var(--out)'}"/>`; }).join('');
+  const hz = padL + Q() * (W - padL - padR) / T;
+  s += `<line x1="${hz}" x2="${hz}" y1="${padT - 6}" y2="${Hh - padB}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".5"/>`;
+  s += `<polyline fill="none" stroke="var(--ink)" stroke-width="2" points="${cum.map((v, q) => `${x(q)},${y(v)}`).join(' ')}"/>`;
+  const px = x(r.peakQ), py = y(cum[r.peakQ]), side = px > W * 0.6;
+  s += `<line x1="${px}" x2="${px}" y1="14" y2="${py - 8}" stroke="var(--in)" stroke-width="1.5"/><circle cx="${px}" cy="${py}" r="6" fill="var(--in)" stroke="var(--bg)" stroke-width="2"/><text x="${side ? px - 8 : px + 8}" y="16" text-anchor="${side ? 'start' : 'end'}" font-size="13" font-weight="600" fill="var(--ink)" direction="rtl">أقل رأس مال: ${mil(r.peak)} مليون</text>`;
+  for (let q = 0; q < T; q += 4) s += `<text x="${x(q + 1.5)}" y="${Hh - 8}" text-anchor="middle" font-size="12" fill="var(--soft)">${2027 + q / 4}</text>`;
+  s += cf.map((_, q) => `<rect data-q="${q}" x="${x(q) - (W - padL - padR) / T / 2}" y="${padT}" width="${(W - padL - padR) / T}" height="${Hh - padT - padB}" fill="transparent"/>`).join('');
+  svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`); svg.innerHTML = s + '</g>';
+}
+$('chart').addEventListener('pointermove', e => {
+  const q = e.target.dataset?.q, tip = $('tip'); if (q === undefined) { tip.style.display = 'none'; return; }
+  const t = C.res.tot, k = +q, row = (l, v) => `<div><span>${l}</span><bdi>${mil(v)}</bdi></div>`;
+  tip.innerHTML = `<b>${qn(k)}</b>${row('البناء والتصميم', -t.spend[k])}${row('تحصيل المبيعات', t.coll[k])}${row('الإيجار', t.rent[k])}${row('القرض (سحب − سداد)', t.draw[k] - t.repay[k])}${row('الفوائد', -t.int[k])}${row('صافي الربع', t.cf[k])}${row('الرصيد التراكمي', C.res.cum[k])}`;
+  const box = $('chart').getBoundingClientRect(), xx = e.clientX - box.left; tip.style.display = 'block';
+  tip.style.left = Math.min(box.width - tip.offsetWidth - 4, Math.max(4, xx + 14)) + 'px'; tip.style.top = '8px';
+});
+$('chart').addEventListener('pointerleave', () => $('tip').style.display = 'none');
+const ro = new ResizeObserver(() => C && chart()); ro.observe($('chart'));
+
+let ct = 0;
+async function curve() { // own money needed for each share kept, each with its own best phasing; one share at a time so the page stays responsive
+  const id = ++ct, ks = [0, 10, 20, 30, 40, 50, 60], vals = [];
+  await new Promise(r => setTimeout(r, 250));
+  for (const k of ks) {
+    if (id !== ct) return;
+    vals.push(k === S.keep ? C.res : M.plan(M.optimise(projOf(C.hb, k), Q(), C.a, C.d), Q(), C.a, C.d));
+    await new Promise(r => setTimeout(r));
+  }
+  if (id !== ct) return;
+  const top = Math.max(...vals.map(v => v.peak), 1), a = vals[0], b = vals[3];
+  $('curve').innerHTML = ks.map((k, i) => `<button data-k="${k}" aria-pressed="${k === S.keep}"><span>نحتفظ بـ <bdi>${k}%</bdi></span><span class="bar"><i style="width:${vals[i].peak / top * 100}%"></i></span><em>${MR(vals[i].peak)}</em></button>`).join('');
+  $('curveSay').innerHTML = `لو بعت كل الوحدات تحتاج ${MR(a.peak)} ريال، ولو احتفظت بـ 30% تحتاج ${MR(b.peak)} ويبقى لك دخل إيجار ${MR(b.rent)} سنويًا. اضغط على نسبة لتطبيقها.`;
+}
+$('curve').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { S.keep = +b.dataset.k; draw(); } };
+
+function gantt() {
+  const T = C.res.T, rows = new Map(C.res.rows.map(x => [x.p.id, x])), n = `--n:${T}`;
+  $('axis').style.cssText = `grid-template-columns:repeat(${T},minmax(0,1fr))`;
+  $('axis').innerHTML = Array.from({ length: T }, (_, q) => `<span>${q % 4 === 0 ? 2027 + q / 4 : ''}</span>`).join('');
+  $('gantt').innerHTML = C.hb.map(h => {
+    const s = pick(h), x = rows.get(h.p.id), ok = usable(h), max = x ? Math.max(0, Q() - C.a.preQ - x.b) : 0;
+    const opts = ok.map(u => `<option value="${u}" ${u === s.use ? 'selected' : ''}>${M.NAME[u]}${h.best && h.best.use === u ? ' (الأفضل)' : ''}</option>`).join('');
+    const tl = x ? `<div class="tl" style="${n};grid-template-columns:repeat(${T},minmax(0,1fr))"><i class="pre" style="grid-column:${x.start + 1}/span ${C.a.preQ}"></i><i class="bld" style="grid-column:${x.start + C.a.preQ + 1}/${x.hand + 1}"></i>${x.hand < T ? `<i class="sel" style="grid-column:${x.hand + 1}/span ${Math.min(C.a.readyQ + 1, T - x.hand)}"></i>` : ''}${x.keptUnits && x.hand + C.a.readyQ + 2 <= T ? `<i class="rnt" style="grid-column:${x.hand + C.a.readyQ + 2}/${T + 1}"></i>` : ''}<span class="hz" style="left:${Q() / T * 100}%"></span></div>
+      <div class="gnum"><span>${x.r.units} وحدة: نبيع <b>${x.soldUnits}</b> ونحتفظ بـ <b>${x.keptUnits}</b> <span class="mix" aria-hidden="true"><i style="flex:${x.soldUnits || 0.0001}"></i><u style="flex:${x.keptUnits || 0.0001}"></u></span></span><span>البناء ${MR(x.r.cost)}</span><span>البيع ${MR(x.sales)}</span><span>رأس مال لو نُفّذ وحده ${MR(x.alone)}</span><span>التسليم ${qn(x.hand)}</span></div>`
+      : `<div class="gnum">${ok.length ? 'خارج الخطة' : 'لا يوجد استخدام مسموح'}${NOTE[h.p.id] ? ' · ' + esc(NOTE[h.p.id]) : ''}</div>`;
+    return `<div class="gr ${x ? '' : 'off'}" data-id="${h.p.id}"><div class="gname"><b>${esc(h.p.name)}</b><small>${esc(h.p.da)} · <bdi>${Math.round(h.p.area).toLocaleString('en-US')}</bdi> م² · عامل البناء <bdi>${h.p.far}</bdi>${x && NOTE[h.p.id] ? ' · ' + esc(NOTE[h.p.id]) : ''}</small>
+      <div class="gctl"><label><input type="checkbox" data-f="on" ${s.on ? 'checked' : ''} ${ok.length ? '' : 'disabled'} aria-label="ضمن الخطة">ضمن الخطة</label>${ok.length ? `<select data-f="use" aria-label="الاستخدام">${opts}</select>` : ''}
+      ${x ? `<label>يبدأ<select data-f="start" aria-label="ربع البدء">${Array.from({ length: max + 1 }, (_, q) => `<option value="${q}" ${q === x.start ? 'selected' : ''}>${qn(q)}</option>`).join('')}</select></label><label>نحتفظ<input type="number" data-f="keep" min="0" max="100" step="5" value="${s.keep ?? ''}" placeholder="${S.keep}" aria-label="نسبة ما نحتفظ به">%</label>` : ''}</div></div>
+      <div>${tl}</div></div>`;
+  }).join('');
+}
+$('gantt').addEventListener('change', e => {
+  const f = e.target.dataset.f, id = e.target.closest('[data-id]')?.dataset.id; if (!f || !id) return;
+  const o = S.proj[id] ||= {};
+  if (f === 'on') o.on = e.target.checked; else if (f === 'use') o.use = e.target.value; else if (f === 'start') { o.start = +e.target.value; S.auto = false; }
+  else o.keep = e.target.value === '' ? null : Math.max(0, Math.min(100, +e.target.value));
+  draw();
+});
+
+function table() {
+  const r = C.res, t = r.tot, T = r.T, bal = Array.from({ length: T }, (_, q) => r.rows.reduce((s, x) => s + x.f.bal[q], 0));
+  const lines = [['البناء والتصميم', t.spend.map(v => -v)], ['تحصيل المبيعات', t.coll], ['إيجار ما نحتفظ به', t.rent], ['سحب القرض', t.draw], ['سداد القرض', t.repay.map(v => -v)], ['الفوائد', t.int.map(v => -v)], ['صافي التدفق', t.cf, 1], ['الرصيد التراكمي', r.cum, 1, 1], ['رصيد القرض', bal, 0, 1]];
+  const cell = (v, q) => `<td class="${v < -1 ? 'n' : ''}${q === r.peakQ ? ' low' : ''}"><bdi>${Math.abs(v) < 5e3 ? '–' : mil(v)}</bdi></td>`;
+  $('cf').innerHTML = `<thead><tr><th>البند</th>${Array.from({ length: T }, (_, q) => `<th>${qn(q)}</th>`).join('')}<th>الإجمالي</th></tr></thead><tbody>${lines.map(([l, a, sum, noTot]) => `<tr class="${sum ? 'sum' : ''}"><td>${l}</td>${a.map(cell).join('')}${noTot ? '<td></td>' : cell(a.reduce((s, v) => s + v, 0), -1)}</tr>`).join('')}</tbody>`;
+  C.csv = [['البند', ...Array.from({ length: T }, (_, q) => qn(q))].join(','), ...lines.map(([l, a]) => [l, ...a.map(v => (v / 1e6).toFixed(2))].join(','))].join('\n');
+}
+$('copy').onclick = async e => { try { await navigator.clipboard.writeText(C.csv); e.target.textContent = 'نُسخ'; } catch { e.target.textContent = 'تعذّر النسخ'; } setTimeout(() => e.target.textContent = 'نسخ الجدول', 1800); };
+
+function hbu() {
+  const hb = C.hb, dev = hb.filter(h => h.verdict === 'develop'), byUse = u => hb.filter(h => h.best && h.best.use === u).length;
+  $('hbSay').innerHTML = `التطوير أعلى قيمة من سعر الأرض السوقي في <b>${dev.length} من 18</b> أرضًا: ${dev.map(h => esc(h.p.name)).join('، ') || '—'}. أعلى وأفضل استخدام: المكاتب في ${byUse('office')}، والفلل في ${byUse('villas')}، والشقق في ${byUse('apts')}، والمستودعات في ${byUse('wh')}${hb.some(h => !h.best) ? '، وأرض بلا استخدام مسموح حاليًا' : ''}.`;
+  $('hb').innerHTML = `<thead><tr><th>الأرض</th>${M.USES.map(u => `<th>${M.NAME[u]}</th>`).join('')}<th>أعلى وأفضل استخدام</th><th>القيمة السوقية للأرض</th><th>النتيجة</th></tr></thead><tbody>${hb.map(h => `<tr data-id="${h.p.id}"><td><b>${esc(h.p.name)}</b><small>${esc(h.p.da)} · <bdi>${Math.round(h.p.area).toLocaleString('en-US')}</bdi> م² · عامل <bdi>${h.p.far}</bdi> · أدوار <bdi>${h.p.floors}</bdi></small></td>${h.uses.map(u => {
+    const best = h.best && h.best.use === u.use;
+    return `<td class="u ${best ? 'best' : !u.feasible ? 'no' : ''}">${u.legal ? '' : '✕ '}<span class="v">${u.gfa > 0 ? `<bdi dir="ltr">${mil(u.residual)}</bdi>` : '—'}</span><small>${Math.round(u.gfa).toLocaleString('en-US')} م² بناء</small><label><input type="checkbox" data-u="${u.use}" ${u.legal ? 'checked' : ''} aria-label="${M.NAME[u.use]} مسموح">مسموح</label></td>`;
+  }).join('')}<td>${h.best ? M.NAME[h.best.use] : '—'}</td><td>${MR(h.market)}</td><td>${h.verdict === 'develop' ? `التطوير يضيف ${MR(h.best.residual - h.market)}` : h.verdict === 'land' ? `الأرض أعلى قيمة بـ ${MR(h.market - h.best.residual)}` : esc(NOTE[h.p.id] || 'لا استخدام مسموح')}</td></tr>`).join('')}</tbody>`;
+}
+$('hb').addEventListener('change', e => {
+  const u = e.target.dataset.u, id = e.target.closest('[data-id]')?.dataset.id, p = P.find(x => x.id === id); if (!u || !p) return;
+  const set = new Set(allow(p)); e.target.checked ? set.add(u) : set.delete(u); S.allow[id] = M.USES.filter(x => set.has(x)); draw();
+});
+
+function assume() {
+  $('as').innerHTML = ASS.map(([k, l]) => `<label for="a-${k}">${l}<input id="a-${k}" type="number" inputmode="decimal" step="any" data-a="${k}" value="${S.A[k] ?? M.A[k]}"></label>`).join('');
+  const d = D();
+  $('dt').innerHTML = `<thead><tr><th>الحي</th><th>قيمة متر الأرض</th><th>سعر متر الشقة الجديدة</th><th>إيجار متر المكاتب سنويًا</th></tr></thead><tbody>${Object.keys(d).map(k => `<tr><td>${k}</td>${['land', 'apt', 'off'].map(f => `<td><input id="d-${k}-${f}" type="number" step="any" data-d="${k}" data-f="${f}" value="${d[k][f]}" aria-label="${k} ${f}"></td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+$('assume').addEventListener('change', e => {
+  const t = e.target, v = +t.value; if (!(v >= 0) || t.value === '') return;
+  if (t.dataset.a) S.A[t.dataset.a] = v; else if (t.dataset.d) (S.D[t.dataset.d] ||= {})[t.dataset.f] = v; else return;
+  draw();
+});
+
+const SL = { keep: ['keepOut', v => v + '%'], offplan: ['opOut', v => v + '%'], opPay: ['payOut', v => v + '%'], ltc: ['ltcOut', v => v + '%'], rate: ['rateOut', v => v + '%'] };
+function controls() {
+  for (const k in SL) { $(k).value = S[k]; $(SL[k][0]).textContent = SL[k][1](S[k]); }
+  document.querySelectorAll('#years button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.y === S.H));
+}
+let dt;
+for (const k in SL) $(k).addEventListener('input', e => { S[k] = +e.target.value; $(SL[k][0]).textContent = SL[k][1](S[k]); clearTimeout(dt); dt = setTimeout(draw, 120); });
+$('years').onclick = e => { const b = e.target.closest('[data-y]'); if (b) { S.H = +b.dataset.y; draw(); } };
+$('opt').onclick = () => draw(true);
+$('reset').onclick = () => { S = JSON.parse(JSON.stringify(DEF)); assume(); draw(); };
+
+function draw(reopt) { compute(reopt); controls(); head(); chart(); gantt(); table(); hbu(); curve(); save(); }
+window.claude?.hot?.snapshot?.(() => S);
+const start = d => { if (d && d.proj) S = { ...DEF, ...d }; assume(); draw(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

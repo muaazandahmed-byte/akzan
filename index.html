@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أكزان للاستثمار والتطوير العقاري</title>
+<meta name="claude:search" content="A bilingual Arabic and English real estate website for a land company in Riyadh. Visitors turn a 3D building at sunset or night, change its type and floors, browse land plots on a district map, compare them and ask on WhatsApp. Editors add plots and run a private development study of cost, value and profit. Also called a land listing site, plot finder or property developer website.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* Akzan colours: logo navy, logo gold and light grey. */
+:root{color-scheme:light;--night:#061432;--deep:#040d22;--rose:#2f4c8c;--apricot:#b89c5d;--blush:#e8ebf1;--coral:#8f7639;--ink:#0d1a36;--soft:#5b6475;--line:#e0e4eb;--light:#f3f4f6;--head:"Alexandria","IBM Plex Sans Arabic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#f8f9fa;color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.25;margin:0;font-weight:500;text-wrap:balance}
+h2{font-size:clamp(28px,3.8vw,42px)}h3{font:500 20px/1.4 var(--head)}p{margin:0}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}.center{text-align:center}
+.light{background:var(--light) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M6 14l7-7M24 32l7-7' stroke='%23e1e5ec' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 22px;border:1px solid currentColor;border-radius:6px;background:none;color:inherit;text-decoration:none;font-weight:500;font-size:15px;line-height:1.3;text-align:center}
+.btn.full{background:var(--apricot);border-color:var(--apricot);color:var(--night)}.btn:hover{opacity:.86}.btn.sm{padding:6px 14px;font-size:14.5px}
+.on-dark .btn:not(.full){background:#ffffff1a;border-color:#ffffff4d;color:#fff}
+:focus-visible{outline:3px solid var(--apricot);outline-offset:2px}[hidden]{display:none!important}
+bdi{unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:8px 28px;height:64px;padding:0 max(5vw,16px);color:#fff;background:#061432d9;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ffffff14}
+header .name{display:block;padding-inline-end:22px;border-inline-end:1px solid #ffffff40}header .name img{display:block;width:auto;height:40px}
+header nav{display:flex;gap:26px;margin-inline-end:auto}header nav a{color:#fff;text-decoration:none;font-size:15px;padding:10px 0;opacity:.9}header nav a:hover{opacity:1;color:var(--apricot)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:36px;padding:4px 16px;border:0;border-radius:6px;background:var(--apricot);color:var(--night);font-size:14px;font-weight:600;text-decoration:none}
+.hdr-end{display:flex;gap:8px;margin-inline-start:auto}
+@media(max-width:860px){header nav{display:none}}
+.hero{position:relative;height:100svh;min-height:640px;max-height:1020px;overflow:hidden;background:#061432;color:#fff}
+#world,#world canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to left,#061432f0,#061432a6 30%,#06143200 60%),linear-gradient(#06143280,#06143200 22%)}[dir=ltr] .hero::before{background:linear-gradient(to right,#061432f0,#061432a6 30%,#06143200 60%),linear-gradient(#06143280,#06143200 22%)}
+.copy{position:absolute;z-index:2;inset-inline-start:max(5vw,16px);top:calc(50% + 32px);transform:translateY(-50%);width:min(470px,42vw);pointer-events:none}
+.copy>*{pointer-events:auto}.copy h1{font-size:clamp(34px,4.4vw,56px);font-weight:500}.copy .lead{margin:16px 0 26px;font-size:17.5px;max-width:38ch;color:#e2e7f0}
+.ctl{display:grid;gap:14px}.types{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:1px;border:1px solid #ffffff38;border-radius:8px;overflow:hidden;background:#ffffff2e}
+.types span{display:flex;align-items:center;max-width:88px;padding:4px 10px;background:#040d22f0;color:var(--apricot);font-size:12.5px;font-weight:600;line-height:1.25}.types button{border:0;background:#0c1d44e0;color:#fff;min-height:44px;padding:4px 6px;font-size:14.5px;line-height:1.25}.types button[aria-pressed=true]{background:var(--apricot);color:var(--night);font-weight:600}
+.fl{display:flex;align-items:center;gap:14px}.fl label{flex:none}.fl output{flex:none;min-width:2ch;font:500 22px var(--head);text-align:end}
+input[type=range]{flex:1;width:100%;height:44px;margin:0;background:none;accent-color:var(--apricot);-webkit-appearance:none;appearance:none}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:#ffffffb3}input[type=range]::-moz-range-track{height:2px;background:#ffffffb3}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:50%;background:var(--apricot);border:3px solid #061432}input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--apricot);border:3px solid #061432}
+.go{display:flex;flex-wrap:wrap;gap:10px}
+#on{font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}#on button{border:0;background:none;color:#fff;text-decoration:underline;min-height:44px;padding:0 4px}
+#tag{position:absolute;z-index:2;left:0;top:0;padding:8px 12px;background:#fff;color:var(--ink);border-radius:6px;font-size:14px;line-height:1.45;pointer-events:none;white-space:nowrap;will-change:transform}#tag b{display:block;font-size:17px}
+#hint{position:absolute;z-index:2;bottom:16px;inset-inline-end:max(5vw,16px);font-size:13.5px;color:#e2e7f0;text-shadow:0 1px 8px #061432;pointer-events:none}
+@media(max-width:820px){
+ .hero{min-height:660px}.hero::before,[dir=ltr] .hero::before{background:linear-gradient(#061432e6,#06143280 24%,#06143200 38%,#06143200 56%,#061432bf 68%,#061432f5 86%)}
+ .copy{position:static;width:auto;transform:none}.top{position:absolute;z-index:2;inset:84px max(5vw,16px) auto;pointer-events:none}.copy h1{font-size:clamp(27px,7.8vw,38px)}.copy .lead{margin:6px 0 0;font-size:15px;line-height:1.55}
+ .ctl{position:absolute;z-index:2;inset:auto max(5vw,16px) 18px;gap:8px}.go .btn{flex:1;padding:6px 8px}.types button{font-size:14px}#hint{display:none}.fl output{font-size:21px}
+}
+</style>
+<header>
+  <a class="name" href="#top"><img src="akzan-header.png" width="403" height="96" alt="أكزان للاستثمار والتطوير العقاري | Akzan"></a>
+  <nav><a href="#style" data-en="Our style">طابعنا</a><a href="#approach" data-en="Our approach">نهجنا</a><a href="#plots" data-en="Plots">الأراضي</a><a href="#partner" data-en="Investors">المستثمرون</a><a href="#study" class="own" data-en="Study" hidden>الدراسة</a></nav>
+  <div class="hdr-end"><button id="lang" class="pill" lang="en" aria-label="Switch to English">EN</button><a class="pill" href="#contact" data-en="Contact us">تواصل معنا</a></div>
+</header>
+<main id="top">
+<section class="hero on-dark" id="hero">
+  <div id="world" role="img" aria-label="مبنى ثلاثي الأبعاد على أرض في الرياض"></div>
+  <div class="copy">
+    <div class="top"><h1 data-en="Chosen land for a considered future">أرضٌ مختارة لمستقبلٍ مدروس</h1>
+    <p class="lead" data-en="Discover Akzan's land across Riyadh, and see what each plot could become before building begins.">اكتشف أراضي أكزان في أحياء الرياض، وشاهد ما يمكن أن يُبنى على كل أرض قبل أن يبدأ البناء.</p></div>
+    <div class="ctl">
+      <div id="on" hidden><span id="onName"></span><button id="onClear" data-en="Show the general model">عرض النموذج العام</button></div>
+      <div class="types" id="types" role="group" aria-label="نوع المبنى"></div>
+      <div class="fl"><label for="floors" data-en="Floors">الأدوار</label><input type="range" id="floors" min="1" max="60" value="34"><output id="floorsOut" for="floors">34</output></div>
+      <div class="go"><a class="btn full" href="#plots" data-en="Explore the plots">استكشف الأراضي</a><button class="btn" id="sun" aria-pressed="false"></button></div>
+    </div>
+  </div>
+  <div id="tag" hidden></div>
+  <p id="hint" data-en="Drag to turn. Tap any floor.">اسحب لتدوير المبنى، واضغط على أي دور.</p>
+</section>
+
+<style>
+.feature{position:relative;display:flex;align-items:flex-end;min-height:min(90vh,780px);overflow:hidden;background:var(--night);color:#fff}
+.feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,#061432e0,#06143299 40%,#06143200 72%),linear-gradient(0deg,#061432f2,#06143266 40%,#06143200 70%)}[dir=ltr] .feature::after{background:linear-gradient(to right,#061432e0,#06143299 40%,#06143200 72%),linear-gradient(0deg,#061432f2,#06143266 40%,#06143200 70%)}
+.fx{position:relative;z-index:1;width:100%;padding:clamp(32px,6vw,80px) max(5vw,16px)}.fx>div{max-width:640px}
+.chip{display:inline-block;margin-bottom:14px;padding:3px 12px;border-radius:4px;background:#ffffff26;font-size:13px;font-weight:500}
+.fx p.d{margin:14px 0 18px;font-size:17px;color:#e2e7f0}
+.ticks{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 24px;padding:0;list-style:none;font-size:14.5px;color:#c6cfdf}.ticks li::before{content:"";display:inline-block;width:6px;height:6px;margin-inline-end:8px;border-radius:50%;background:var(--apricot);vertical-align:middle}
+#styleUses{display:flex;flex-wrap:wrap;gap:8px}.fx small{display:block;margin-top:22px;font-size:13px;color:#a7b2c6}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,36px);margin-top:clamp(36px,5vw,60px)}
+.pillars article{padding:30px 26px;background:#fff;border-radius:10px;box-shadow:0 1px 0 var(--line)}
+.ic{display:grid;place-items:center;width:58px;height:58px;margin-bottom:20px;border-radius:50%;background:var(--apricot);color:var(--night)}.ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pillars p{margin-top:10px;color:var(--soft);font-size:15.5px}
+@media(max-width:980px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pillars{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="feature on-dark" id="style">
+  <img id="styleImg" src="akzan-style.jpg" srcset="akzan-style-960.jpg 960w, akzan-style.jpg 1670w" sizes="100vw" width="1670" height="942" loading="lazy" alt="مبنى بطابع أكزان: واجهة من الحجر الأبيض مع ألواح خشبية ونوافذ بإطارات سوداء وبرجولات على السطح، بين أشجار النخيل">
+  <div class="fx"><div class="in"><div>
+    <span class="chip" data-en="Our architectural style">طابعنا المعماري</span>
+    <h2 data-en="The Akzan style">طابع أكزان</h2>
+    <p class="d" data-en="White stone, warm wood, black frames and pergolas that shade balconies and roofs. One style we carry into all our buildings, from offices and homes to malls and parks.">حجر أبيض وخشب دافئ وإطارات سوداء وبرجولات تظلّل الشرفات والأسطح. طابع واحد نحمله إلى كل مبانينا، من المكاتب والمساكن إلى المولات والحدائق.</p>
+    <ul class="ticks"><li data-en="White stone facades">واجهات من الحجر الأبيض</li><li data-en="Full-height wood slats">ألواح خشبية بطول المبنى</li><li data-en="Black-framed windows">نوافذ بإطارات سوداء</li><li data-en="Glass balconies and roof pergolas">شرفات زجاجية وبرجولات على الأسطح</li><li data-en="Warm lighting and palms">إضاءة دافئة ونخيل</li></ul>
+    <div id="styleUses"><button class="btn sm" data-k="apts" data-en="Apartments">شقق</button><button class="btn sm" data-k="villas" data-en="Villas">فلل</button><button class="btn sm" data-k="mixed" data-en="Mixed use">متعدد الاستخدام</button><button class="btn sm" data-k="office" data-en="Offices">مكاتب</button></div>
+    <small data-en="An illustrative render, not an approved design.">تصوّر توضيحي وليس تصميمًا معتمدًا.</small>
+  </div></div></div>
+</section>
+
+<section class="band light" id="approach"><div class="in">
+  <h2 class="center" data-en="Our approach">نهجنا</h2>
+  <div class="pillars">
+    <article><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3 data-en="Land at the heart of Riyadh">أرض في قلب الرياض</h3><p data-en="Plots in established districts such as Al Murabba, Al Malaz and Al Sahafah, each one chosen for where it stands.">أراضٍ في أحياء راسخة مثل المربع والملز والصحافة، اخترنا كلًّا منها لموقعه.</p></article>
+    <article><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6"/><path d="M11 6.2 6 20M13 6.2 18 20M8.3 14h7.4"/></svg></div><h3 data-en="One architectural style">طابع معماري واحد</h3><p data-en="Every building we propose carries the Akzan style, so our projects stay consistent and easy to recognise.">كل مبنى نقترحه يحمل طابع أكزان، لتبقى مشاريعنا متناسقة ويسهل تمييزها.</p></article>
+    <article><div class="ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2.5 20c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5M10.5 20c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/></svg></div><h3 data-en="Partnership in development">شراكة في التطوير</h3><p data-en="We bring the land and agree the project, the shares and the timeline with our partners.">نقدّم الأرض، ونتفق مع شركائنا على المشروع والحصص والجدول الزمني.</p></article>
+    <article><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 20v-8M11 20V5M17 20v-5M3 20h18"/></svg></div><h3 data-en="Decisions built on study">قرار مبني على دراسة</h3><p data-en="For each plot we study the cost and value of building before we decide what to build on it.">ندرس لكل أرض تكلفة البناء وقيمته قبل أن نقرر ما نبنيه عليها.</p></article>
+  </div>
+</div></section>
+
+<style>
+.plh{display:flex;flex-wrap:wrap;align-items:end;gap:14px 32px;margin-bottom:28px}.plh h2{flex:1 1 340px}
+.note{font-size:15px;color:var(--soft)}.sample{background:var(--blush);padding:12px 16px;border-radius:6px;margin-bottom:22px;font-size:15px}
+.find{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(20px,3.4vw,52px);align-items:start}
+.map{position:sticky;top:80px}.map svg{display:block;width:100%;aspect-ratio:1/1.02;background:var(--blush);border-radius:10px}
+.map path{fill:#d3d9e3;stroke:#fff;stroke-width:1.1;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .2s}.map path:hover{fill:var(--apricot)}.map path.has{fill:var(--rose)}.map path.on{fill:var(--night)}
+.map text{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:500;fill:var(--ink);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#eef1f5cc;stroke-linejoin:round}
+.map text.w{fill:#fff;stroke:#061432}.map .pin{cursor:pointer}.map .pin circle{fill:var(--apricot);stroke:#061432;vector-effect:non-scaling-stroke;stroke-width:2}
+.mapbar{display:flex;align-items:center;gap:12px;min-height:56px}.mapbar p{flex:1;font-weight:500}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:8px}
+label.f{display:grid;gap:4px;font-size:14.5px;font-weight:500}
+.f input,.f select,.f textarea{width:100%;min-height:46px;padding:8px 12px;border:1px solid #a6b0c1;border-radius:6px;background:#fff;font-size:16px;font-weight:400;color:var(--ink)}
+.plot{padding:22px 0;border-bottom:1px solid var(--line)}.plot .r1{display:flex;gap:16px;align-items:start}.plot .r1>div:first-child{flex:1}
+.plot h3 button{border:0;background:none;padding:0;font:inherit;text-align:start}.plot h3 button:hover{color:var(--coral)}
+.plot .big{font:500 26px/1.2 var(--head);white-space:nowrap}.plot .big small{font-size:15px}
+.facts{display:flex;flex-wrap:wrap;gap:2px 18px;margin:10px 0 14px;color:var(--soft)}.facts b{color:var(--ink);font-weight:600}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.act label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;margin-inline-start:auto}input[type=checkbox]{width:20px;height:20px;accent-color:var(--coral);margin:0;flex:none}
+.st{display:inline-block;padding:1px 9px;border-radius:4px;font-size:13.5px;font-weight:600;background:var(--blush)}.st.sold{background:var(--night);color:#fff}.st.held{background:var(--apricot)}
+.empty{background:var(--night);color:#fff;border-radius:10px;padding:clamp(26px,4vw,48px);display:grid;gap:14px;justify-items:start}
+@media(max-width:820px){.find{grid-template-columns:minmax(0,1fr)}.map{position:static}.map svg{aspect-ratio:1/.86}}
+@media(max-width:460px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}}
+</style>
+<section class="band" id="plots"><div class="in">
+  <div class="plh"><h2 data-en="Our plots across Riyadh">أراضينا في أحياء الرياض</h2><button class="btn full own" id="add" data-en="Add a plot" hidden>أضف أرضًا</button><button class="btn own" id="settings" data-en="WhatsApp number" hidden>رقم الواتساب</button></div>
+  <p class="sample" id="sample" data-en="These three plots are samples, shown to you only. Visitors don't see them, and they disappear when you add your first plot." hidden>هذه الأراضي الثلاث نماذج تظهر لك وحدك، ولا يراها الزوار، وتختفي عندما تضيف أول أرض.</p>
+  <div class="find">
+    <div class="map">
+      <svg id="map" role="img" aria-label="خريطة أحياء الرياض"></svg>
+      <div class="mapbar"><p id="where"></p><button class="btn sm" id="whole" data-en="All Riyadh" hidden>كل الرياض</button></div>
+    </div>
+    <div>
+      <div class="filters">
+        <label class="f"><span data-en="Search">بحث</span><input id="q" type="search" autocomplete="off"></label>
+        <label class="f"><span data-en="Use">الاستخدام</span><select id="fuse"></select></label>
+        <label class="f"><span data-en="Order">الترتيب</span><select id="sort"></select></label>
+      </div>
+      <div id="list" aria-live="polite"></div>
+      <div class="act" id="cmpbar" hidden style="padding-top:18px"><button class="btn full" id="cmpgo"></button><button class="btn" id="cmpno" data-en="Clear">إلغاء</button></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.stats{position:relative;overflow:hidden;background:var(--night);color:#fff;text-align:center}
+.stats>img,.cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.32) saturate(.8)}
+.stats .in,.cta .in{position:relative}.mark{display:block;width:auto;height:58px;margin:0 auto}.stats .sub{margin-top:6px;color:#c6cfdf}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:860px;margin:clamp(34px,5vw,56px) auto 0}
+.nums div{display:grid;gap:6px;padding-top:18px;border-top:1px solid #ffffff40}.nums b{font:500 clamp(34px,5vw,54px)/1.1 var(--head)}.nums span{color:#c6cfdf;font-size:15px}
+@media(max-width:620px){.nums{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band stats" id="stats" hidden>
+  <img src="akzan-style-960.jpg" alt="" loading="lazy">
+  <div class="in"><img class="mark" src="akzan-mark.png" width="124" height="120" alt="Akzan أكزان"><p class="sub" data-en="Our land in Riyadh, in numbers">أراضينا في الرياض بالأرقام</p>
+    <div class="nums"><div><b id="nPlots"></b><span data-en="Plots">الأراضي</span></div><div><b id="nArea"></b><span data-en="Total land area, m²">إجمالي المساحة بالمتر المربع</span></div><div><b id="nDist"></b><span data-en="Districts">الأحياء</span></div></div>
+  </div>
+</section>
+
+<style>
+#study{background:var(--night);color:#fff}#study .sub{margin:12px 0 30px;max-width:64ch}.tagown{display:inline-block;background:var(--apricot);color:var(--ink);font-weight:600;font-size:14px;border-radius:3px;padding:2px 10px;margin-bottom:12px}
+.lab{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+#study .f input,#study .f select{background:#0f2250;border-color:#4b5f8d;color:#fff}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid2 .w{grid-column:1/-1}
+#study details{margin-top:18px;border-top:1px solid #22345e}#study summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}#study h4{margin:16px 0 8px;font-size:17px}
+#say{font-size:clamp(21px,2.5vw,28px);font-weight:600;line-height:1.4;text-wrap:balance}#care{margin:10px 0 24px;max-width:66ch}@media(min-width:821px){#sf{position:sticky;top:16px}}
+.use{padding:18px 0;border-top:1px solid #22345e}.use .h{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}.use .h h3{flex:1 0 auto}.use .p{font-size:24px;font-weight:600;line-height:1.3}.use .p.neg{color:#ffb59c}.use.best .p{color:var(--apricot)}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:6px 12px;align-items:center;margin:12px 0;font-size:15px}.bars i{display:block;height:14px;background:var(--rose);border-radius:2px;min-width:2px}.bars i.v{background:var(--apricot)}
+.use .facts{color:#d4dbea}.use .facts b{color:#fff}.use .btn{margin-top:2px}.src{font-size:14px;color:#d4dbea;margin-top:10px}.src a{color:#fff}
+@media(max-width:820px){.lab{grid-template-columns:minmax(0,1fr)}}
+.osay{font-size:clamp(21px,2.5vw,28px);font-weight:600;line-height:1.4;text-wrap:balance;margin-bottom:8px}#opts>p:not(.osay){color:#d4dbea;max-width:66ch}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 40px}.opt{border:1px solid #2c4170;border-radius:10px;padding:18px 18px 14px}.opt.best{border-color:var(--apricot);background:#0d1e47}.opt h3{font-size:19px}.opt .p{font-size:25px;font-weight:600;line-height:1.3;margin:6px 0 2px}.opt.best .p{color:var(--apricot)}.opt .facts{display:grid;gap:5px;margin:8px 0 0;color:#d4dbea}.opt .facts b{color:#fff;font-weight:600}.opt .facts b.neg{color:#ffb59c}.uh{font-size:22px;margin-bottom:4px}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+#allopts{margin-top:clamp(40px,6vw,64px)}#allopts h3{font-size:24px}.tw{overflow-x:auto;margin-top:14px}.ot{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}.ot th,.ot td{padding:10px 12px;border-bottom:1px solid #22345e;text-align:start;vertical-align:top}.ot thead th{color:#d4dbea;font-weight:500}.ot tbody tr{cursor:pointer}.ot tbody tr:hover,.ot tbody tr:focus-visible{background:#0f2250;outline:none}.ot td.b{color:var(--apricot);font-weight:600}
+</style>
+<section class="band own" id="study" hidden><div class="in">
+  <span class="tagown" data-en="Only you can see this">يظهر لك وحدك</span>
+  <h2 data-en="What should we do with each plot?">ماذا نفعل بكل أرض؟</h2>
+  <p class="sub" data-en="Choose a plot or type its numbers. We compare selling it as it is, selling it after getting the licence, and building it to sell or to rent, with the profit, ROI and IRR of each. Then four building uses are compared on the same land.">اختر أرضًا أو اكتب أرقامها. نقارن بيعها كما هي، وبيعها بعد استخراج الرخصة، وبناءها للبيع أو للتأجير، مع الربح والعائد (ROI) والعائد السنوي (IRR) لكل خيار. ثم نقارن أربعة استخدامات للبناء على الأرض نفسها.</p>
+  <div class="lab">
+    <form id="sf" autocomplete="off">
+      <div class="grid2" id="sbase"></div>
+      <details id="sdet"><summary data-en="Costs, prices and assumptions">التكاليف والأسعار والافتراضات</summary><div id="sass"></div>
+        <button type="button" class="btn sm" id="sreset" data-en="Restore starting figures" style="margin-top:16px">استعادة الأرقام الأولية</button>
+        <p class="src"><span data-en="City-wide starting figures, not a valuation of your plot. Put in your contractor's quote and prices near the plot.">أرقام أولية على مستوى المدينة وليست تقييمًا لأرضك. ضع سعر مقاولك وأسعار الحي.</span><br>
+        <a href="https://www.bayut.sa/blog/تحليلات-السوق-السعودي/تكاليف-البناء-السعودية/" target="_blank" rel="noopener" data-en="Apartment and villa build cost: 2026 turnkey range of SAR 1,200–3,500 per m², Bayut. We used the upper part">تكلفة بناء الشقق والفلل: نطاق تسليم المفتاح 2026 من 1,200 إلى 3,500 ريال للمتر، بيوت. أخذنا الجزء الأعلى</a><br>
+        <a href="https://raghdan.sa/ar/market/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/" target="_blank" rel="noopener" data-en="Land value when no price is entered: average deal price in the district, 2026, Raghdan">قيمة الأرض إن لم تُدخل سعرها: متوسط صفقات الحي 2026، رغدان</a><br>
+        <a href="https://www.bayut.sa/blog/en/saudi-market-insights/riyadh-neighborhoods-with-the-highest-average-rental-prices/" target="_blank" rel="noopener" data-en="Rent: Riyadh average registered rent, apartments SAR 30,742 and villas SAR 104,449 a year, Bayut. Per m² assumes a 125 m² apartment and a 350 m² villa">الإيجار: متوسط العقود المسجلة في الرياض، الشقة 30,742 والفيلا 104,449 ريال سنويًا، بيوت. للمتر افترضنا شقة 125 م² وفيلا 350 م²</a><br>
+        <a href="https://www.okaz.com.sa/economy/saudi/2208671" target="_blank" rel="noopener" data-en="White land fee: finishing the building within the set period stops it, Okaz">رسم الأراضي البيضاء: إنجاز البناء خلال المدة النظامية يوقفه، عكاظ</a><br>
+        <a href="https://enterpriseam.com/ksa/2026/12/07/saudis-housing-cooldown-is-landing-on-villas-while-apartments-hold-the-market-up/" target="_blank" rel="noopener" data-en="Apartment price, Q3 2026: JLL">سعر الشقق، الربع الثالث 2026: JLL</a><br>
+        <a href="https://tradearabia.com/News/491318/Riyadh-Dammam-home-sales-surge-in-Q3-as-Jeddah-market-slows" target="_blank" rel="noopener" data-en="Villa price, Q3 2026: Trade Arabia">سعر الفلل، الربع الثالث 2026: تريد أرابيا</a><br>
+        <a href="https://publications.turnerandtownsend.com/global-construction-market-intelligence-2026/middle-east" target="_blank" rel="noopener" data-en="Office build cost uses the Riyadh average, 2026: Turner & Townsend">تكلفة المكاتب هي متوسط البناء في الرياض 2026: تيرنر وتاونسند</a><br>
+        <a href="https://www.cbre.com/insights/figures/saudi-arabia-real-estate-market-review-q2-2026" target="_blank" rel="noopener" data-en="Office rent is for prime buildings only, Q2 2026: CBRE">إيجار المكاتب للمباني الممتازة فقط، الربع الثاني 2026: CBRE</a><br>
+        <span data-en="The rest are assumptions for you to set: the price rise with a licence, design and licence cost, commission and the years.">وما عداها افتراضات تحددها أنت: زيادة السعر بعد الرخصة، وتكلفة التصميم والرخصة، والعمولة، والسنوات.</span></p>
+      </details>
+    </form>
+    <div><div id="opts"></div><p id="say"></p><p id="care" data-en="Starting prices are city averages, except office rent, which is for prime buildings. Offices look better here than they would in most districts, so enter your district's rent before you decide.">الأسعار الأولية متوسطات على مستوى المدينة، أما إيجار المكاتب فهو للمباني الممتازة. لذلك تبدو المكاتب هنا أفضل من واقعها في أغلب الأحياء، فأدخل إيجار حيّك قبل أن تقرر.</p><div id="uses"></div></div>
+  </div>
+  <div id="allopts"></div>
+</div></section>
+
+<style>
+#partner{background:#fff}#partner h2{max-width:20ch}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(28px,4vw,44px)}.way{display:flex;flex-direction:column;gap:12px;padding:30px 26px;border:1px solid var(--line);border-radius:10px;background:var(--light)}.way h3{font-size:23px}.way p{color:var(--soft)}.way .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:860px){.ways{grid-template-columns:minmax(0,1fr)}}
+.cta{position:relative;overflow:hidden;background:var(--night);color:#fff;text-align:center}.cta h2{max-width:22ch;margin:0 auto}.cta p{margin:14px auto 28px;max-width:52ch;color:#d4dbea}.cta .go{justify-content:center}
+footer{background:var(--deep);color:#fff;padding:56px max(5vw,16px) 28px}.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px 56px}footer .flogo{display:block;width:190px;height:auto;margin-bottom:18px}footer p+p{margin-top:8px}
+.fh{font:500 15px var(--head);color:var(--apricot);margin-bottom:12px}.flinks{display:grid;gap:4px;align-content:start}.flinks a,footer a{color:#fff;text-decoration:none}.flinks a:hover{color:var(--apricot)}#fdist{color:#c6cfdf;line-height:1.9}
+.fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:40px;padding-top:20px;border-top:1px solid #ffffff1f}.fine small{font-size:13px;line-height:1.7;color:#a7b2c6;max-width:80ch}.fine a{text-decoration:underline}
+@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="partner"><div class="in">
+  <h2 data-en="Three ways to work with us">ثلاث طرق للعمل معنا</h2>
+  <div class="ways" id="ways"></div>
+</div></section>
+<section class="band cta on-dark" id="contact">
+  <img src="akzan-style-960.jpg" alt="" loading="lazy">
+  <div class="in"><h2 data-en="Let's build the future on Riyadh land">لنبنِ المستقبل على أرض الرياض</h2>
+    <p data-en="Contact us to buy a plot, develop one with us or propose a project.">تواصل معنا لشراء أرض، أو تطويرها معنا، أو اقتراح مشروع.</p>
+    <div class="go"><span id="ctaWa"></span><a class="btn" href="#plots" data-en="Explore the plots">استكشف الأراضي</a></div></div>
+</section>
+</main>
+<footer>
+  <div class="in fgrid">
+    <div><img class="flogo" src="akzan-footer.png" width="520" height="585" alt="أكزان للاستثمار والتطوير العقاري | Akzan Real Estate Investment & Development"><p data-en="Riyadh, Saudi Arabia">الرياض، المملكة العربية السعودية</p><p id="fwa"></p></div>
+    <nav class="flinks" aria-label="روابط سريعة"><p class="fh" data-en="Quick links">روابط سريعة</p><a href="#style" data-en="Our style">طابعنا</a><a href="#approach" data-en="Our approach">نهجنا</a><a href="#plots" data-en="Plots">الأراضي</a><a href="#partner" data-en="Investors">المستثمرون</a><a href="#contact" data-en="Contact us">تواصل معنا</a></nav>
+    <div><p class="fh" data-en="Where our plots are">أحياء أراضينا</p><p id="fdist"></p></div>
+  </div>
+  <div class="in fine"><small><span data-en="The 3D buildings show size and character. They are not approved designs or a promise of what the municipality will permit.">المباني ثلاثية الأبعاد توضح الحجم والطابع، وليست تصاميم معتمدة ولا تعهدًا بما تسمح به الأمانة.</span>
+  <span data-en="District boundaries:">حدود الأحياء:</span> <a href="https://github.com/homaily/Saudi-Arabia-Regions-Cities-and-Districts" target="_blank" rel="noopener" data-en="open data collected from the National Address maps (GPL-2.0)">بيانات مفتوحة مجمّعة من خرائط العنوان الوطني (GPL-2.0)</a></small><small data-en="© Akzan Real Estate Investment & Development">© أكزان للاستثمار والتطوير العقاري</small></div>
+</footer>
+
+<style>
+dialog{border:0;border-radius:6px;padding:0;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 32px);color:var(--ink);background:#fff;overscroll-behavior:contain}dialog::backdrop{background:#040d22c7}
+dialog .dh{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:16px 20px;background:#fff;border-bottom:1.5px solid var(--line)}dialog .dh h3{flex:1;font-size:21px}dialog .db{padding:20px}
+.x{width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form .w{grid-column:1/-1}.form .hint{font-size:14px;font-weight:400;color:var(--soft)}.form .chk{display:flex;align-items:center;gap:10px;min-height:44px}.err{color:#b3261e;font-weight:600}
+table{width:100%;border-collapse:collapse}th,td{padding:11px 8px;border-bottom:1.5px solid var(--line);text-align:start;vertical-align:top}th{font-weight:500;color:var(--soft)}thead th{font-weight:600;color:var(--ink)}.scroll{overflow-x:auto}
+#toast{position:fixed;z-index:20;bottom:20px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 32px);background:var(--night);color:#fff;padding:12px 20px;border-radius:4px;border:1.5px solid #fff}
+@media(max-width:520px){.form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h3 id="dt"></h3><button class="x" id="dx" aria-label="إغلاق">×</button></div><div class="db" id="dbody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="core.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
