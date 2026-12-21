@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darah materials selector</title>
+<meta name="claude:search" content="A materials selection website for the Darah research centre and library in Riyadh. Browse the rooms from the architect's visualisations, choose a finish for each stone, timber, plaster, metal, lighting, furniture and planting item, and build a selection board to copy into a spreadsheet. Sand, stone and navy palette with Najdi triangle motifs. Also a material board, finishes schedule or spec picker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: arched hero window, space viewer with materials list, catalogue grid beside a sticky selection board. */
+:root {
+  --ink: #1b2a41;
+  --ink-soft: #46546a;
+  --stone: #ece8df;
+  --paper: #f8f6f1;
+  --line: #d8d1c2;
+  --brass: #9a6f2a;
+  --brass-soft: #ecdcb8;
+  --ok: #2f6b4f;
+  --display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --body: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --arabic: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --tri: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath d='M0 11 11 0 22 11Z' fill='%239a6f2a'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--stone); color: var(--ink); font: 400 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; border-radius: 4px; }
+.wrap { width: min(1280px, 100% - 32px); margin-inline: auto; }
+.ar { font-family: var(--arabic); direction: rtl; unicode-bidi: isolate; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; margin-inline-end: auto; }
+.brand b { font: 600 24px/1 var(--display); letter-spacing: 0.01em; }
+.brand span { font: 500 20px/1 var(--arabic); color: var(--brass); }
+.top nav { display: flex; gap: 6px; }
+.top nav a { text-decoration: none; padding: 8px 12px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--ink-soft); }
+.top nav a:hover { background: var(--stone); color: var(--ink); }
+.top .count { background: var(--ink); color: var(--paper); }
+.top .count:hover { background: var(--ink); color: var(--paper); opacity: .9; }
+
+/* hero */
+.hero { background: var(--paper); border-bottom: 1px solid var(--line); }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; padding-block: 56px 64px; }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); margin-bottom: 18px; }
+.eyebrow::before { content: ""; width: 22px; height: 11px; background: var(--tri); }
+.hero h1 { font-size: clamp(38px, 5.4vw, 68px); }
+.hero h1 em { font-style: italic; color: var(--brass); }
+.hero p.lead { font-size: 18px; max-width: 54ch; color: var(--ink-soft); margin: 22px 0 28px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; border: 1px solid var(--ink); background: transparent; font-weight: 500; font-size: 15px; text-decoration: none; cursor: pointer; }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(27,42,65,.14); }
+.stats { display: flex; flex-wrap: wrap; gap: 28px 40px; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
+.stats div { display: grid; gap: 2px; }
+.stats b { font: 500 34px/1 var(--display); font-variant-numeric: tabular-nums; }
+.stats span { font-size: 13px; color: var(--ink-soft); }
+.bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 10px; width: 180px; }
+.bar i { display: block; height: 100%; width: 0; background: var(--brass); transition: width .3s; }
+.arch-box { display: grid; gap: 14px; justify-items: center; }
+.arch { width: min(100%, 440px); aspect-ratio: 4 / 5; border-radius: 999px 999px 6px 6px; overflow: hidden; border: 6px solid var(--paper); outline: 1px solid var(--line); box-shadow: 0 24px 50px -24px rgba(27,42,65,.45); background: var(--stone); }
+.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.toggle { display: inline-flex; padding: 4px; background: var(--stone); border-radius: 999px; }
+.toggle button { border: 0; background: transparent; padding: 6px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; cursor: pointer; color: var(--ink-soft); }
+.toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.tri-band { height: 11px; background: var(--tri) repeat-x 0 0; }
+
+/* sections */
+section.block { padding-block: 64px 24px; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-bottom: 28px; }
+.sec-head h2 { font-size: clamp(28px, 3.4vw, 40px); }
+.sec-head p { margin: 6px 0 0; color: var(--ink-soft); max-width: 60ch; }
+
+/* space viewer */
+.viewer { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 20px; }
+.stage { position: relative; background: var(--ink); border-radius: 10px; overflow: hidden; min-height: 320px; display: grid; place-items: center; }
+.stage img { width: 100%; height: 100%; max-height: 640px; object-fit: contain; background: #20252e; }
+.stage .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 16px; background: linear-gradient(transparent, rgba(16,22,33,.82)); color: #fff; display: flex; justify-content: space-between; align-items: end; gap: 12px; }
+.stage .cap h3 { font-size: 26px; }
+.stage .cap small { opacity: .8; font-size: 13px; }
+.stage .arrows { display: flex; gap: 8px; }
+.stage .arrows button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: rgba(16,22,33,.45); color: #fff; cursor: pointer; font-size: 18px; }
+.stage .arrows button:hover { background: rgba(16,22,33,.8); }
+.uselist { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; min-height: 0; }
+.uselist h3 { font-size: 22px; }
+.uselist .sub { font-size: 14px; color: var(--ink-soft); margin: 4px 0 14px; }
+.uselist ul { list-style: none; padding: 0; margin: 0; overflow: auto; max-height: 470px; display: grid; gap: 2px; }
+.uselist li button { width: 100%; display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; text-align: start; border: 0; background: transparent; padding: 8px 8px; border-radius: 8px; cursor: pointer; }
+.uselist li button:hover { background: var(--stone); }
+.uselist .nm { font-weight: 500; font-size: 15px; line-height: 1.25; }
+.uselist .st { font-size: 12px; color: var(--ink-soft); }
+.uselist .st.on { color: var(--ok); font-weight: 600; }
+.progress-line { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+.thumbs { display: flex; gap: 10px; margin-top: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+.thumbs button { flex: 0 0 auto; width: 148px; min-width: 0; scroll-snap-align: start; border: 2px solid transparent; background: none; padding: 0; border-radius: 8px; cursor: pointer; text-align: start; }
+.thumbs img { width: 100%; height: 88px; object-fit: cover; border-radius: 6px; }
+.thumbs span { display: block; font-size: 12.5px; line-height: 1.3; padding: 6px 2px 0; color: var(--ink-soft); }
+.thumbs button[aria-pressed="true"] { border-color: var(--brass); }
+.thumbs button[aria-pressed="true"] span { color: var(--ink); font-weight: 600; }
+
+/* swatches */
+.sw { position: relative; display: block; border-radius: 6px; background: linear-gradient(135deg, var(--a), var(--b)); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); flex: none; }
+.sw::after { content: ""; position: absolute; inset: 0; mix-blend-mode: multiply; opacity: .5; background-size: auto; }
+.tex-stone::after, .tex-sand::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .38 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.tex-plaster::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .8 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.tex-wood::after { background-image: repeating-linear-gradient(92deg, rgba(60,35,10,.22) 0 1px, transparent 1px 5px), repeating-linear-gradient(88deg, rgba(60,35,10,.16) 0 2px, transparent 2px 11px); opacity: .35; }
+.tex-metal::after { background-image: linear-gradient(115deg, rgba(255,255,255,.55) 0 18%, transparent 30% 55%, rgba(255,255,255,.35) 68%, transparent 82%); mix-blend-mode: soft-light; opacity: 1; }
+.tex-glass::after { background-image: linear-gradient(125deg, rgba(255,255,255,.75), transparent 45%, rgba(255,255,255,.35) 70%, transparent); mix-blend-mode: soft-light; opacity: 1; }
+.tex-fabric::after { background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 1px, transparent 1px 3px); opacity: .7; }
+.tex-leather::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='.5' numOctaves='2' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .1 0 0 0 0 .05 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='80' height='80' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .55; }
+.tex-green::after { background-image: radial-gradient(circle at 25% 30%, rgba(255,255,255,.28) 0 6px, transparent 7px), radial-gradient(circle at 70% 65%, rgba(0,0,0,.22) 0 8px, transparent 9px), radial-gradient(circle at 60% 20%, rgba(255,255,255,.18) 0 5px, transparent 6px); opacity: 1; mix-blend-mode: normal; }
+.tex-light::after { background-image: radial-gradient(circle at 50% 100%, rgba(255,255,255,.8), transparent 70%); mix-blend-mode: screen; opacity: 1; }
+.sw.s28 { width: 28px; height: 28px; border-radius: 6px; }
+.sw.s44 { width: 44px; height: 44px; }
+.sw.s56 { width: 56px; height: 56px; border-radius: 8px; }
+.sw.img::after { display: none; }
+.strip { display: flex; height: 40px; border-radius: 8px; overflow: hidden; margin: 10px 0 2px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+.strip span { flex: 1; background-size: cover; background-position: center; }
+
+/* catalogue + board */
+.shop { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: start; }
+.filters { display: grid; gap: 12px; margin-bottom: 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 7px 14px; font-size: 14px; cursor: pointer; font-weight: 500; }
+.chips button:hover { border-color: var(--ink); }
+.chips button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.row input[type="search"], .row select { padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); min-width: 0; }
+.row input[type="search"] { flex: 1 1 220px; }
+.row label.chk { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink-soft); }
+.result-count { font-size: 14px; color: var(--ink-soft); margin-inline-start: auto; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 80px; transition: box-shadow .2s, border-color .2s; }
+.card.has { border-color: var(--brass); box-shadow: 0 0 0 1px var(--brass); }
+.card.flash { animation: flash 1.4s ease; }
+@keyframes flash { 0%,60% { box-shadow: 0 0 0 4px var(--brass-soft), 0 0 0 5px var(--brass); } }
+.card .cat { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.pill { font-size: 11.5px; letter-spacing: 0; text-transform: none; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--stone); color: var(--ink-soft); }
+.has .pill { background: var(--ok); color: #fff; }
+.card h3 { font-size: 23px; margin-top: 6px; }
+.card .ar-name { display: block; font: 500 16px/1.5 var(--arabic); color: var(--ink-soft); margin-top: 2px; }
+.opts { display: grid; gap: 8px; }
+.opt { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; text-align: start; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px; cursor: pointer; }
+.opt:hover { border-color: var(--ink); }
+.opt[aria-pressed="true"] { border-color: var(--brass); background: #fbf5e8; box-shadow: 0 0 0 1px var(--brass); }
+.opt .t { display: grid; gap: 1px; font-size: 14.5px; font-weight: 500; line-height: 1.3; }
+.opt .src { font-size: 12px; font-weight: 400; color: var(--ink-soft); }
+.note { font-size: 14px; color: var(--ink-soft); margin: 0; }
+.uses { display: flex; flex-wrap: wrap; gap: 6px; }
+.uses button { border: 1px solid var(--line); background: var(--stone); border-radius: 6px; padding: 2px 8px; font-size: 12px; cursor: pointer; color: var(--ink-soft); }
+.uses button:hover { border-color: var(--ink); color: var(--ink); }
+.card footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 14px; }
+.card footer a { font-weight: 500; text-decoration-color: var(--brass); text-underline-offset: 3px; }
+.card footer button { border: 0; background: none; color: var(--ink-soft); text-decoration: underline; cursor: pointer; font-size: 14px; }
+.empty { padding: 40px; text-align: center; color: var(--ink-soft); background: var(--paper); border: 1px dashed var(--line); border-radius: 12px; grid-column: 1 / -1; }
+
+.board { position: sticky; top: 76px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; max-height: calc(100vh - 96px); }
+.board header { padding: 18px 18px 12px; border-bottom: 1px solid var(--line); }
+.board h2 { font-size: 26px; }
+.board header p { margin: 4px 0 0; font-size: 14px; color: var(--ink-soft); }
+.board .items { overflow: auto; padding: 8px 18px; flex: 1; min-height: 120px; }
+.board .grp { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brass); margin: 14px 0 6px; }
+.bitem { display: grid; grid-template-columns: 28px 1fr auto; gap: 4px 10px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--stone); }
+.bitem .nm { font-weight: 500; font-size: 14.5px; line-height: 1.25; }
+.bitem .op { font-size: 13px; color: var(--ink-soft); }
+.bitem .x { border: 0; background: none; cursor: pointer; font-size: 18px; line-height: 1; color: var(--ink-soft); padding: 2px 6px; border-radius: 4px; }
+.bitem .x:hover { color: #a12; background: var(--stone); }
+.bitem .more { grid-column: 2 / 4; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.bitem input { padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; min-width: 0; background: #fff; }
+.board .none { padding: 24px 4px; color: var(--ink-soft); font-size: 14px; }
+.board footer { padding: 14px 18px 18px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.board footer .btn { justify-content: center; }
+.board footer .links { display: flex; justify-content: space-between; font-size: 13px; }
+.board footer .links button { border: 0; background: none; text-decoration: underline; color: var(--ink-soft); cursor: pointer; }
+.copybox { width: 100%; height: 120px; font: 12px/1.4 ui-monospace, monospace; border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.msg { font-size: 13px; color: var(--ok); min-height: 18px; }
+
+footer.site { margin-top: 72px; background: var(--ink); color: #d7dde8; padding-block: 40px 48px; }
+footer.site .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px 48px; }
+footer.site h3 { color: #fff; font-size: 24px; margin-bottom: 8px; }
+footer.site p { margin: 0 0 10px; font-size: 14px; max-width: 62ch; }
+footer.site .tri-band { margin-bottom: 0; }
+
+.fab { display: none; }
+.lang { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500; cursor: pointer; }
+.lang:hover { border-color: var(--ink); }
+.card .ar-name.en { font: 400 14px/1.5 var(--body); color: var(--ink-soft); }
+html[lang="ar"] { --display: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; --body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { line-height: 1.35; letter-spacing: 0; font-weight: 600; }
+html[lang="ar"] .hero h1 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.3; }
+html[lang="ar"] .hero h1 em { font-style: normal; }
+html[lang="ar"] .eyebrow, html[lang="ar"] .card .cat, html[lang="ar"] .board .grp, html[lang="ar"] footer.site h3 { letter-spacing: 0; text-transform: none; }
+html[lang="ar"] .pill { font-size: 12px; }
+
+@media (max-width: 1040px) {
+  .shop { grid-template-columns: 1fr; }
+  .board { position: static; max-height: none; }
+  .board .items { max-height: 520px; }
+  .viewer { grid-template-columns: 1fr; }
+  .uselist ul { max-height: 300px; }
+  .fab { display: inline-flex; position: fixed; inset-inline-end: 16px; bottom: 16px; z-index: 30; box-shadow: 0 10px 24px rgba(27,42,65,.3); }
+}
+@media (max-width: 820px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 36px; padding-block: 36px 44px; }
+  .arch { width: min(100%, 340px); }
+  .top nav a:not(.count) { display: none; }
+  footer.site .wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .grid { grid-template-columns: 1fr; }
+  .bitem .more { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" data-go="top"><b>Darah</b><span lang="ar">دارة</span></a>
+    <nav aria-label="Sections">
+      <a href="#spaces" data-go="spaces" data-i18n="navSpaces">Spaces</a>
+      <a href="#materials" data-go="materials" data-i18n="navMaterials">Materials</a>
+      <a href="#board" data-go="board" class="count"><span data-i18n="navSel">Selection</span> <span id="navCount">0</span></a>
+    </nav>
+    <button type="button" class="lang" id="langBtn">العربية</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" data-i18n="eyebrow">Materials selector · Riyadh</div>
+      <h1><span data-i18n="h1a">Choose every material for Darah,</span> <em data-i18n="h1b">sourced in Riyadh.</em></h1>
+      <p class="lead" data-i18n="lead">Every finish below comes from the architect's visualisations: the sand-coloured tower, the oak library, the glazed courtyard roof. Pick an option for each one, add a supplier, and copy the finished schedule.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#spaces" data-go="spaces" data-i18n="btnSpaces">Start with the spaces</a>
+        <a class="btn" href="#materials" data-go="materials" data-i18n="btnAll">Browse all materials</a>
+      </div>
+      <div class="stats">
+        <div><b id="statSpaces">12</b><span data-i18n="stSpaces">rooms and views</span></div>
+        <div><b id="statTotal">35</b><span data-i18n="stTotal">materials to choose</span></div>
+        <div><b id="statSel">0</b><span data-i18n="stSel">chosen so far</span><div class="bar" aria-hidden="true"><i id="statBar"></i></div></div>
+      </div>
+    </div>
+    <div class="arch-box">
+      <div class="arch"><img id="heroImg" src="img/day.jpg" alt="Courtyard with the sandstone tower under a geodesic glass roof"></div>
+      <div class="toggle" role="group" aria-label="Time of day">
+        <button type="button" id="heroDay" aria-pressed="true" data-i18n="day">Day</button>
+        <button type="button" id="heroNight" aria-pressed="false" data-i18n="night">Night</button>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="tri-band" aria-hidden="true"></div>
+
+<section class="block" id="spaces">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="spH2">Walk through the rooms</h2>
+        <p data-i18n="spP">Select a view to see which materials appear in it. Click a material to jump to its options.</p>
+      </div>
+    </div>
+    <div class="viewer">
+      <div class="stage">
+        <img id="stageImg" alt="">
+        <div class="cap">
+          <div><h3 id="stageTitle"></h3><small id="stageGroup"></small></div>
+          <div class="arrows"><button type="button" id="prevSpace" aria-label="Previous view">←</button><button type="button" id="nextSpace" aria-label="Next view">→</button></div>
+        </div>
+      </div>
+      <div class="uselist">
+        <h3 data-i18n="useH">Materials in this view</h3>
+        <p class="sub" id="useSub"></p>
+        <ul id="useList"></ul>
+        <div class="progress-line" id="useProg"></div>
+      </div>
+    </div>
+    <div class="thumbs" id="thumbs" aria-label="All views"></div>
+  </div>
+</section>
+
+<section class="block" id="materials">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="matH2">Materials</h2>
+        <p data-i18n="matP">Three options each, with the Riyadh sourcing route noted. Choose one per material; choose it again to clear it.</p>
+      </div>
+    </div>
+    <div class="shop">
+      <div>
+        <div class="filters">
+          <div class="chips" id="catChips" role="group" aria-label="Category"></div>
+          <div class="row">
+            <input type="search" id="q" placeholder="Search materials, e.g. oak, lantern, paving" aria-label="Search materials">
+            <select id="spaceSel" aria-label="Filter by space"></select>
+            <label class="chk"><input type="checkbox" id="onlyOpen"> <span data-i18n="onlyOpen">Not chosen yet</span></label>
+            <span class="result-count" id="resCount"></span>
+          </div>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+
+      <aside class="board" id="board" aria-label="Selection board">
+        <header>
+          <h2 data-i18n="boardH">Selection board</h2>
+          <p id="boardSub">Nothing chosen yet.</p>
+        </header>
+        <div class="items" id="boardItems"></div>
+        <footer>
+          <button type="button" class="btn primary" id="copyBtn" data-i18n="copyBtn">Copy as spreadsheet table</button>
+          <div class="msg" id="copyMsg" role="status"></div>
+          <textarea class="copybox" id="copyBox" hidden readonly aria-label="Selection table, select all and copy"></textarea>
+          <div class="links"><span data-i18n="pasteHint">Paste into Excel or Google Sheets</span><button type="button" id="clearAll">Clear all</button></div>
+        </footer>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<a class="btn primary fab" href="#board" data-go="board">Selection <span id="fabCount">0</span> / 35</a>
+
+<footer class="site">
+  <div class="tri-band" aria-hidden="true" style="margin:-40px 0 36px"></div>
+  <div class="wrap">
+    <div>
+      <h3>Darah <span class="ar" lang="ar">دارة</span></h3>
+      <p data-i18n="footP1">Interior and courtyard visualisations by Stanhope Gate Architecture (SGA), issued 25 October 2025. Images are used here only to show where each material appears.</p>
+    </div>
+    <div>
+      <p><b data-i18n="footB">Before you order.</b> <span data-i18n="footP2">Source tags (local or imported) are indicative. This page lists no prices, lead times or named suppliers. The supplier links open a map search for Riyadh, so confirm availability, samples and test certificates directly. Riyadh summers pass 45 °C with dust and strong UV, so ask every supplier for performance data in those conditions.</span></p>
+    </div>
+  </div>
+</footer>
+
+<script src="ar.js"></script>
+<script>
+"use strict";
+/* ---------- data ---------- */
+const SPACES = [
+  { id: "day",     name: "Courtyard view",                  grp: "Courtyard",  img: "day" },
+  { id: "night",   name: "Courtyard at night",              grp: "Courtyard",  img: "night" },
+  { id: "sw",      name: "Courtyard, south-west",           grp: "Courtyard",  img: "sw" },
+  { id: "mezz",    name: "Café space and mezzanine",        grp: "Courtyard",  img: "mezz" },
+  { id: "cafe",    name: "Café",                            grp: "Courtyard",  img: "cafe" },
+  { id: "lib",     name: "Courtyard reading space",         grp: "Library",    img: "lib" },
+  { id: "gal",     name: "Library and display gallery",     grp: "Library",    img: "gal" },
+  { id: "read",    name: "First floor reading room",        grp: "Library",    img: "read" },
+  { id: "glounge", name: "Ground floor lounge and display", grp: "Lounges",    img: "glounge" },
+  { id: "rlounge", name: "First floor researchers lounge",  grp: "Lounges",    img: "rlounge" },
+  { id: "rec",     name: "Reception pavilion, main desk",   grp: "Reception",  img: "rec" },
+  { id: "shop",    name: "Reception pavilion, lobby and shop", grp: "Reception", img: "shop" }
+];
+const CATS = {
+  stone: "Stone and masonry", wood: "Timber and joinery", plaster: "Plaster and surfaces",
+  metal: "Glazing and metalwork", light: "Lighting", furn: "Furniture and textiles", green: "Planting"
+};
+const SRC = { L: "Made or quarried in Saudi Arabia", I: "Imported, via Riyadh distributors" };
+
+// m(id, cat, name, arabic, spaces, texture, note, search, options[[label, source, colourA, colourB]])
+const m = (id, cat, name, ar, sp, tex, note, q, opts) => ({ id, cat, name, ar, sp: sp.split(" "), tex, note, q, opts });
+const MATS = [
+  m("walls","stone","Tower and courtyard walls","جدران البرج والفناء","day night sw mezz cafe","sand",
+    "Tapered Najdi walls in one continuous sand tone. Check the colour under the solar-control roof glass, not only in daylight.","sandstone supplier Riyadh",
+    [["Tooled local sandstone","L","#d9bd8f","#c4a272"],["Hand-finished lime render, sand","L","#dcc5a0","#cdb08a"],["Sandstone-effect GRC panels","L","#d6bb92","#c2a37a"]]),
+  m("ashlar","stone","Coursed limestone blockwork","بناء الحجر الجيري المنتظم","mezz cafe sw","stone",
+    "Pale honed blocks laid in regular courses. Keep joints to 3–5 mm for the crisp line in the renders.","limestone supplier Riyadh",
+    [["Honed pale limestone, 600 × 300","L","#e3d6bd","#d2c2a3"],["Split-face limestone","L","#d8c8a8","#c3b18e"],["Honed travertine","I","#e0d0b2","#cdbb98"]]),
+  m("relief","stone","Triangle relief and parapets","الشرفات والزخارف المثلثة","day night","plaster",
+    "White crenellated parapet and incised triangles, the Najdi signature, set bright against the sand walls.","lime plaster contractor Riyadh",
+    [["White lime-plaster relief","L","#f2ece0","#e4dac8"],["Cast stone","L","#ece3d2","#d9ccb4"],["Carved limestone","L","#eee6d6","#dcd0b8"]]),
+  m("paving","stone","Courtyard paving","أرضيات الفناء","day night sw mezz cafe","stone",
+    "Large format, honed, with R11 slip resistance. A light colour keeps the surface cooler under the glazed roof.","limestone tiles supplier Riyadh",
+    [["Honed pale limestone, 600 × 900","L","#e6dcc8","#d6c9ae"],["Beige marble, honed","I","#e2d3bb","#cfbd9f"],["Stone-look porcelain, anti-slip","L","#e0d6c3","#cfc3ac"]]),
+  m("floor","stone","Interior floor stone","أرضيات الحجر الداخلية","lib read rlounge gal rec shop","stone",
+    "A warm, softly veined honed floor runs through every interior view. Keep the tone the same from room to room.","marble supplier Riyadh",
+    [["Cream marble, honed","I","#e8dcc6","#d8c9ad"],["Beige limestone, honed","L","#e4d6bc","#d2c2a4"],["Light travertine, filled","I","#e6d8bd","#d3c3a1"]]),
+  m("mosaic","stone","Mosaic border and rug","إطار الفسيفساء والسجاد","glounge","fabric",
+    "A key-pattern border frames a patterned field. Inlay is permanent; a rug costs less and can be moved.","marble mosaic Riyadh",
+    [["Waterjet marble inlay, key pattern","I","#c9b48f","#9a8560"],["Stone mosaic tesserae","I","#cbb890","#a8946b"],["Hand-knotted wool rug, bordered","I","#d5c3a2","#b49f78"]]),
+  m("counter","stone","Café counter top","سطح كاونتر المقهى","mezz cafe","stone",
+    "A curved counter on a fluted base. Pick a honed, stain-resistant top.","marble countertop Riyadh",
+    [["Honed travertine","I","#e6d8bf","#d5c5a6"],["Pale marble, honed","I","#ece4d4","#d9cdb6"],["Engineered quartz, warm white","I","#efe9dc","#ddd4c2"]]),
+
+  m("oakpanel","wood","Oak wall panelling","كسوة خشب البلوط","glounge shop rec","wood",
+    "Raised-panel lining with the grain running vertically. Keep moisture content stable for air-conditioned rooms, and check fire ratings.","oak veneer panels supplier Riyadh",
+    [["Natural white oak veneer","I","#a07350","#8f6343"],["Fumed oak veneer, darker","I","#765236","#5f3f28"],["Oak-look HPL laminate","I","#a67a56","#92684a"]]),
+  m("shelving","wood","Library shelving and ladders","رفوف المكتبة والسلالم","lib gal read","wood",
+    "Floor-to-vault oak shelving with rolling ladders on a dark metal rail. Shelf depth and loading follow the archive volumes.","joinery workshop Riyadh",
+    [["Solid oak with veneered panels","I","#a87848","#986538"],["Oak veneer on MDF","I","#9d6f44","#8a5c34"],["Ash veneer, lighter","I","#d3b48a","#bd9a6f"]]),
+  m("vault","wood","Timber barrel-vault ceiling","سقف خشبي مقبّب","lib","wood",
+    "Curved veneered panels on a rib frame, with a coffered inset and a linear light.","false ceiling contractor Riyadh",
+    [["Bent plywood, oak veneer","I","#a77543","#986538"],["Curved MDF, oak veneer","I","#9f6e40","#8c5d36"],["Acoustic slatted oak","I","#94653a","#80552f"]]),
+  m("tables","wood","Reading tables and desk inlay","طاولات القراءة والتطعيم","lib read","leather",
+    "Long oak tables with a burgundy or rose inlay strip. The inlay should resist hand oils and sun.","custom furniture workshop Riyadh",
+    [["Oak with burgundy leather inlay","I","#8c4a46","#6f3835"],["Oak with rose wool-felt inlay","I","#b9807a","#a06a64"],["Oak with linoleum inlay","I","#a8625a","#8d4d46"]]),
+  m("fluted","wood","Fluted timber cladding","كسوة خشبية مخددة","mezz cafe","wood",
+    "Vertical flutes wrap the curved café counter. Use flexible or segmented panels to follow the curve.","fluted wood panels Riyadh",
+    [["Fluted oak veneer, flexible","I","#967551","#7b5c3e"],["Fluted MDF, painted sand","L","#cdb48c","#b99d75"],["Fluted GRC panel","L","#d4be9b","#c0a882"]]),
+  m("lattice","wood","Carved lattice screens","المشربية والنقوش المفرغة","read rec","wood",
+    "Diamond-cut lattice above the reading desks and a perforated screen at reception. It filters light and hides services.","mashrabiya CNC wood Riyadh",
+    [["CNC-cut solid timber","L","#c9996a","#bc8d5e"],["Carved GRG or gypsum","L","#e0cfae","#cdba95"],["Laser-cut brass or bronze","L","#b98a4a","#8f6a35"]]),
+  m("najdi","wood","Najdi triangle wall panel","لوحة المثلثات النجدية","rec","wood",
+    "An ochre panel with inlaid triangles forms the feature wall behind the lift.","wood marquetry inlay Riyadh",
+    [["Walnut and maple marquetry","I","#a0622b","#7d421a"],["CNC-engraved oak, painted inlay","L","#b0732f","#8d5522"],["Brass inlay in timber","L","#b3822f","#8f6523"]]),
+
+  m("plaster","plaster","Interior wall plaster","بياض الجدران الداخلية","read rlounge gal rec shop","plaster",
+    "Warm ochre, matte and lightly textured, as in the reading room. It softens the light and hides small movements.","lime plaster supplier Riyadh",
+    [["Hand-troweled lime plaster","L","#e2c291","#d1ae78"],["Clay-based plaster","I","#dcb98a","#caa475"],["Microcement, sand tone","L","#e0c59a","#cfb184"]]),
+  m("mouldings","plaster","Ceiling mouldings and lantern ceilings","كرانيش وأسقف الفوانيس","glounge read rec","plaster",
+    "Octagonal coves, stepped cornices and recessed light lines. Fibrous plaster or GRG gives crisp profiles.","GRG gypsum decoration Riyadh",
+    [["GRG (glass-reinforced gypsum)","L","#ecd9b4","#dcc79f"],["Fibrous plaster, site-fixed","L","#efdfbd","#dfcba3"],["Painted drywall bulkheads","L","#f0e2c6","#e1d0ad"]]),
+  m("galvault","plaster","Gallery vaulted ceiling","سقف الرواق المقبّب","gal","plaster",
+    "A barrel vault with skylit lunettes brings daylight to the shelves. Add UV filtering where paper is stored.","GRG vault contractor Riyadh",
+    [["GRG vault panels","L","#ecd8b0","#dcc59a"],["Plastered masonry vault","L","#e6cfa4","#d4bb8e"],["Lightweight fibre-plaster shell","L","#eedcb8","#ddc9a1"]]),
+
+  m("frame","metal","Geodesic roof frame","هيكل السقف الهندسي","day night mezz","metal",
+    "A triangulated grid in a champagne metal tone spans the courtyard. Allow for thermal movement under Riyadh's summer heat.","steel structure fabricator Riyadh",
+    [["Champagne anodised aluminium","L","#cdb792","#b49c74"],["Painted structural steel, bronze PVDF","L","#a8896a","#8a6d4f"],["Stainless steel, satin","I","#c5c2ba","#aaa69c"]]),
+  m("roofglass","metal","Courtyard roof glazing","زجاج سقف الفناء","day night mezz","glass",
+    "Needs low solar heat gain and clear daylight. Ceramic frit can soften the sun patterns on the paving.","laminated glass supplier Riyadh",
+    [["Laminated low-e, solar control","L","#bcd3e0","#9dbccd"],["Fritted glass with low-e","L","#c8d8df","#abc2cd"],["Electrochromic glass","I","#8aa4bd","#6d89a5"]]),
+  m("bronzeframe","metal","Bronze glazed doors and windows","أبواب ونوافذ برونزية","glounge rlounge cafe rec shop read","metal",
+    "Slim dark frames hold tall openings. Thermal-break profiles and dust seals matter here.","aluminium windows doors supplier Riyadh",
+    [["Aluminium, dark bronze anodised","L","#5a4636","#3f3025"],["Steel-look aluminium, bronze PVDF","L","#4d3c2f","#352920"],["Solid bronze, hand-finished","I","#7b5a38","#5c4128"]]),
+  m("balustrade","metal","Glass balustrade and handrail","درابزين زجاجي ومقبض","day night rlounge","metal",
+    "Frameless glass with a slim handrail along the bridge and the landing.","glass balustrade supplier Riyadh",
+    [["Brushed stainless handrail","L","#c9c6bf","#aeaba3"],["Satin brass handrail","I","#c9a15a","#a8803c"],["Bronze handrail","I","#8a6540","#6b4b2d"]]),
+  m("lift","metal","Glass lift and shaft","المصعد الزجاجي","rec shop rlounge","metal",
+    "A panoramic car with a bronze frame at reception, and brushed metal doors upstairs.","elevator supplier Riyadh",
+    [["Bronze-framed glass car","I","#6b4d33","#4c3624"],["Brushed brass doors","I","#c6a257","#a1803a"],["Stainless doors, champagne finish","I","#cfc0a0","#b3a384"]]),
+  m("grilles","metal","Tree grilles and linear drains","شبك الأشجار والمصارف","day night mezz cafe sw","metal",
+    "Round tree grilles and a slim drain line in aged bronze or iron.","cast iron grating supplier Riyadh",
+    [["Cast bronze","I","#8a6540","#6b4b2d"],["Cast iron, bronze coating","L","#6f5238","#523b28"],["Stainless steel, bronze PVD","L","#97774f","#78593a"]]),
+
+  m("lanterns","light","Octagonal lanterns","الفوانيس الثمانية","glounge read","metal",
+    "Faceted lanterns with scalloped opal glass, framed by the ceiling cove.","custom lighting fixtures Riyadh",
+    [["Brass frame, opal glass","I","#c1994f","#9c7a35"],["Bronze frame, alabaster-effect glass","I","#8a6540","#6b4b2d"],["Custom-made, brushed brass","L","#b99448","#957431"]]),
+  m("sconces","light","Wall sconces","إضاءة الجدران","glounge read rec","metal",
+    "Tall sconces in brass or bronze with warm 2700 K light, paired at panel joints.","wall lights supplier Riyadh",
+    [["Brass, opal diffuser","I","#c9a15a","#a8803c"],["Bronze, ribbed glass","I","#8a6540","#6b4b2d"],["Satin nickel, linen shade","I","#c7c3b9","#aaa69b"]]),
+  m("tasklamps","light","Reading lamps","مصابيح القراءة","lib read","metal",
+    "Slim bar lamps on desk edges. Choose a flicker-free LED with an adjustable head.","desk lamp supplier Riyadh",
+    [["Bronze bar lamp, LED","I","#8a6540","#6b4b2d"],["Brass bar lamp, LED","I","#c9a15a","#a8803c"],["Black steel bar lamp","I","#3c3f44","#26282c"]]),
+  m("cafelamps","light","Café pendants","معلّقات المقهى","mezz cafe","metal",
+    "Spun metal domes in warm bronze hang over the counter.","pendant lights supplier Riyadh",
+    [["Spun copper","I","#b8693d","#8f4d28"],["Spun brass","I","#c9a15a","#a8803c"],["Aged bronze","I","#7a5a3a","#5a4029"]]),
+  m("cove","light","Cove and shelf lighting","إضاءة مخفية","lib gal glounge rlounge rec shop","light",
+    "Warm LED lines sit in coves, under shelves and along the vault. Use CRI 90+ for books and artefacts.","LED lighting supplier Riyadh",
+    [["LED strip 2700 K, CRI 90+","I","#ffe0a8","#f5c878"],["LED strip 3000 K, CRI 95","I","#ffe6b8","#f7d08a"],["Fibre optic, museum grade","I","#fff0cf","#f1d9a0"]]),
+
+  m("armchairs","furn","Courtyard armchairs","كراسي الفناء الجلدية","day night sw mezz cafe","leather",
+    "Rounded tub chairs in cognac leather. Choose UV- and heat-stable leather for the semi-outdoor courtyard.","leather sofa manufacturer Riyadh",
+    [["Full-grain leather, cognac","I","#b26a32","#8f5122"],["Aniline leather, tan","I","#c0803f","#a06a31"],["Performance fabric, cognac","I","#b5733a","#955b2a"]]),
+  m("upholstery","furn","Lounge upholstery","تنجيد الأرائك","glounge rlounge cafe","fabric",
+    "Greige and ivory bouclé and linen on sofas and bar stools. Pick a high rub count and stain protection.","upholstery fabric supplier Riyadh",
+    [["Linen blend, greige","I","#bdb09b","#a89a84"],["Bouclé, ivory","I","#ebe4d6","#d8cfbd"],["Performance weave, stone","I","#c8bda9","#b3a68f"]]),
+  m("readchairs","furn","Reading chairs","كراسي القراءة","lib read","wood",
+    "Oak-framed chairs with a soft seat. Choose a seat that wears well under long daily use.","office chair supplier Riyadh",
+    [["Oak frame, leather seat","I","#a97a4f","#8f6343"],["Oak frame, linen seat","I","#c8a97f","#a98b62"],["Ash frame, wool seat","I","#d0b48c","#b5986f"]]),
+  m("lining","furn","Display case lining","تبطين خزائن العرض","glounge shop rec","fabric",
+    "A deep terracotta fabric behind manuscripts makes pages glow. Use acid-free, lightfast materials.","museum display cases Riyadh",
+    [["Terracotta wool felt","I","#a8482f","#8a3a25"],["Oxblood linen","I","#7e3a32","#642d27"],["Sand silk, neutral","I","#d9c4a0","#c3ab85"]]),
+
+  m("trees","green","Courtyard trees","أشجار الفناء","day night sw mezz cafe","green",
+    "Broad evergreen canopies in the covered courtyard. Plan irrigation and light levels under the glazing.","plant nursery Riyadh",
+    [["Olive","L","#7a8a56","#5c6b3d"],["Ficus","L","#4f6e3f","#3b5530"],["Sidr, native","L","#6f8658","#587044"]]),
+  m("planters","green","Planters and underplanting","أحواض النباتات","sw cafe","stone",
+    "Low planters with layered shade plants at the courtyard edges.","landscape planters Riyadh",
+    [["Board-formed concrete planter","L","#bdb7aa","#a6a094"],["Limestone planter","L","#dccfb4","#c8b99a"],["Corten steel planter","L","#8a5a3c","#6d4429"]]),
+  m("palms","green","Date palms","نخيل التمر","rec","green",
+    "Seen through the reception windows, the date palm is the local landscape. Confirm trunk height and transplant season.","date palm nursery Riyadh",
+    [["Khalas","L","#6f8a4a","#556f35"],["Sukkari","L","#7a9452","#5f7a3a"],["Barhi","L","#688247","#4f6a32"]])
+];
+const byId = Object.fromEntries(MATS.map(x => [x.id, x]));
+const spById = Object.fromEntries(SPACES.map(x => [x.id, x]));
+
+/* ---------- state ---------- */
+const KEY = "darah-materials-v1";
+let st = { sel: {}, sup: {}, nt: {} };
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.sel) st = { sel: s.sel || {}, sup: s.sup || {}, nt: s.nt || {} }; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const ui = { cat: "all", q: "", space: "all", open: false, view: "day" };
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, kids = []) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") n.className = v; else if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+  }
+  [].concat(kids).forEach(c => c && n.append(c));
+  return n;
+};
+const swImg = key => `background-image:url(img/sw/${key}.jpg),linear-gradient(135deg,var(--a),var(--b));background-size:cover;background-position:center`;
+const sw = (o, tex, size, key) => el("span", { class: `sw s${size} tex-${tex}` + (key ? " img" : ""), style: `--a:${o[2]};--b:${o[3]}` + (key ? ";" + swImg(key) : ""), "aria-hidden": "true" });
+const chosen = mat => (st.sel[mat.id] != null ? mat.opts[st.sel[mat.id]] : null);
+const selCount = () => MATS.filter(x => st.sel[x.id] != null).length;
+
+/* ---------- language ---------- */
+let L = "en";
+try { L = localStorage.getItem("darah-lang") || (/^ar/i.test(navigator.language || "") ? "ar" : "en"); } catch (e) {}
+const isAr = () => L === "ar";
+const TX = {
+  all: ["All", "الكل"], allSpaces: ["All spaces", "كل المساحات"], chosen: ["Chosen", "تم الاختيار"], notChosen: ["Not chosen", "لم يُختر"],
+  clear: ["Clear", "إلغاء"], find: ["Find suppliers in Riyadh ↗", "ابحث عن موردين في الرياض ↗"], seeView: ["Show this view", "اعرض هذا المنظر"],
+  supplier: ["Supplier", "المورد"], note: ["Note", "ملاحظة"], remove: ["Remove", "إزالة"], seenIn: ["Seen in", "يظهر في"],
+  optsFor: ["Options for", "خيارات"], suppFor: ["Supplier for", "المورد لـ"], noteFor: ["Note for", "ملاحظة على"],
+  empty: ["No materials match. Clear the search or choose another category or space.", "لا توجد مواد مطابقة. امسح البحث أو اختر فئة أو مساحة أخرى."],
+  none: ["Your choices appear here, grouped by category, with a place for the supplier and your notes.", "تظهر اختياراتك هنا مجمّعة حسب الفئة، مع مكان للمورد وملاحظاتك."],
+  chooseFirst: ["Choose at least one material first.", "اختر مادة واحدة على الأقل أولًا."],
+  blocked: ["Copy is blocked here. Select the text below and copy it.", "النسخ غير متاح هنا. حدّد النص أدناه وانسخه."],
+  clearAll: ["Clear all", "مسح الكل"], clearSure: ["Click again to clear all", "اضغط مرة أخرى لمسح الكل"],
+  search: ["Search materials, e.g. oak, lantern, paving", "ابحث عن مادة، مثل بلوط أو فانوس أو أرضية"],
+  searchAria: ["Search materials", "ابحث في المواد"], spaceAria: ["Filter by space", "تصفية حسب المساحة"],
+  catAria: ["Category", "الفئة"], viewsAria: ["All views", "كل المناظر"], prev: ["Previous view", "المنظر السابق"], next: ["Next view", "المنظر التالي"],
+  copyAria: ["Selection table, select all and copy", "جدول الاختيار، حدد الكل وانسخ"], sections: ["Sections", "الأقسام"], tod: ["Time of day", "وقت اليوم"],
+  boardAria: ["Selection board", "لوحة الاختيار"],
+  heroAlt: ["Courtyard with the sandstone tower under a geodesic glass roof", "فناء فيه البرج الحجري تحت سقف زجاجي هندسي"],
+  cols: [["Category", "Material", "Selected option", "Indicative source", "Seen in", "Supplier", "Notes"],
+         ["الفئة", "المادة", "الخيار المحدد", "المصدر التقريبي", "يظهر في", "المورد", "ملاحظات"]]
+};
+const T = k => TX[k][isAr() ? 1 : 0];
+const mName = x => x.name;
+const mTitle = x => (isAr() ? x.ar : x.name);
+const mAlt = x => (isAr() ? x.name : x.ar);
+const mNote = x => (isAr() ? AR.mats[x.id].note : x.note);
+const oName = (x, i) => (isAr() ? AR.mats[x.id].o[i] : x.opts[i][0]);
+const sName = s => (isAr() ? AR.spaces[s.id] : s.name);
+const gName = g => (isAr() ? AR.grp[g] : g);
+const cName = k => (isAr() ? AR.cats[k] : CATS[k]);
+const srcName = k => (isAr() ? AR.src[k] : SRC[k]);
+const ARROW = () => (isAr() ? ["→", "←"] : ["←", "→"]);
+
+function applyStatic() {
+  document.documentElement.lang = L;
+  document.documentElement.dir = isAr() ? "rtl" : "ltr";
+  document.title = isAr() ? "أداة اختيار مواد دارة" : "Darah materials selector";
+  document.querySelectorAll("[data-i18n]").forEach(n => {
+    if (n.dataset.en == null) n.dataset.en = n.textContent;
+    n.textContent = isAr() ? AR.ui[n.dataset.i18n] : n.dataset.en;
+  });
+  $("langBtn").textContent = isAr() ? "English" : "العربية";
+  $("langBtn").lang = isAr() ? "en" : "ar";
+  $("q").placeholder = T("search");
+  [["q", "searchAria"], ["spaceSel", "spaceAria"], ["catChips", "catAria"], ["thumbs", "viewsAria"], ["prevSpace", "prev"], ["nextSpace", "next"], ["copyBox", "copyAria"], ["board", "boardAria"]]
+    .forEach(([id, k]) => $(id).setAttribute("aria-label", T(k)));
+  document.querySelector(".top nav").setAttribute("aria-label", T("sections"));
+  document.querySelector(".toggle").setAttribute("aria-label", T("tod"));
+  $("heroImg").alt = T("heroAlt");
+  $("clearAll").textContent = T("clearAll");
+  const a = ARROW(); $("prevSpace").textContent = a[0]; $("nextSpace").textContent = a[1];
+}
+function setLang(l) {
+  L = l; try { localStorage.setItem("darah-lang", l); } catch (e) {}
+  $("copyMsg").textContent = ""; $("copyBox").hidden = true;
+  applyStatic(); renderChips(); renderSpaceSel(); renderThumbs(); renderViewer(); renderGrid(); renderBoard(); renderStats();
+}
+$("langBtn").onclick = () => setLang(isAr() ? "en" : "ar");
+
+/* ---------- hero + stats ---------- */
+function setHero(night) {
+  $("heroImg").src = night ? "img/night.jpg" : "img/day.jpg";
+  $("heroDay").setAttribute("aria-pressed", String(!night));
+  $("heroNight").setAttribute("aria-pressed", String(night));
+}
+$("heroDay").onclick = () => setHero(false);
+$("heroNight").onclick = () => setHero(true);
+
+function renderStats() {
+  const n = selCount();
+  $("statSpaces").textContent = SPACES.length;
+  $("statTotal").textContent = MATS.length;
+  $("statSel").textContent = n;
+  $("statBar").style.width = (n / MATS.length * 100) + "%";
+  $("navCount").textContent = n;
+  $("fabCount").textContent = n;
+}
+
+/* ---------- space viewer ---------- */
+function renderThumbs() {
+  const box = $("thumbs"); box.replaceChildren();
+  SPACES.forEach(s => box.append(el("button", {
+    type: "button", "aria-pressed": String(s.id === ui.view), "data-space": s.id,
+    onclick: () => { ui.view = s.id; renderViewer(); renderThumbs(); }
+  }, [el("img", { src: `img/${s.img}.jpg`, alt: "", loading: "lazy" }), el("span", { text: sName(s) })])));
+}
+function renderViewer() {
+  const s = spById[ui.view];
+  $("stageImg").src = `img/${s.img}.jpg`;
+  $("stageImg").alt = sName(s);
+  $("stageTitle").textContent = sName(s);
+  $("stageGroup").textContent = gName(s.grp);
+  const list = MATS.filter(x => x.sp.includes(s.id));
+  const done = list.filter(x => st.sel[x.id] != null).length;
+  $("useSub").textContent = isAr() ? `${list.length} مواد تظهر في هذا المنظر.` : `${list.length} materials appear in this view.`;
+  $("useProg").textContent = isAr() ? `تم اختيار ${done} من ${list.length} لهذا المنظر.` : `${done} of ${list.length} chosen for this view.`;
+  const ul = $("useList"); ul.replaceChildren();
+  list.forEach(x => {
+    const o = chosen(x);
+    ul.append(el("li", {}, el("button", { type: "button", onclick: () => jumpTo(x.id) }, [
+      o ? sw(o, x.tex, 28, `${x.id}-${st.sel[x.id]}`) : el("span", { class: "sw s28", style: "--a:#f3efe6;--b:#e7e1d3", "aria-hidden": "true" }),
+      el("span", {}, [el("span", { class: "nm", text: mTitle(x) }), el("br"), el("span", { class: "st" + (o ? " on" : ""), text: o ? oName(x, st.sel[x.id]) : cName(x.cat) })]),
+      el("span", { class: "st", text: ARROW()[1], "aria-hidden": "true" })
+    ])));
+  });
+}
+function stepView(d) {
+  const i = SPACES.findIndex(s => s.id === ui.view);
+  ui.view = SPACES[(i + d + SPACES.length) % SPACES.length].id;
+  renderViewer(); renderThumbs();
+  const b = document.querySelector(`#thumbs [data-space="${ui.view}"]`);
+  if (b) b.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+$("prevSpace").onclick = () => stepView(-1);
+$("nextSpace").onclick = () => stepView(1);
+document.addEventListener("keydown", e => {
+  if (/input|select|textarea/i.test(e.target.tagName)) return;
+  const dir = isAr() ? -1 : 1; // in right-to-left, the left arrow moves forward
+  if (e.key === "ArrowLeft") stepView(-dir); else if (e.key === "ArrowRight") stepView(dir);
+});
+
+/* ---------- catalogue ---------- */
+function renderChips() {
+  const box = $("catChips"); box.replaceChildren();
+  [["all", T("all")], ...Object.keys(CATS).map(k => [k, cName(k)])].forEach(([k, label]) => box.append(el("button", {
+    type: "button", "aria-pressed": String(ui.cat === k), text: label,
+    onclick: () => { ui.cat = k; renderChips(); renderGrid(); }
+  })));
+}
+function renderSpaceSel() {
+  const s = $("spaceSel");
+  s.replaceChildren(el("option", { value: "all", text: T("allSpaces") }));
+  SPACES.forEach(x => s.append(el("option", { value: x.id, text: sName(x) })));
+  s.value = ui.space;
+}
+function matches(x) {
+  if (ui.cat !== "all" && x.cat !== ui.cat) return false;
+  if (ui.space !== "all" && !x.sp.includes(ui.space)) return false;
+  if (ui.open && st.sel[x.id] != null) return false;
+  if (ui.q) {
+    const a = AR.mats[x.id];
+    const hay = [x.name, x.ar, x.note, a.note, ...x.opts.map(o => o[0]), ...a.o].join(" ").toLowerCase();
+    if (!ui.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+function card(x) {
+  const sel = st.sel[x.id];
+  const c = el("article", { class: "card" + (sel != null ? " has" : ""), id: "m-" + x.id });
+  c.append(el("div", {}, [
+    el("div", { class: "cat" }, [el("span", { text: cName(x.cat) }), el("span", { class: "pill", text: sel != null ? T("chosen") : T("notChosen") })]),
+    el("h3", { text: mTitle(x) }),
+    isAr() ? el("span", { class: "ar-name en", lang: "en", text: mAlt(x) }) : el("span", { class: "ar-name", lang: "ar", text: mAlt(x) })
+  ]));
+  const opts = el("div", { class: "opts", role: "group", "aria-label": T("optsFor") + " " + mTitle(x) });
+  x.opts.forEach((o, i) => opts.append(el("button", {
+    type: "button", class: "opt", "aria-pressed": String(sel === i),
+    onclick: () => { st.sel[x.id] = (st.sel[x.id] === i ? null : i); if (st.sel[x.id] == null) delete st.sel[x.id]; save(); refresh(x.id); }
+  }, [sw(o, x.tex, 56, `${x.id}-${i}`), el("span", { class: "t" }, [el("span", { text: oName(x, i) }), el("span", { class: "src", text: srcName(o[1]) })])])));
+  c.append(opts, el("p", { class: "note", text: mNote(x) }));
+  const uses = el("div", { class: "uses", role: "group", "aria-label": T("seenIn") });
+  x.sp.forEach(id => uses.append(el("button", { type: "button", title: T("seeView"), text: sName(spById[id]), onclick: () => showView(id) })));
+  c.append(uses);
+  c.append(el("footer", {}, [
+    el("a", { href: "https://www.google.com/maps/search/" + encodeURIComponent(x.q), target: "_blank", rel: "noopener", text: T("find") }),
+    sel != null ? el("button", { type: "button", text: T("clear"), onclick: () => { delete st.sel[x.id]; save(); refresh(x.id); } }) : null
+  ]));
+  return c;
+}
+function renderGrid() {
+  const g = $("grid"); g.replaceChildren();
+  const list = MATS.filter(matches);
+  $("resCount").textContent = isAr() ? `عرض ${list.length} من ${MATS.length}` : `Showing ${list.length} of ${MATS.length}`;
+  if (!list.length) g.append(el("div", { class: "empty", text: T("empty") }));
+  list.forEach(x => g.append(card(x)));
+}
+function jumpTo(id) {
+  const x = byId[id];
+  if (!matches(x)) { ui.cat = "all"; ui.q = ""; ui.space = "all"; ui.open = false; $("q").value = ""; $("onlyOpen").checked = false; renderChips(); renderSpaceSel(); renderGrid(); }
+  const c = $("m-" + id);
+  c.scrollIntoView({ behavior: "smooth", block: "center" });
+  c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash");
+}
+function showView(id) { ui.view = id; renderViewer(); renderThumbs(); $("spaces").scrollIntoView({ behavior: "smooth" }); }
+
+/* ---------- selection board ---------- */
+function renderBoard() {
+  const box = $("boardItems"); box.replaceChildren();
+  const n = selCount();
+  $("boardSub").textContent = n
+    ? (isAr() ? `تم اختيار ${n} من ${MATS.length} مادة.` : `${n} of ${MATS.length} materials chosen.`)
+    : (isAr() ? "لم يتم اختيار شيء بعد. اختر خيارًا في أي مادة." : "Nothing chosen yet. Pick an option on any material.");
+  if (!n) { box.append(el("div", { class: "none", text: T("none") })); return; }
+  box.append(el("div", { class: "strip", "aria-hidden": "true" }, MATS.filter(x => st.sel[x.id] != null).map(x => el("span", { style: `background-image:url(img/sw/${x.id}-${st.sel[x.id]}.jpg)` }))));
+  Object.keys(CATS).forEach(k => {
+    const items = MATS.filter(x => x.cat === k && st.sel[x.id] != null);
+    if (!items.length) return;
+    box.append(el("div", { class: "grp", text: cName(k) }));
+    items.forEach(x => {
+      const o = chosen(x);
+      const sup = el("input", { type: "text", id: "sup-" + x.id, placeholder: T("supplier"), "aria-label": T("suppFor") + " " + mTitle(x), value: st.sup[x.id] || "" });
+      const nt = el("input", { type: "text", id: "nt-" + x.id, placeholder: T("note"), "aria-label": T("noteFor") + " " + mTitle(x), value: st.nt[x.id] || "" });
+      sup.addEventListener("input", () => { st.sup[x.id] = sup.value; save(); });
+      nt.addEventListener("input", () => { st.nt[x.id] = nt.value; save(); });
+      box.append(el("div", { class: "bitem" }, [
+        sw(o, x.tex, 28, `${x.id}-${st.sel[x.id]}`),
+        el("div", {}, [el("div", { class: "nm", text: mTitle(x) }), el("div", { class: "op", text: oName(x, st.sel[x.id]) })]),
+        el("button", { type: "button", class: "x", "aria-label": T("remove") + " " + mTitle(x), text: "×", onclick: () => { delete st.sel[x.id]; save(); refresh(x.id); } }),
+        el("div", { class: "more" }, [sup, nt])
+      ]));
+    });
+  });
+}
+function table() {
+  const rows = [TX.cols[isAr() ? 1 : 0]];
+  MATS.filter(x => st.sel[x.id] != null).forEach(x => {
+    rows.push([cName(x.cat), mTitle(x), oName(x, st.sel[x.id]), srcName(chosen(x)[1]), x.sp.map(i => sName(spById[i])).join("; "), st.sup[x.id] || "", st.nt[x.id] || ""]);
+  });
+  return rows.map(r => r.map(c => String(c).replace(/[\t\r\n]+/g, " ")).join("\t")).join("\n");
+}
+$("copyBtn").onclick = async () => {
+  const msg = $("copyMsg"), box = $("copyBox");
+  if (!selCount()) { msg.textContent = T("chooseFirst"); return; }
+  const text = table();
+  try { await navigator.clipboard.writeText(text); box.hidden = true; msg.textContent = isAr() ? `تم نسخ ${selCount()} صفوف. الصقها في جدول بيانات.` : `Copied ${selCount()} rows. Paste into a spreadsheet.`; }
+  catch (e) { box.value = text; box.hidden = false; box.focus(); box.select(); msg.textContent = T("blocked"); }
+};
+$("clearAll").onclick = () => {
+  if (!selCount()) return;
+  const b = $("clearAll");
+  if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = T("clearSure"); setTimeout(() => { delete b.dataset.sure; b.textContent = T("clearAll"); }, 3000); return; }
+  st = { sel: {}, sup: {}, nt: {} }; save(); delete b.dataset.sure; b.textContent = T("clearAll"); $("copyMsg").textContent = ""; $("copyBox").hidden = true; refresh();
+};
+
+/* ---------- wiring ---------- */
+function refresh(id) {
+  renderStats(); renderViewer(); renderBoard();
+  if (ui.open) renderGrid();
+  else if (id) { const old = $("m-" + id); if (old) old.replaceWith(card(byId[id])); }
+  else renderGrid();
+}
+$("q").addEventListener("input", e => { ui.q = e.target.value.trim(); renderGrid(); });
+$("spaceSel").addEventListener("change", e => { ui.space = e.target.value; renderGrid(); });
+$("onlyOpen").addEventListener("change", e => { ui.open = e.target.checked; renderGrid(); });
+document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const t = a.dataset.go === "top" ? document.body : $(a.dataset.go);
+  t.scrollIntoView({ behavior: "smooth", block: "start" });
+}));
+
+applyStatic(); renderChips(); renderSpaceSel(); renderThumbs(); renderViewer(); renderGrid(); renderBoard(); renderStats();
+</script>
+</body>
+</html>
