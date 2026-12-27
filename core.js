@@ -4,6 +4,9 @@ const Core = {
   // Starting figures only; the page shows the source of each and every one can be changed.
   DEFAULTS: { aptCost: 3000, aptSale: 6400, aptNet: 80, vilCost: 2500, vilSale: 5450, vilNet: 100, offCost: 10780, offRent: 3320, offOcc: 85, offOpex: 20, offYield: 8, offNet: 80, soft: 12, margin: 20,
     brok: 2.5, permitUp: 5, permitCost: 35, permitMonths: 6, fee: 2.5, aptRent: 250, vilRent: 300, rentOpex: 15, buildYears: 2, hold: 10, alt: 5 },
+  // a district's own market where we studied it, over the city averages above. Siyah, Dec 2026: flats in nearby Okaz sell for 3,500–4,000 per m², new duplex villas
+  // about 2,900 per built m², 2-bed flats in Manfuha rent for 17,000 a year, economy turnkey building 1,800–2,000 per m².
+  LOCAL: { 'صياح': { aptSale: 3800, aptCost: 2000, aptRent: 190, vilSale: 2900, vilCost: 1800, vilRent: 130 } },
   // average sale price per m² by district, 2026 Ministry of Justice deals via Raghdan (land and buildings together): the land value when no price is entered
   PRICE: { 'المربع': 5453, 'الوزارات': 7968, 'الصحافة': 10021, 'الملز': 5075, 'البديعة': 3297, 'المصانع': 860, 'النموذجية': 1864, 'صياح': 2010, 'الديرة': 4579 },
 
@@ -37,6 +40,9 @@ const Core = {
     r[1].be = (now + design + feeYr) * k ** yrs / (p.land * (1 - pc(a.brok))) * 100 - 100; // % price rise the licence must bring
     r[2].be = net ? spendPV * k ** done / (net * (1 - pc(a.brok))) : 0; // sale price per m² the building must reach
     r[3].be = net ? (spendPV - sales * pv(done + a.hold)) / holdPV / (net * (1 - pc(a.rentOpex))) : 0; // yearly rent per m² the building must reach
+    // year (from today) when rent, plus selling the units at today's value, first covers the land given up and the build; with extra 0, rent alone; null past 60 years
+    const payYear = extra => { let c = 0; for (let k = 1; k <= 60; k++) { c += noi; if (c + extra >= now + build) return done + k; } return null; };
+    r[3].sellFrom = payYear(sales); r[3].payback = payYear(0);
     if (p.built) r[1].na = true; // a licence to build means little where a building already stands
     const best = r.slice(1).filter(x => !x.na && x.irr !== null && x.irr * 100 > a.alt).sort((x, y) => y.irr - x.irr)[0] || r[0];
     return { list: r, best: best.key, gfa, now };
@@ -58,6 +64,12 @@ const Core = {
       r.maxLand = r.value / (1 + a.margin / 100) - r.build; // the most the land can cost and still leave the target margin
       return r;
     });
+  },
+
+  // Land from us, building from a partner, in two halves: the first half's flats pay the partner back and build the rest. x = { flats, flat, sell %, build, put }
+  partner(land, x) {
+    const keep = x.flat * (1 - x.sell / 100), share = (x.flats * keep - x.build - land) / 2;
+    return { first: x.flats / 2, income: x.flats / 2 * keep, put: x.put, share, back: x.put + share, own: land + share, even: (land + x.build) / (x.flats * (1 - x.sell / 100)) };
   },
 
   // Accepts "24.77, 46.64" or a full Google Maps link. Returns [lat, lng] or null.

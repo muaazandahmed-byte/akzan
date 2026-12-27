@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أكزان: تطوير أرض المربع</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#061432;--gold:#b89c5d;--ink:#0d1526;--soft:#5a6475;--bg:#f6f4ef;--line:#e4e0d6;--green:#1f7a4d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2,h3{font-family:Alexandria,sans-serif;margin:0;line-height:1.25}
+.w{max-width:760px;margin:auto;padding:0 18px}
+header{background:var(--navy);color:#fff;padding:28px 0 34px}
+header small{color:var(--gold);font-weight:600}header h1{font-size:clamp(30px,6vw,44px);margin:8px 0}
+header p{color:#c9d2e4;margin:0}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.big div{background:#0f2250;border-radius:12px;padding:16px 10px;text-align:center}
+.big b{display:block;font:700 clamp(26px,6vw,38px) Alexandria,sans-serif}.big span{color:#c9d2e4;font-size:15px}
+.big .p b{color:#e3c47e}
+.rec{background:#fff;border-right:5px solid var(--green);border-radius:10px;padding:16px 18px;margin:22px 0;font-size:19px;font-weight:600}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.opt.on{border-color:var(--green)}.opt .tag{display:inline-block;font-size:13px;border-radius:99px;padding:2px 10px;background:#eee;color:var(--soft)}
+.opt.on .tag{background:var(--green);color:#fff}
+.opt h3{font-size:22px;margin:8px 0 4px}.opt .m{font:700 30px Alexandria,sans-serif;color:var(--green)}.opt.off .m{color:var(--soft)}
+.opt p{margin:4px 0;color:var(--soft)}
+.word{text-align:center;font-size:19px;margin:14px 0 6px}
+h2{font-size:24px;margin:34px 0 12px}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+summary{cursor:pointer;padding:16px 18px;font-weight:600;font-size:18px;list-style:none}
+summary::after{content:"+";float:left;color:var(--gold);font-size:22px;line-height:1}details[open] summary::after{content:"−"}
+details>div{padding:0 18px 16px;color:#2b3445}
+.pic{margin:20px 0 0}.pic img{display:block;width:100%;height:auto;border-radius:12px}figcaption{color:var(--soft);font-size:15px;margin-top:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .pic{margin:0}.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 10px}.sum td{font-weight:600}ol{margin:0;padding-inline-start:22px}.dl{display:inline-block;background:var(--gold);color:#061432;font-weight:600;padding:12px 20px;border-radius:8px;text-decoration:none;margin-top:22px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--soft);font-weight:500}
+.full{background:transparent;border:1px dashed var(--soft)}
+footer{color:var(--soft);font-size:14px;padding:30px 0}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <small>أكزان · دراسة مبدئية · ديسمبر 2026</small>
+  <h1>برجان سكنيان على أرض المربع</h1>
+  <p>أرض رقم 25 في المربع. زاوية 4,448 م² على شارعين عرض 30 م، قرب مترو الجوازات.</p>
+  <div class="big">
+    <div><b>160</b><span>مليون التكلفة مع الأرض</span></div>
+    <div><b>232</b><span>مليون البيع</span></div>
+    <div class="p"><b>72</b><span>مليون الربح، قبل فوائد البنك</span></div>
+  </div>
+</div></header>
+
+<main class="w">
+  <figure class="pic"><img src="murabba/hero.jpg" width="1100" height="1242" alt="برجان سكنيان بارتفاع 26 دورًا فوق منصة من دورين"><figcaption>الخيار ب: برجان فوق منصة من دورين. تصور مبدئي.</figcaption></figure>
+  <div class="rec">ننصح بالخيار ب: برجان، 26 دورًا، 284 شقة.</div>
+
+  <div class="cmp">
+    <div class="opt off"><span class="tag">بديل</span><h3>برج واحد</h3><div class="m">33 مليون</div><p>ربح</p><p>171 شقة</p></div>
+    <div class="opt on"><span class="tag">ننصح به</span><h3>برجان</h3><div class="m">72 مليون</div><p>ربح</p><p>284 شقة</p></div>
+  </div>
+  <p class="word">البرجان يربحان أكثر من ضعف البرج الواحد. وبعد فوائد البنك: 60.9 مليون مقابل 26.7.</p>
+
+  <div class="rec" style="border-color:#c2571a">الخيار ب يحتاج اعتماد المخططات من الهيئة.<br><span style="font-weight:400;font-size:17px">رد الهيئة في 5 يناير 2026 استرشادي أولي، وليس موافقة نهائية.</span></div>
+
+  <h2>الخياران على الأرض</h2>
+  <div class="two">
+    <figure class="pic"><img loading="lazy" src="murabba/viewB.jpg" width="1300" height="856" alt="الخيار ب: برجان على زاوية شارعين"><figcaption>الخيار ب: دور البرج نحو 440 م²، وتحته معارض وخدمات.</figcaption></figure>
+    <figure class="pic"><img loading="lazy" src="murabba/viewA.jpg" width="1300" height="852" alt="الخيار أ: برج واحد على زاوية شارعين"><figcaption>الخيار أ: دور البرج نحو 530 م²، وتحته دور معارض.</figcaption></figure>
+  </div>
+
+  <h2>الشقق: سعرها وإيجارها</h2>
+  <div class="tw"><table>
+    <tr><th>الشقة</th><th>المساحة</th><th>السعر</th><th>الإيجار في السنة</th><th>العائد</th></tr>
+    <tr><td>استوديو</td><td>40 م²</td><td>540,000</td><td>60,000</td><td>11.1%</td></tr>
+    <tr><td>غرفة وصالة</td><td>65 م²</td><td>802,750</td><td>90,000</td><td>11.2%</td></tr>
+    <tr><td>غرفتان وصالة</td><td>95 م²</td><td>1,045,000</td><td>120,000</td><td>11.5%</td></tr>
+  </table></div>
+  <p style="color:var(--soft);font-size:15px;margin:8px 0 0">بالريال. العائد إجمالي، يعني قبل المصاريف والفترات الفاضية.</p>
+
+  <h2>أسئلة سريعة</h2>
+  <details><summary>كم أدفع من جيبي؟</summary><div>نحو 3 ملايين ريال في السنة الأولى للتصميم والرخص. الباقي يغطيه البيع على الخارطة وتمويل البنك.</div></details>
+  <details><summary>متى نبدأ نستلم فلوس؟</summary><div>بعد الرخصة، مع البيع على الخارطة: 10% من الإيرادات في كل سنة بناء، و70% بعد 6 أشهر من الاكتمال. وفي وقت البناء يغطي البنك الفرق، وأعلى قرض 70.9 مليون.</div></details>
+  <details><summary>كم شقة وبكم؟</summary><div>284 شقة: استوديو بنحو 540 ألف، غرفة وصالة بنحو 800 ألف، غرفتان وصالة بنحو مليون و45 ألف.</div></details>
+  <details><summary>ليش البرجان أفضل؟</summary><div>محفزات الهيئة ترفع مساحة البناء نحو 67%، فنبني شققًا أكثر على نفس الأرض، والربح يتضاعف.</div></details>
+  <details><summary>كم المدة؟</summary><div>8 إلى 12 شهرًا للتصميم والرخص، ثم نحو 3 سنوات بناء. المشروع كله نحو 4.5 سنوات.</div></details>
+  <details><summary>وإذا ما بعنا كل الشقق؟</summary><div>الشقق تؤجَّر بعائد نحو 11% سنويًا، أي إيجار نحو 25.6 مليون في السنة لو احتفظنا بها كلها.</div></details>
+
+  <h2>التفاصيل للمختصين</h2>
+  <details class="full"><summary>الأرض</summary><div><div style="overflow-x:auto"><table><tr><th>البند</th><th>القيمة</th></tr><tr><td>المساحة</td><td>4,448 م²</td></tr><tr><td>الواجهة الشمالية</td><td>70 م على شارع الأمير فرحان بن سعود، عرض 30 م</td></tr><tr><td>الواجهة الغربية</td><td>64 م على شارع الإمام عبدالله بن فيصل، عرض 30 م</td></tr><tr><td>الموقع</td><td>حي المربع، ضمن نطاق العصب المركزي</td></tr><tr><td>أقرب مترو</td><td>محطة الجوازات</td></tr></table></div></div></details>
+  <details class="full"><summary>نظام البناء</summary><div><div style="overflow-x:auto"><table><tr><th>البند</th><th>أ: النظام الأساسي</th><th>ب: محفزات الهيئة</th></tr><tr><td>معامل البناء</td><td>3</td><td>5</td></tr><tr><td>المساحة النظامية</td><td>13,344 م²</td><td>22,240 م²</td></tr><tr><td>التغطية</td><td>35%</td><td>50%</td></tr><tr><td>الارتفاع</td><td>26 دورًا، برج واحد</td><td>26 دورًا، برجان. المحفزات تسمح بارتفاع مطلق</td></tr><tr><td>الاستعمال</td><td>تجاري، سكني، مكتبي</td><td>سكني، تجاري، مكتبي، فندقي، ترفيهي، صحي</td></tr><tr><td>أقل نسبة سكني</td><td>لا يوجد</td><td>40%، والتصميم نحو 85%</td></tr><tr><td>المواقف</td><td>بدرومات</td><td>تحت الأرض أو متعددة الطوابق</td></tr></table></div></div></details>
+  <details class="full"><summary>المساحات (م²)</summary><div><div style="overflow-x:auto"><table><tr><th>البند</th><th>أ</th><th>ب</th></tr><tr><td>صافي السكني</td><td>11,339</td><td>18,899</td></tr><tr><td>المعارض</td><td>208</td><td>347</td></tr><tr><td>الممرات والخدمات</td><td>1,797</td><td>2,994</td></tr><tr class="sum"><td>المساحة النظامية</td><td>13,344</td><td>22,240</td></tr><tr><td>السلالم والمصاعد</td><td>1,140</td><td>1,901</td></tr><tr><td>التراسات</td><td>729</td><td>1,215</td></tr><tr class="sum"><td>فوق الأرض</td><td>15,213</td><td>25,356</td></tr><tr><td>البدرومات</td><td>8,052</td><td>13,420</td></tr><tr class="sum"><td>إجمالي البناء</td><td>23,265</td><td>38,776</td></tr><tr class="sum"><td>المساحة البيعية</td><td>12,276</td><td>20,461</td></tr></table></div><p>البدروم: نحو دورين و230 موقفًا في أ، و3 أدوار و380 موقفًا في ب. عدد المواقف تقديري.</p></div></details>
+  <details class="full"><summary>عدد الشقق والمبيعات</summary><div><div style="overflow-x:auto"><table><tr><th>الشقة</th><th>عدد أ</th><th>مبيعات أ</th><th>عدد ب</th><th>مبيعات ب</th></tr><tr><td>استوديو</td><td>49</td><td>26.5</td><td>81</td><td>43.7</td></tr><tr><td>غرفة وصالة</td><td>73</td><td>58.6</td><td>122</td><td>97.9</td></tr><tr><td>غرفتان وصالة</td><td>49</td><td>51.2</td><td>81</td><td>84.6</td></tr><tr class="sum"><td>المجموع</td><td>171</td><td>136.3</td><td>284</td><td>226.3</td></tr></table></div><p>المبيعات بالمليون. المعارض تضيف 3.1 مليون في أ و5.2 مليون في ب، بسعر 15,000 ريال للمتر. الإيجار الكامل في السنة: 15.4 مليون في أ و25.6 مليون في ب.</p></div></details>
+  <details class="full"><summary>مراحل البيع</summary><div><div style="overflow-x:auto"><table><tr><th>المرحلة</th><th>استوديو</th><th>غرفة وصالة</th><th>غرفتان وصالة</th><th>شقق أ، ب</th></tr><tr><td>الإطلاق، خصم 10%</td><td>486,000</td><td>722,475</td><td>940,500</td><td>51، 85</td></tr><tr><td>الأساسي</td><td>540,000</td><td>802,750</td><td>1,045,000</td><td>69، 114</td></tr><tr><td>الإغلاق، زيادة 10%</td><td>594,000</td><td>883,025</td><td>1,149,500</td><td>51، 85</td></tr></table></div><p>إيراد المراحل في الخيار ب: 61.1 ثم 90.5 ثم 74.7 مليون ريال.</p></div></details>
+  <details class="full"><summary>الربح والتمويل</summary><div><div style="overflow-x:auto"><table><tr><th>البند</th><th>أ</th><th>ب</th></tr><tr><td>الإيرادات</td><td>139 مليون</td><td>232 مليون</td></tr><tr><td>الربح قبل الفوائد</td><td>33 مليون</td><td>72 مليون</td></tr><tr><td>هامش الربح</td><td>24%</td><td>31%</td></tr><tr><td>العائد على التكلفة</td><td>31%</td><td>45%</td></tr><tr><td>أعلى قرض بنكي</td><td>41.7 مليون</td><td>70.9 مليون</td></tr><tr><td>فوائد البنك</td><td>6.6 مليون</td><td>11.3 مليون</td></tr><tr class="sum"><td>الربح بعد الفوائد</td><td>26.7 مليون</td><td>60.9 مليون</td></tr><tr><td>العائد الداخلي (IRR)</td><td>15.8%</td><td>28.5%</td></tr><tr><td>مضاعف رأس المال</td><td>1.9</td><td>3.1</td></tr><tr><td>مدة المشروع</td><td>54 شهرًا</td><td>54 شهرًا</td></tr><tr><td>مبيعات تغطي البناء</td><td>51%</td><td>51%</td></tr><tr><td>مبيعات تغطي البناء والأرض</td><td>70% (127 شقة)</td><td>63% (191 شقة)</td></tr></table></div><p>الافتراضات: 3 ملايين نقدًا من الملاك في السنة الأولى، والأرض مساهمة بقيمتها. تمويل بنكي بنحو 8.6% في السنة (سايبور 6.108% زائد 2.5%). البناء 36 شهرًا بعد الرخصة.</p><p>البيع على الخارطة: المبالغ في حساب ضمان، وتصرف حسب الإنجاز. قيمة الأرض تسترد على دفعتين، عند تحصيل 30% ثم 75%.</p></div></details>
+  <details class="full"><summary>الخطوات القادمة</summary><div><ol><li>اتفاقية التطوير بين المالك والمطور.</li><li>اعتماد المخططات من الهيئة بمعامل 5.</li><li>التصميم والرخص، 8 إلى 12 شهرًا.</li><li>ترخيص وافي وفتح حساب الضمان.</li><li>إطلاق المرحلة الأولى وبدء التنفيذ.</li><li>التسليم، ثم الإدارة والتأجير.</li></ol><p>المطور يتولى المراحل كلها: الاعتمادات، والترخيص والتمويل، والتسويق والبيع، والتنفيذ والتسليم، وإدارة المشروع، وتأجير الشقق للملاك.</p></div></details>
+  <a class="dl" href="murabba/murabba-study.pdf" download>تنزيل الدراسة الأصلية PDF</a>
+</main>
+<footer class="w">أرقام تقديرية من الدراسة المبدئية، وتُحدَّث بعد التصميم والتسعير الفعلي.</footer>
+</body>
+</html>

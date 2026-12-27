@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>أراضينا وصندوق التنمية</title>
+<meta name="claude:search" content="جدول عربي مبسط يمتحن 18 أرضًا في الرياض بثلاثة أسئلة: هل تنفع للسكن، وهل سعر الشقة تحت حد صندوق التنمية العقارية، وهل يبقى للمالك شيء. يعرض لكل أرض عدد الشقق وتكلفة الشقة وسعرها في الحي والنتيجة نعم أو يمكن أو لا، مع مثال محسوب وشرح برامج الصندوق. لونه كحلي وذهبي، وفيه رسمة شارع من 18 بيتًا.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f8f9fa,#061432);--card:light-dark(#fff,#0d1f45);--ink:light-dark(#0d1a36,#eef1f7);--soft:light-dark(#525c70,#b3bdd2);--line:light-dark(#d9dee8,#27396a);--gold:light-dark(#7d6328,#d9bd7c);--yes:light-dark(#17693f,#6fd6a0);--maybe:light-dark(#7d5a10,#efc766);--no:light-dark(#9a3a31,#f0998f);--yesb:light-dark(#dcf1e5,#123c2b);--maybeb:light-dark(#f7ebcd,#43350f);--nob:light-dark(#f6e2df,#45211e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;font-weight:600;line-height:1.3;margin:0;text-wrap:balance}h2{font-size:clamp(23px,3.4vw,32px)}p{margin:0;max-width:66ch}
+.band{padding:clamp(30px,5vw,60px) max(5vw,16px)}.in{max-width:1000px;margin:0 auto;display:grid;gap:16px}
+.t{display:inline-block;border-radius:6px;padding:2px 9px;font-weight:600;font-size:14.5px;white-space:nowrap}.yes{color:var(--yes);background:var(--yesb)}.maybe{color:var(--maybe);background:var(--maybeb)}.no{color:var(--no);background:var(--nob)}
+a{color:var(--gold)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}bdi{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+.top{background:#061432;color:#fff;padding-bottom:0}.top h1{font-size:clamp(29px,5vw,46px)}.top p{color:#d5dcec}.top b{color:#fff}
+.street{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end;margin-top:14px}.g{display:grid;gap:6px}.g>div{display:flex;flex-wrap:wrap;gap:4px;align-items:end}.g span{font-weight:600;font-size:15px}
+.street a{display:block;line-height:0}.street svg{width:clamp(30px,4.6vw,44px);height:auto}.g.y svg{width:clamp(46px,7vw,68px)}
+.road{height:16px;background:#1b2c55;margin:18px calc(-1*max(5vw,16px)) 0}
+</style>
+<header class="band top"><div class="in">
+  <h1>6 أراضي من 18 تنجح مع صندوق التنمية</h1>
+  <p>أقواها <b>أرض شمال المربع، مقابل بنده الوزارات</b>. نبني فيها شقق، الشقة تكلّفنا نحو <b>465 ألف</b>، وفي حي المربع جنبها الشقة معروضة بنحو <b>780 ألف</b> (مساحة <bdi>100 م²</bdi>).</p>
+  <div class="street" id="street" aria-label="الأراضي حسب النتيجة"></div></div><div class="road"></div></header>
+
+<style>.q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px 28px;margin:0;padding:0;list-style:none}.q h3{font-size:18px;margin-bottom:4px}.q p{color:var(--soft)}</style>
+<section class="band"><div class="in">
+  <h2>كل أرض دخلت امتحان من 3 أسئلة</h2>
+  <p>الصندوق ما يعطي صاحب الأرض فلوس. يساعد <b>العائلة</b> تتملك أول بيت. فإذا جهّزنا بيت يناسبها، تقدر تاخذه منّا.</p>
+  <ul class="q">
+    <li><h3>ناس تسكن فيها؟</h3><p>منطقة الورش والمصانع ما تنفع لبيت عائلة.</p></li>
+    <li><h3>تحت 800 ألف؟</h3><p>هذا حد الصندوق لتصغير الدفعة الأولى. نقيس على شقة <bdi>100 م²</bdi> بسعر الحي.</p></li>
+    <li><h3>يبقى لنا شي؟</h3><p>نقارن تكلفة الشقة علينا بسعرها في الحي. إذا الفرق صغير نكتب «قريب». و«نعم» يعني الأرقام زينة، والشروط مكتوبة تحت كل أرض.</p></li>
+  </ul>
+</div></section>
+
+<style>
+#lands{background:var(--card)}table{width:100%;border-collapse:collapse}#tb{table-layout:fixed}#tb th,#tb td{padding:10px 4px;text-align:center;vertical-align:middle}#tb thead th{font-size:14px;font-weight:500;color:var(--soft);line-height:1.35;border-bottom:2px solid var(--line)}
+#tb th:first-child{text-align:start;width:34%}#tb .grp th{font-family:Alexandria,sans-serif;font-size:19px;font-weight:600;padding-top:28px;width:auto}#tb .r th{font-weight:600;line-height:1.4}#tb .r>*{padding-top:16px}
+#tb .d td{text-align:start;padding:0 4px 16px;border-bottom:1px solid var(--line);color:var(--soft);font-size:15.5px}#tb .d b{color:var(--ink);font-weight:600}#tb .d p+p{margin-top:2px}
+@media(max-width:560px){#tb th:first-child{width:30%}.t{padding:2px 6px;font-size:13.5px}#tb .r th{font-size:15px}#tb thead th{font-size:13px}}
+</style>
+<section class="band" id="lands"><div class="in">
+  <h2>نتيجة كل أرض</h2>
+  <table id="tb"><thead><tr><th>الأرض</th><th>ناس تسكن؟</th><th>تحت 800 ألف؟</th><th>يبقى لنا؟</th><th>النتيجة</th></tr></thead></table>
+</div></section>
+
+<style>
+.bar{display:flex;height:74px;border-radius:8px;overflow:hidden;color:#fff;font-weight:600;font-size:15px;line-height:1.3;text-align:center}.bar div{display:grid;place-content:center;padding:4px}.b1{background:#2f4c8c}.b2{background:#061432}.b3{background:#17693f}
+:root[data-theme=dark] .b2{background:#3d5aa0}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .b2{background:#3d5aa0}}
+</style>
+<section class="band"><div class="in">
+  <h2>مثال: شقة وحدة في أرض شمال المربع</h2>
+  <div class="bar" id="bar"></div>
+  <p id="ex"></p>
+  <p><b>أهم رقم هنا تكلفة البناء.</b> لو طلعت <bdi>3,000</bdi> ريال للمتر بدل <bdi>2,000</bdi>، تصير الشقة هنا <bdi>606</bdi> ألف وتبقى ناجحة، لكن الأراضي الناجحة تنزل من 6 إلى 3: هذي وأرض 25 وفيلا 10. ولو كلّفت الأبراج <bdi>4,000</bdi>، تبقى هذي لحالها.</p>
+</div></section>
+
+<style>.k th,.k td{text-align:start;vertical-align:top;padding:11px 0;border-bottom:1px solid var(--line)}.k th{font-weight:600;width:34%;padding-inline-end:14px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:32px 44px}.two>div{display:grid;gap:12px;align-content:start}ol,ul.n{margin:0;padding-inline-start:22px;display:grid;gap:8px}</style>
+<section class="band" id="fund" style="background:var(--card)"><div class="in two">
+  <div><h2>وش ياخذ اللي يتملك عندنا؟</h2>
+  <table class="k"><tbody>
+    <tr><th>هدية</th><td><bdi>100</bdi> أو <bdi>150</bdi> ألف ما يرجّعها، حسب راتبه</td></tr>
+    <tr><th>دفعة أولى أصغر</th><td><bdi>5%</bdi> بدل <bdi>10%</bdi>. بيت بـ <bdi>700</bdi> ألف يدفع فيه <bdi>35</bdi> بدل <bdi>70</bdi></td></tr>
+    <tr><th>الضريبة</th><td>الدولة تدفعها في أول بيت، حتى مليون</td></tr>
+    <tr><th>بناء بيته</th><td>لمن عنده أرض. هذا يخدم قطع صياح</td></tr>
+  </tbody></table><p>ولشركتنا: برنامج «تطوير» يسهّل على شركات التطوير الصغيرة والمتوسطة تاخذ تمويل. الأهلية يقررها الصندوق.</p></div>
+  <div><h2>وش نسوي الحين؟</h2><ol>
+    <li>ناخذ من مقاول سعر مكتوب للبناء والتشطيب، ونشوف هل يطلع <bdi>2,000</bdi> ريال للمتر.</li>
+    <li>ناخذ من 3 مكاتب سعر مكتوب لشقة جديدة <bdi>100 م²</bdi> قرب أرض شمال المربع.</li>
+    <li>نتأكد من الأمانة إن الأرض تسمح بشقق وبـ 4 أدوار.</li>
+    <li>نسأل الصندوق عن برنامج «تطوير»، لأن البناء يحتاج نحو <bdi>55</bdi> مليون غير الأرض.</li>
+    <li>نجيب سعر الشقق في الديرة. لو طلع <bdi>490</bdi> ألف وفوق تدخل مع الناجحين.</li></ol></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>من وين جبنا الأرقام؟</h2>
+  <table class="k"><tbody id="mk"></tbody></table>
+  <ul class="n">
+    <li>هذي أسعار معروضة، وسعر الصفقة غالبًا أقل. والإعلانات قليلة في كل حي.</li>
+    <li>سعر الأرض ونسبة البناء من بيانات أكزان.</li>
+    <li>البناء <bdi>2,000</bdi> ريال للمتر لكل المباني، وهو تقدير أكزان. وقدّرنا التصميم والاحتياطي <bdi>13%</bdi>، و<bdi>80%</bdi> من المبنى شقق والباقي درج ومصاعد.</li>
+    <li>ما حسبنا التسويق ولا تكلفة القرض، وهي تاكل من الباقي. عشان كذا ما نكتب «نعم» إلا إذا السعر أعلى من التكلفة بـ <bdi>15%</bdi> وفوق.</li>
+    <li>برامج الصندوق قريناها من <a target="_blank" rel="noopener" href="https://redf.gov.sa/ar">موقعه</a> يوم 23 ديسمبر 2026، وشروطها تتغير. هذي مراجعة أولية، مو تقييم معتمد.</li>
+  </ul>
+</div></section>
+
+<script>
+{
+// id, name, how many 100 m² flats, what one flat costs us (thousand SAR, land and building), flat price in the district SAR/m² (0 = none found), people live here?, what to do / why
+const BUILD = 2000, LANDS = [
+  ['land02','شمال المربع، مقابل بنده',194,465,7800,1,'الأقوى: أكبر عدد شقق بدون برج. نبني عمائر 4 أدوار.'],
+  ['land01','أرض 25، المربع',204,469,7800,1,'مسموح برج عالي. انتبه: الأبراج بناؤها أغلى، ولو كلّف 4,000 للمتر تصير الشقة 752 ألف ويروح أغلب الباقي.'],
+  ['land10','أرض 201/5، شمال المربع',21,565,7800,1,'مشروع صغير والباقي زين. بس لازم نتأكد من مخططها أول.'],
+  ['land12','أرض 29 و31، شمال المربع',18,572,7800,1,'مشروع صغير والباقي زين.'],
+  ['land11','فيلا 10، شمال المربع',30,479,7800,1,'الأرقام زينة، بس الأرض صغيرة وصعب ينبني عليها برج بمواقفه. وفيها فيلا قائمة.'],
+  ['land16','فلل البديعة',47,430,5500,1,'أرضها رخيصة. لكن فيها فلل قائمة، فأول نعرف كم فيلا وكم تسوى قبل ما نفكر نهدم.'],
+  ['land18','أرض الديرة',41,426,0,1,'ينقصنا سعر الشقق في الحي، ما لقينا شي معروض. لو طلع 490 ألف وفوق تنجح.'],
+  ['land05','أرض الملز',42,522,5000,1,'السعر والتكلفة قريبين من بعض، فما يبقى شي يذكر.'],
+  ['land17','أرض صياح',0,0,0,1,'مو شقق: <b>51 قطعة</b>، وكل عائلة تبني بيتها بتمويل الصندوق. متوسط الحي 2,470 ريال للمتر، ونحتاج 2,550 عشان نتعادل. ولازم يتغير تصنيفها من زراعي.'],
+  ['land13','أرض 69 و70 و71، النموذجية',15,637,0,1,'ما لقينا أسعار شقق في الحي. لو طلع السعر بين 735 و800 ألف تنجح.'],
+  ['land06','أرض البديعة الكبيرة',126,582,5500,1,'قريبة: ينقصها نحو 30 ألف في كل شقة. السبب سعر الأرض العالي على شقق الحي.'],
+  ['land04','شرق الملز، قرب سباق الخيل',51,595,5000,1,'سعر الشقق في الحي ما يغطي التكلفة.'],
+  ['land03','أرض 2296، الصحافة',95,993,11000,1,'حي غالي جنب كافد، والشقة فيه فوق حد الصندوق. المكاتب أنسب لها.'],
+  ['land14','فيلا 602/6، المربع',7,966,7800,1,'فيلا قائمة، وأرضها غالية على 7 شقق بس.'],
+  ['land15','فيلا 602/8، المربع',10,0,7800,1,'ما عندنا سعرها. ولو كانت زي جارتها 602/6 فالنتيجة نفسها.'],
+  ['land07','أرض الحائر',0,0,0,0,'منطقة مصانع. الأنسب لها سكن عمال ومحلات.'],
+  ['land08','أرض 3817، المصانع',0,0,0,0,'ورش ومستودعات.'],
+  ['land09','قطع 3813 و3814 و3815، المصانع',0,0,0,0,'ورش ومستودعات.'],
+];
+const DEAR = ['land15'], EVIDENCE = [
+  ['المربع: نحو 7,800 للمتر','شقة 126 م² بـ <a target="_blank" rel="noopener" href="https://www.bayut.sa/%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1/%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84-88031196.html">980 ألف</a>، وشقة 97 م² بـ <a target="_blank" rel="noopener" href="https://sa.aqar.fm/%D8%B4%D9%82%D9%82-%D9%84%D9%84%D8%A8%D9%8A%D8%B9/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/%D9%88%D8%B3%D8%B7-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/%D8%AD%D9%8A-%D8%A7%D9%84%D9%85%D8%B1%D8%A8%D8%B9/%D8%AF%D9%88%D8%B1-%D8%A3%D8%B1%D8%B6%D9%8A">900 ألف</a>. استخدمناه لأرض بنده لأنها جنب الحي'],
+  ['الملز: نحو 5,000','<a target="_blank" rel="noopener" href="https://www.bayut.sa/%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1/%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84-88112133.html">850 ألف لـ 168 م²</a> حسب وصف الإعلان، و<a target="_blank" rel="noopener" href="https://earthvalue.com.sa/blogs/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/">دليل أرض للتقييم</a> يقول 4,000 إلى 5,500'],
+  ['البديعة: نحو 5,500','98 م² في ظهرة البديعة بـ <a target="_blank" rel="noopener" href="https://sa.aqar.fm/%D8%B4%D9%82%D9%82-%D9%84%D9%84%D8%A8%D9%8A%D8%B9/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/%D8%BA%D8%B1%D8%A8-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/%D8%AD%D9%8A-%D8%B8%D9%87%D8%B1%D8%A9-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D8%B9%D8%A9/%D8%B3%D8%B7%D8%AD-%D8%AE%D8%A7%D8%B5">500 و550 ألف</a>، ووسيط البديعة <a target="_blank" rel="noopener" href="https://darak.app/ar/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/%D8%B4%D9%82%D9%82-%D9%84%D9%84%D8%A8%D9%8A%D8%B9/%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D8%B9%D8%A9">600 ألف</a>'],
+  ['الصحافة: نحو 11,000','من <a target="_blank" rel="noopener" href="https://saaei.co/realty-management/view-realty-advertisement/21344/%D8%B4%D9%82%D8%A9-A8-%D9%84%D9%84%D8%A8%D9%8A%D8%B9-%D9%81%D9%8A-%D8%AD%D9%8A-%D8%A7%D9%84%D8%B5%D8%AD%D8%A7%D9%81%D8%A9-%D8%A8%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-127">1.03 مليون لـ 127 م²</a> إلى <a target="_blank" rel="noopener" href="https://www.bayut.sa/%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1/%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84-87968030.html">1.68 مليون لـ 113 م²</a>'],
+];
+const n = v => `<bdi>${Math.round(v).toLocaleString('en-US')}</bdi>`, WORD = { yes: 'نعم', maybe: 'يمكن', no: 'لا' };
+// one 100 m² flat, in thousands: the building's part of its cost, with 80% of the building being flats; the rest is land
+const rows = LANDS.map(([id, name, flats, cost, price, live, why]) => {
+  const partBuild = BUILD * 1.13 / .8 / 10, partLand = cost - Math.round(partBuild), sale = price / 10;
+  const plots = id === 'land17', q1 = live ? ['yes', 'نعم'] : ['no', 'لا'], blank = ['', '—'], unknown = ['maybe', 'ما نعرف'];
+  const q2 = !live ? blank : plots ? blank : !sale ? unknown : sale <= 800 ? ['yes', 'نعم'] : ['no', 'لا'];
+  const q3 = !live ? blank : plots ? ['maybe', 'قريب'] : DEAR.includes(id) ? ['no', 'لا'] : !sale ? unknown : sale >= cost * 1.15 ? ['yes', 'نعم'] : sale >= cost * .95 ? ['maybe', 'قريب'] : ['no', 'لا'];
+  const q = [q1, q2, q3], res = q.some(x => x[0] === 'no') ? 'no' : q.every(x => x[0] === 'yes') ? 'yes' : 'maybe';
+  const facts = !live || plots ? '' : `<p>عدد الشقق نحو <b>${n(flats)}</b>${cost ? `، الوحدة تكلّفنا <b>${n(cost)}</b> ألف` : ''}${sale ? `، وسعرها في الحي <b>${n(sale)}</b> ألف` : ''}.</p>`;
+  return { id, name, q, res, why, facts, partLand, partBuild, cost, sale };
+});
+const $ = id => document.getElementById(id), of = r => rows.filter(x => x.res === r);
+const house = (r, x) => { const c = { yes: ['#2fa56d', '#1c7a4c', '#ffe9a8'], maybe: ['#cdae67', '#9c7f3f', '#fff3cf'], no: ['#4b5d8c', '#36466f', '#25335a'] }[r]; return `<a href="#${x.id}" title="${x.name}"><svg viewBox="0 0 44 46" role="img" aria-label="${x.name}: ${WORD[r]}"><path d="M4 20h36v26H4z" fill="${c[0]}"/><path d="M28 20h12v26H28z" fill="${c[1]}"/><path d="M0 21 22 3l22 18z" fill="${c[1]}"/><path d="M8 27h8v8H8zM30 27h7v8h-7z" fill="${c[2]}"/><path d="M18 32h8v14h-8z" fill="#061432"/></svg></a>`; };
+$('street').innerHTML = [['yes', 'y', 'نعم'], ['maybe', '', 'يمكن'], ['no', '', 'لا']].map(([r, k, w]) => `<div class="g ${k}"><span>${w}: ${of(r).length}</span><div>${of(r).map(x => house(r, x)).join('')}</div></div>`).join('');
+const HEAD = { yes: 'تنجح', maybe: 'يمكن، وينقصها شي', no: 'ما تناسب الصندوق' };
+$('tb').insertAdjacentHTML('beforeend', ['yes', 'maybe', 'no'].map(r => `<tbody><tr class="grp"><th colspan="5" scope="rowgroup">${HEAD[r]} (${of(r).length})</th></tr>${of(r).map(x => `<tr class="r" id="${x.id}"><th scope="row">${x.name}</th>${x.q.map(([c, w]) => `<td>${c ? `<span class="t ${c}">${w}</span>` : w}</td>`).join('')}<td><span class="t ${r}">${WORD[r]}</span></td></tr><tr class="d"><td colspan="5">${x.facts}<p>${x.why}</p></td></tr>`).join('')}</tbody>`).join(''));
+const e = rows[0], left = e.sale - e.cost;
+$('bar').innerHTML = [['b1', 'الأرض', e.partLand], ['b2', 'البناء', e.partBuild], ['b3', 'يبقى', left]].map(([c, w, v]) => `<div class="${c}" style="width:${v / e.sale * 100}%">${w}<br>${n(v)} ألف</div>`).join('');
+$('ex').innerHTML = `نصيب الشقة من الأرض <b>${n(e.partLand)}</b> ألف، وبناؤها <b>${n(e.partBuild)}</b> ألف. المجموع <b>${n(e.cost)}</b> ألف. السعر المعروض في المربع نحو <b>${n(e.sale)}</b> ألف، فيبقى نحو <b>${n(left)}</b> ألف قبل التسويق والقرض.`;
+$('mk').innerHTML = EVIDENCE.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('');
+}
+</script></body></html>
