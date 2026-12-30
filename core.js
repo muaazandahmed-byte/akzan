@@ -66,6 +66,23 @@ const Core = {
     });
   },
 
+  // The owner's project sheet, line for line. FILE holds plot 25 exactly as his file has it (Dec 2026); other plots start from its percentages, his 2,000 a built m² and the site's own prices.
+  FILE: { land01: { ppm: 6000, com: 0, flats: 39000, serv: 13200, bua: 47849, cost: 4000, mgmt: 40e6, est: 3e6, cust: 1e6, arr: 1e6, price: 11000 } },
+  // d: {area, ppm, gfa, net %, price, vil}; b: a plot's own starting figures; o: what was typed. Every line can be typed over; the rest are worked out from the lines above them.
+  fin(d, b = {}, o = {}) {
+    const v = {}, set = (k, x) => v[k] = o[k] ?? b[k] ?? x, pc = (k, of, x) => v[k + 'S'] = set(k, x) / 100 * of;
+    set('area', d.area); set('ppm', Math.round(d.ppm)); v.land = v.area * v.ppm; pc('com', v.land, 2.5); pc('tax', v.land, 5); v.landT = v.land + v.comS + v.taxS;
+    set('flats', Math.round(d.gfa * d.net / 100)); set('serv', d.vil ? 0 : Math.round(v.flats * .34)); set('hotel', 0); v.parts = v.flats + v.serv + v.hotel; set('bua', v.parts); set('cost', 2000); v.build = v.bua * v.cost;
+    set('sFlats', v.flats); set('sHotel', v.hotel); set('sShop', 0); v.sell = v.sFlats + v.sHotel + v.sShop; set('price', d.price); v.rev = v.sell * v.price;
+    pc('dev', v.build, 10); pc('eng', v.build, 9); set('years', 3); for (const k of ['mgmt', 'est', 'cust', 'arr']) set(k, 0); // fund fees: only where there is a fund
+    pc('loan', v.land, 70); pc('finc', v.loanS, 20); pc('mkt', v.rev, 1); pc('risk', v.build, 0); pc('exit', v.rev, 1.5);
+    v.total = v.landT + v.build + v.devS + v.engS + v.mgmt + v.est + v.cust + v.arr + v.fincS + v.mktS + v.riskS;
+    v.profit = v.rev - v.total - v.exitS; v.margin = v.rev ? v.profit / v.rev * 100 : 0; v.roi = v.total ? v.profit / v.total * 100 : 0; v.yearly = v.years ? v.roi / v.years : 0;
+    const take = 1 - (v.exit + v.mkt) / 100; v.even = v.sell && take > 0 ? (v.total - v.mktS) / v.sell / take : 0; // the sale price per m² at which the profit is zero
+    pc('late', v.build, 5); pc('offp', v.rev, 11.5); v.need = Math.max(0, v.total + v.exitS - v.lateS - v.offpS - v.loanS); set('eq', v.need); v.fund = v.eq + v.lateS + v.offpS + v.loanS; v.roe = v.eq ? v.profit / v.eq * 100 : 0;
+    return v;
+  },
+
   // Land from us, building from a partner, in two halves: the first half's flats pay the partner back and build the rest. x = { flats, flat, sell %, build, put }
   partner(land, x) {
     const keep = x.flat * (1 - x.sell / 100), share = (x.flats * keep - x.build - land) / 2;

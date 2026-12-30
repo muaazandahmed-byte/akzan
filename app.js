@@ -33,7 +33,7 @@ const SAMPLES = [
   { id: 's3', sample: 1, name: 'أرض نموذجية في العليا', nameEn: 'Sample plot in Al Olaya', da: 'العليا', area: 1800, street: 20, use: 'mix', coverage: 60, floors: 14, type: 'apts', status: 'held' }
 ];
 const GENERAL = { type: 'office', area: 2400, coverage: 50, floors: 34 };
-let D = [], rows = [], studies = {}, settings = {}, db = null, owner = false, state = 'loading';
+let D = [], rows = [], studies = {}, fins = {}, settings = {}, db = null, owner = false, state = 'loading';
 let cur = { ...GENERAL }, sel = null, dist = null, cmp = new Set(), editId = null, who = 'A'; // whose land is shown: the letter of the open tab; plots without one belong to A
 
 const plots = () => rows.length ? rows.filter(p => (p.who || 'A') === who) : owner && state === 'ready' ? SAMPLES : [];
@@ -134,12 +134,12 @@ $('map').onclick = e => { const p = e.target.closest('.pin'); if (p) return deta
 $('whole').onclick = () => pickDist(null);
 
 /* ---------- plots ---------- */
-const ownPrice = p => { const v = num(studies[p.id]?.land); return v ? `${money(v)} · <bdi>${fmt(v / (num(p.area) || 1))}</bdi> ${t('ريال للمتر', 'SAR/m²')}` : ''; };
+const ownPrice = p => { const v = p.status === 'sold' ? 0 : num(p.price); return v ? `${money(v)} · <bdi>${fmt(v / (num(p.area) || 1))}</bdi> ${t('ريال للمتر', 'SAR/m²')}` : ''; };
 const price = p => p.status === 'sold' ? '' : num(p.price) ? money(num(p.price)) : STATUS[p.status] ? t('السعر عند الطلب', 'Price on request') : '';
 const facts = p => [[t('الاستخدام', 'Use'), nm(USE, p.use)], num(p.street) && [t('عرض الشارع', 'Street width'), `<bdi>${fmt(num(p.street))}</bdi> ${t('م', 'm')}`], num(p.floors) && [t('الأدوار', 'Floors'), fmt1(num(p.floors))], num(p.coverage) && [t('نسبة البناء', 'Coverage'), `<bdi>${fmt(num(p.coverage))}%</bdi>`], num(p.far) && [t('عامل البناء', 'Floor area ratio'), `<bdi>${num(p.far)}</bdi>`], num(p.price) && p.status !== 'sold' && [t('سعر المتر', 'Per m²'), money(num(p.price) / num(p.area))], built(p) && [t('مساحة البناء الممكنة', 'Possible built area'), m2(built(p))]].filter(Boolean);
 function render() {
   document.querySelectorAll('#fam button').forEach(b => b.setAttribute('aria-pressed', b.dataset.who === who)); $('afiles').hidden = who !== 'A';
-  const mineAll = plots(), worth = mineAll.reduce((a, p) => a + num(studies[p.id]?.land), 0); $('plh').textContent = who === 'A' ? t('أراضينا في أحياء الرياض', 'Our plots across Riyadh') : t(`أراضي ${who} في أحياء الرياض`, `${who} plots across Riyadh`);
+  const mineAll = plots(), worth = mineAll.reduce((a, p) => a + num(p.price), 0); $('plh').textContent = who === 'A' ? t('أراضينا في أحياء الرياض', 'Our plots across Riyadh') : t(`أراضي ${who} في أحياء الرياض`, `${who} plots across Riyadh`);
   $('whoSum').hidden = who === 'A' || !mineAll.length; $('whoSum').innerHTML = `${t('عدد الأراضي', 'Plots')} <b>${fmt(mineAll.length)}</b> · ${t('المساحة', 'Area')} <b>${m2(mineAll.reduce((a, p) => a + num(p.area), 0))}</b>${worth ? ` · ${t('القيمة', 'Value')} <b>${money(worth)}</b>` : ''}`;
   document.querySelectorAll('.own').forEach(e => e.hidden = !owner); $('sample').hidden = !(owner && state === 'ready' && !rows.length);
   const q = $('q').value.trim().toLowerCase(), u = $('fuse').value, s = $('sort').value, all = plots();
@@ -147,7 +147,7 @@ function render() {
   l = l.slice().sort((a, b) => s === 'big' ? num(b.area) - num(a.area) : s === 'low' ? (num(a.price) || 1e15) - (num(b.price) || 1e15) : num(b.at) - num(a.at));
   $('list').innerHTML = l.map(p => { const i = all.indexOf(p); return `<article class="plot" data-p="${i}"><div class="r1"><div><h3><button data-do="detail">${esc(pname(p))}</button></h3><p>${esc(pdist(p))}${badge(p)}</p></div><div class="big">${m2(num(p.area)).replace(/ (\S+)$/, ' <small>$1</small>')}</div></div>
     ${ownPrice(p) ? `<p class="oprice">${t('السعر', 'Price')} <b>${ownPrice(p)}</b></p>` : ''}<div class="facts">${price(p) && !ownPrice(p) ? `<b>${price(p)}</b>` : ''}${facts(p).slice(0, 3).map(f => `<span>${f[0]} <b>${f[1]}</b></span>`).join('')}</div>
-    <div class="act"><button class="btn full sm" data-do="show">${t('شاهد المبنى عليها', 'See it built')}</button>${mallBtn(p, 'sm')}${planBtn(p, 'sm')}${p.status === 'sold' || !STATUS[p.status] ? '' : waBtn(ask(p), t('واتساب', 'WhatsApp'), 'sm')}${owner && !p.sample ? `<button class="btn sm" data-do="edit">${t('تعديل', 'Edit')}</button>` : ''}<label><input type="checkbox" data-do="cmp" ${cmp.has(p.id) ? 'checked' : ''}>${t('قارن', 'Compare')}</label></div></article>`; }).join('') ||
+    <div class="act"><button class="btn full sm" data-do="show">${t('شاهد المبنى عليها', 'See it built')}</button>${mallBtn(p, 'sm')}${planBtn(p, 'sm')}${amanaBtn(p, 'sm')}${p.status === 'sold' || !STATUS[p.status] ? '' : waBtn(ask(p), t('واتساب', 'WhatsApp'), 'sm')}${owner && !p.sample ? `<button class="btn sm" data-do="edit">${t('تعديل', 'Edit')}</button>` : ''}<label><input type="checkbox" data-do="cmp" ${cmp.has(p.id) ? 'checked' : ''}>${t('قارن', 'Compare')}</label></div></article>`; }).join('') ||
     (state === 'loading' ? `<p class="note" style="padding:24px 0">${t('جارٍ تحميل الأراضي…', 'Loading plots…')}</p>` : all.length ? `<p class="note" style="padding:24px 0">${t('لا توجد أرض تطابق اختيارك. جرّب حيًا آخر أو امسح البحث.', 'No plot matches. Try another district or clear the search.')}</p>`
       : `<div class="empty" style="margin-top:14px"><h3>${state === 'slow' ? t('تعذّر تحميل الأراضي الآن', 'The plots could not be loaded') : t('تُنشر الأراضي هنا قريبًا', 'Plots will be published here soon')}</h3><p>${state === 'slow' ? t('تحقق من الاتصال ثم افتح الصفحة من جديد.', 'Check your connection, then open the page again.') : t('جرّب أنواع المباني في أعلى الصفحة.', 'Meanwhile, try the building types at the top of the page.')}</p>${waBtn(t('السلام عليكم، أبحث عن أرض في الرياض.', 'Hello, I am looking for land in Riyadh.'), t('اسألنا على واتساب', 'Ask us on WhatsApp'))}</div>`);
   [...cmp].forEach(id => all.some(p => p.id === id) || cmp.delete(id)); $('cmpbar').hidden = cmp.size < 2; $('cmpgo').textContent = t(`قارن ${cmp.size === 2 ? 'الأرضين' : cmp.size + ' أراضٍ'}`, `Compare ${cmp.size} plots`);
@@ -167,8 +167,9 @@ $('fam').onclick = e => { const b = e.target.closest('[data-who]'); if (!b) retu
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-do]'); if (!b) return; const k = b.dataset.do, a = b.closest('[data-p]'), p = a && plots()[a.dataset.p];
   if (k === 'settings') return setPhone(); if (!p) return;
-  if (k === 'detail') detail(p); if (k === 'edit') plotForm(p); if (k === 'show') { if ($('dlg').open) $('dlg').close(); showPlot(p); } if (k === 'study') { $('dlg').close(); studyFor(p); $('study').scrollIntoView(); }
+  if (k === 'detail') detail(p); if (k === 'edit') plotForm(p); if (k === 'show') { if ($('dlg').open) $('dlg').close(); showPlot(p); } if (k === 'study') { $('dlg').close(); studyFor(p); $('fin').scrollIntoView(); }
   if (k === 'tower') return towerPage();
+  if (k === 'eng') return fullPage('murabba-eng/index.html', 'الملف الهندسي لأرض 25 في المربع');
   if (k === 'towers') return fullPage('murabba.html', 'دراسة أرض المربع: برجان سكنيان');
   if (k === 'mall') return fullPage('wizarat.html', 'دراسة أرض الوزارات: مجمع تجاري مفتوح');
   if (k === 'plan') return plan(p);
@@ -208,7 +209,10 @@ const CTX = {
 // The partner plan told simply. Its figures sit in `studies`, so only the owner sees them: a public promise of profit to investors needs a licence.
 const PDFS = { land01: 'murabba/murabba-study.pdf', land02: 'wizarat/wizarat-study.pdf' };
 const STUDY = { land01: ['towers', 'دراسة البرجين السكنيين', 'Two-tower study'], land02: ['mall', 'دراسة المجمع التجاري', 'Strip mall study'], land03: ['tower', 'دراسة برج المكاتب', 'Office tower study'] };
-const mallBtn = (p, cls = '') => STUDY[p.id] ? `<button class="btn ${cls}" data-do="${STUDY[p.id][0]}">${t(STUDY[p.id][1], STUDY[p.id][2])}</button>` : '';
+// parcel ids on the municipality's map, from the share button of each parcel's card there
+const AMANA = {h01: 651751886, h02: 14338726, h03: 1874907, h04: 14498872, h05: { '16': 3469153, '17': 3469158, '18': 3469164 }, h06: 14560326, h07: 14560333, h08: 14099725, h09: 14601186, h10: 14699570, h11: 14157202, i01: 13705324, i02: 14099399, i03: 14099391, i04: 14792953, i05: 14166436, i06: 14107926, i07: 14817763, land01: 14099400, land02: 1875487, land03: 13705338, land04: 13698774, land05: 14166566, land06: 14145004, land07: 14117834, land08: 14061998, land09: { '3813': 14061996, '3814': 14061994, '3815': 14061992 }, land10: 14023400, land11: 1889810, land12: { '29': 651619966, '31': 651619962 }, land13: { '69': 1894635, '70': 1894636, '71': 1894637 }, land14: 14560331, land15: 14560332, land16: 14153723, land17: 14151198, land18: 14100133, m01: 14101196, m02: { '13': 14703864, '20': 14703868 }, m03: 14099385, m04: 13774030, m05: 13698786, m06: 14102698, m07: 14102961, m08: 14601185, m09: { '19': 14652880, '20': 14652877, '26': 14652868 }, m10: 14652819, m11: 14652814, ms01: 13705328, ms02: 14414702, ms03: { '35/82': 14539699, '36/81': 14539697 }, ms04: 14166635, ms05: 14167150, ms06: 14102745, ms07: 14150183, ms08: 14666021, n01: 13705312, n02: 14601170, n03: 651890482, n04: 14102745, n05: 1888797, n06: 14560328, n07: 3271847, s01: 14698791, s02: 14698798, s03: 14167046, s04: 14167096, s05: 651582521, s06: 651751855, s07: 651751848, s08: 651751850, s09: 14764992, s10: 14107442, s11: 14345657, s12: 1873696, s13: 14400130, s14: { '80': 3362389, '86': 3362401 }, s15: { '853': 14153727, '854': 14157239 }, s16: 14150183, s17: 14652875, u01: { '7': 1874775, '8': 1874777, '9': 1874778, '10': 1874781 }, u02: 651751900, u03: 651751903, u04: 651751889, u05: 14539568, u06: 14539701, u07: 14817772, u08: 1894545, u09: { '96/1': 13750880, '96/2': 13750878, '96/3': 13750874 }, u10: 14167249, u11: 14102744, u12: 14150270, u13: 14150223, u14: 14150183, u15: 14155471};
+const amanaBtn = (p, cls = '') => { const v = AMANA[p.id], all = !v ? [] : typeof v === 'number' ? [['', v]] : Object.entries(v); return (cls ? all.slice(0, 1) : all).map(([n, id]) => `<a class="btn ${cls}" href="https://maps.alriyadh.gov.sa/geoportal/home?parcelid=${id}" target="_blank" rel="noopener">${t('الأرض في أمانة منطقة الرياض', 'On the Riyadh Municipality map')}${n && !cls ? ` <bdi>(${n})</bdi>` : ''}</a>`).join(''); };
+const mallBtn = (p, cls = '') => STUDY[p.id] ? `<button class="btn ${cls}" data-do="${STUDY[p.id][0]}">${t(STUDY[p.id][1], STUDY[p.id][2])}</button>${p.id === 'land01' ? `<button class="btn ${cls}" data-do="eng">${t('الدراسة الهندسية', 'Engineering study')}</button>` : ''}` : '';
 function towerPage() { fullPage('sahafa.html', 'دراسة أرض الصحافة: برج مكاتب'); if (location.hash !== '#sahafa') history.replaceState(null, '', '#sahafa'); }
 const planBtn = (p, cls = '') => p.id === 'land02' ? `<button class="btn ${cls}" data-do="plan">${t('الخطة ببساطة', 'The plan, simply')}</button>` : '';
 function plan(p) {
@@ -228,14 +232,15 @@ function plan(p) {
     <p class="note">${x ? t('الأرقام تطلع لك أنت بس. الزوار يشوفون نفس الشرح بدون أرقام. وهي تقدير أولي، مو تقييم معتمد.', 'Only you see the figures. Visitors see the same story without them. They are early estimates, not a certified valuation.') : t('هذا شرح للفكرة فقط، وليس دعوة للاستثمار ولا وعدًا بربح.', 'This only explains the idea. It is not an invitation to invest or a promise of profit.')}</p></div>`);
 }
 function detail(p) {
-  if (!p) return; const c = where(p), exact = num(p.lat) && num(p.lng), pr = studies[p.id] || {}; // shown to everyone, by the owner's choice
-  const mine = [pr.deed && [t('رقم الصك', 'Deed number'), `<bdi>${esc(pr.deed)}</bdi>`], pr.grade && [t('التصنيف', 'Grade'), esc(pr.grade)], pr.place && [t('الموقع في الكشف', 'Location in the list'), esc(pr.place)], pr.permit && [t('رخصة البناء', 'Building permit'), esc(pr.permit)], pr.grace && [t('طلب المهلة', 'Grace request'), esc(pr.grace)], pr.scheme && [t('رقم المخطط', 'Plan number'), esc(pr.scheme)], pr.deal && [t('رقم المعاملة', 'Transaction number'), `<bdi>${esc(pr.deal)}</bdi>`], num(pr.land) && [t('السعر', 'Price'), `${money(num(pr.land))} · <bdi>${fmt(num(pr.land) / (num(p.area) || 1))}</bdi> ${t('ريال للمتر', 'SAR/m²')}`], ...(p.sample || p.id === 'land17' || !num(p.far) ? [] : (o => [[t('أفضل خيار بهذه الأرقام', 'Best option on these numbers'), nm(OPT, o.best) + (o.best === 'sell' ? '' : ` · IRR ${pct(o.list.find(x => x.key === o.best).irr)}`)], [t('متى يطلع الربح', 'When it pays'), whenLines(o).join('<br>')]])(plotOpts(p)))].filter(Boolean);
+  if (!p) return; const c = where(p), exact = num(p.lat) && num(p.lng), pr = studies[p.id] || {}, rec = p.rec || {}, me = t(' (لك فقط)', ' (only you)');
+  // rec is public by the owner's choice; `pr` rows stay private: deed and transaction numbers, and place notes that name neighbours and tenants
+  const mine = [pr.deed && [t('رقم الصك', 'Deed number') + me, `<bdi>${esc(pr.deed)}</bdi>`], rec.grade && [t('التصنيف', 'Grade'), esc(rec.grade)], pr.place && [t('الموقع في الكشف', 'Location in the list') + me, esc(pr.place)], rec.permit && [t('رخصة البناء', 'Building permit'), esc(rec.permit)], rec.grace && [t('طلب المهلة', 'Grace request'), esc(rec.grace)], rec.scheme && [t('رقم المخطط', 'Plan number'), esc(rec.scheme)], pr.deal && [t('رقم المعاملة', 'Transaction number') + me, `<bdi>${esc(pr.deal)}</bdi>`], ...(p.sample || p.id === 'land17' || !num(p.far) ? [] : (o => [[t('أفضل خيار بهذه الأرقام', 'Best option on these numbers'), nm(OPT, o.best) + (o.best === 'sell' ? '' : ` · IRR ${pct(o.list.find(x => x.key === o.best).irr)}`)], [t('متى يطلع الربح', 'When it pays'), whenLines(o).join('<br>')]])(plotOpts(p)))].filter(Boolean);
   const sv = (p.surveys || []).map((v, i) => `<button class="btn" data-do="survey" data-s="${i}">${t('التقرير المساحي', 'Survey report')}${v.label ? ` ${esc(v.label)}` : ''}</button>`).join('');
   const file = p.id !== 'land17' ? '' : `<h4 class="pfh">${t('ملف الأرض ومرفقاتها', 'Plot file and attachments')}</h4><div class="act"><button class="btn full" data-do="file">${t('الأرض ومحيطها ثلاثي الأبعاد', 'The plot and its surroundings in 3D')}</button><button class="btn" data-do="file" data-k="redf">${t('أفضل استخدام مع صندوق التنمية', 'Best use with the housing fund')}</button><button class="btn" data-do="file" data-k="farm">${t('أكاديمية الخيل وأسعارها', 'Horse academy and prices')}</button><button class="btn" data-do="file" data-k="comp">${t('مقترح الكمباوند ودراسته', 'Compound proposal and study')}</button><button class="btn" data-do="uses">${t('شقق أو فلل أو سكن عمال', 'Flats, villas or worker housing')}</button>${sv}</div>`;
   open(pname(p), `<div data-p="${plots().indexOf(p)}"><p style="font-size:18px">${esc(pdist(p))}${badge(p)}</p>${CTX[p.id] ? `<div class="ctx"><b>${t('ماذا حولها', 'Around it')}</b><p>${CTX[p.id][0]}</p><b>${t('ماذا نقترح', 'What we suggest')}</b><p>${CTX[p.id][1]}</p></div>` : ''}${file}
-    <table style="margin:14px 0"><tbody><tr><th>${t('المساحة', 'Area')}</th><td>${m2(num(p.area))}</td></tr>${price(p) ? `<tr><th>${t('السعر', 'Price')}</th><td>${price(p)}</td></tr>` : ''}${facts(p).map(f => `<tr><th>${f[0]}</th><td>${f[1]}</td></tr>`).join('')}${p.license ? `<tr><th>${t('رقم ترخيص الإعلان العقاري', 'Advertising licence number')}</th><td><bdi>${esc(p.license)}</bdi></td></tr>` : ''}</tbody></table>
+    <table style="margin:14px 0"><tbody><tr><th>${t('المساحة', 'Area')}</th><td>${m2(num(p.area))}</td></tr>${price(p) ? `<tr><th>${t('السعر', 'Price')}</th><td>${ownPrice(p) || price(p)}</td></tr>` : ''}${facts(p).map(f => `<tr><th>${f[0]}</th><td>${f[1]}</td></tr>`).join('')}${p.license ? `<tr><th>${t('رقم ترخيص الإعلان العقاري', 'Advertising licence number')}</th><td><bdi>${esc(p.license)}</bdi></td></tr>` : ''}</tbody></table>
     ${p.note ? `<p style="white-space:pre-line;margin-bottom:16px">${esc(p.note)}</p>` : ''}${mine.length ? `<div class="sample"><b>${t('بيانات الأرض', 'Plot records')}</b><table><tbody>${mine.map(f => `<tr><th>${f[0]}</th><td>${f[1]}</td></tr>`).join('')}</tbody></table></div>` : ''}${owner && !p.sample && !p.license ? `<p class="sample">${t('أضف رقم ترخيص الإعلان من الهيئة العامة للعقار قبل نشر هذه الأرض.', 'Add the REGA advertising licence number before you publish this plot.')}</p>` : ''}
-    <div class="act">${file ? '' : `<button class="btn full" data-do="show">${t('شاهد المبنى عليها', 'See it built')}</button>${mallBtn(p)}${PDFS[p.id] ? `<a class="btn" href="${PDFS[p.id]}" download>${t('تنزيل الدراسة PDF', 'Download the study (PDF)')}</a>` : ''}${planBtn(p)}${sv}`}${p.status === 'sold' || !STATUS[p.status] ? '' : waBtn(ask(p), t('اسأل على واتساب', 'Ask on WhatsApp'))}${c ? `<a class="btn" href="https://www.google.com/maps?q=${c[0]},${c[1]}" target="_blank" rel="noopener">${exact ? t('الموقع على الخريطة', 'Open in Maps') : t('الحي على الخريطة', 'District in Maps')}</a>` : ''}${owner ? `<button class="btn" data-do="study">${t('ادرسها', 'Study it')}</button>` : ''}</div></div>`);
+    <div class="act">${file ? '' : `<button class="btn full" data-do="show">${t('شاهد المبنى عليها', 'See it built')}</button>${mallBtn(p)}${PDFS[p.id] ? `<a class="btn" href="${PDFS[p.id]}" download>${t('تنزيل الدراسة PDF', 'Download the study (PDF)')}</a>` : ''}${planBtn(p)}${sv}`}${p.status === 'sold' || !STATUS[p.status] ? '' : waBtn(ask(p), t('اسأل على واتساب', 'Ask on WhatsApp'))}${c ? `<a class="btn" href="https://www.google.com/maps?q=${c[0]},${c[1]}" target="_blank" rel="noopener">${exact ? t('الموقع على الخريطة', 'Open in Maps') : t('الحي على الخريطة', 'District in Maps')}</a>` : ''}${amanaBtn(p)}<button class="btn" data-do="study">${t('ادرسها', 'Study it')}</button></div></div>`);
 }
 $('cmpgo').onclick = () => {
   const l = plots().filter(p => cmp.has(p.id)), line = (h, f) => `<tr><th>${h}</th>${l.map(p => `<td>${f(p) || '–'}</td>`).join('')}</tr>`;
@@ -254,7 +259,7 @@ function plotForm(p = {}, draft) {
     <label class="f">${t('الاستخدام', 'Use')}<select id="f-use">${opts(USE, p.use)}</select></label><label class="f">${t('الحالة', 'Status')}<select id="f-status">${opts(STATUS, p.status)}<option value="" ${p.id && !p.status ? 'selected' : ''}>${t('غير معروضة', 'Not on offer')}</option></select></label>
     ${f('floors', t('الأدوار المسموحة', 'Permitted floors'), p.floors, 'type="number" inputmode="decimal" step="any" min="1" max="60"')}${f('coverage', t('نسبة البناء ٪', 'Coverage %'), p.coverage, 'type="number" inputmode="numeric" min="1" max="100"')}${f('far', t('عامل البناء', 'Floor area ratio'), p.far, 'type="number" inputmode="decimal" min="0" step="any"', t('مثل 1.5: مساحة البناء ÷ مساحة الأرض', 'For example 1.5: built area ÷ plot area'))}
     <label class="f">${t('المبنى المقترح', 'Suggested building')}<select id="f-type">${opts(TYPE, p.type || 'apts')}</select></label>${f('license', t('رقم ترخيص الإعلان العقاري', 'REGA advertising licence no.'), p.license, 'dir="ltr" maxlength="40"')}
-    ${f('price', t('السعر الكامل بالريال', 'Full price in SAR'), land || p.price || '', 'type="number" inputmode="numeric" min="0"', t('إن أخفيته يبقى لك وحدك في الدراسة.', 'If hidden, only you see it, in the study.'))}<label class="chk"><input type="checkbox" id="f-pub" ${num(p.price) ? 'checked' : ''}>${t('أظهر السعر للزوار', 'Show the price to visitors')}</label>
+    ${f('price', t('السعر الكامل بالريال', 'Full price in SAR'), p.price || land || '', 'type="number" inputmode="numeric" min="0"', t('يظهر لكل من يفتح الصفحة.', 'Everyone who opens the page sees it.'))}
     <label class="f w">${t('وصف قصير (اختياري)', 'Short description (optional)')}<textarea id="f-note" rows="3" maxlength="900">${esc(p.note || '')}</textarea></label>
     <p class="err w" id="ferr" role="alert"></p><div class="act w"><button class="btn full" id="fsave">${t('احفظ الأرض', 'Save plot')}</button>${p.id ? `<button type="button" class="btn" id="fdel">${t('احذف', 'Delete')}</button>` : ''}</div></form>`);
   editId = p.id || null; const v = i => $('f-' + i).value.trim();
@@ -264,15 +269,14 @@ function plotForm(p = {}, draft) {
     e.preventDefault(); const l = Core.parseLoc(v('loc')), bad = m => { $('ferr').textContent = m; $('ferr').scrollIntoView({ block: 'nearest' }); };
     if (!v('name')) return bad(t('اكتب اسم الأرض.', 'Enter a name.')); if (!(num(v('area')) > 0)) return bad(t('اكتب المساحة.', 'Enter the area.')); if (v('loc') && !l) return bad(t('الموقع غير مفهوم. الصق الإحداثيات مثل 24.7743, 46.6385', 'Location not understood. Paste coordinates such as 24.7743, 46.6385'));
     if (num(v('coverage')) > 100) return bad(t('نسبة البناء لا تزيد على 100٪.', 'Coverage cannot be over 100%.')); if (!db) return bad(t('الحفظ غير متاح الآن. أبقِ النافذة مفتوحة وحاول بعد قليل.', 'Saving is unavailable now. Keep this open and try again shortly.'));
-    const cost = num(v('price')), pub = $('f-pub').checked, id = p.id || 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), o = { who: p.who || who, ...(p.surveys && { surveys: p.surveys }), at: num(p.at) || Date.now(), name: v('name'), nameEn: v('nameEn'), da: v('da'), city: v('city'), area: num(v('area')), street: num(v('street')), use: v('use'), status: v('status'), floors: Math.round(num(v('floors')) * 100) / 100, coverage: num(v('coverage')), far: num(v('far')), type: v('type'), license: v('license'), note: v('note'), price: pub ? cost : 0 };
+    const cost = num(v('price')), id = p.id || 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), o = { who: p.who || who, ...(p.surveys && { surveys: p.surveys }), ...(p.rec && { rec: p.rec }), at: num(p.at) || Date.now(), name: v('name'), nameEn: v('nameEn'), da: v('da'), city: v('city'), area: num(v('area')), street: num(v('street')), use: v('use'), status: v('status'), floors: Math.round(num(v('floors')) * 100) / 100, coverage: num(v('coverage')), far: num(v('far')), type: v('type'), license: v('license'), note: v('note'), price: cost };
     if (l) [o.lat, o.lng] = l; $('fsave').disabled = true;
-    // the private price is saved first, so a hidden price never waits in the public record
     try { if (cost || studies[id]) await db.doc('studies/' + id).set({ ...studies[id], land: cost }); await db.doc('plots/' + id).set(o); $('dlg').close(); toast(t('حُفظت الأرض.', 'Plot saved.')); }
     catch (x) { $('fsave').disabled = false; bad(t('لم تُحفظ الأرض. حاول مرة أخرى.', 'The plot was not saved. Try again.')); console.error(x); }
   };
   if (p.id) $('fdel').onclick = async e => {
     const b = e.currentTarget; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = t('تأكيد الحذف النهائي', 'Confirm: delete for good'); return; } b.disabled = true;
-    try { await db.doc('plots/' + p.id).delete(); if (studies[p.id]) await db.doc('studies/' + p.id).delete(); if (cur.plot?.id === p.id) show({ ...GENERAL, plot: null }, false); $('dlg').close(); toast(t('حُذفت الأرض.', 'Plot deleted.')); } catch (x) { b.disabled = false; $('ferr').textContent = t('لم تُحذف. حاول مرة أخرى.', 'Not deleted. Try again.'); }
+    try { await db.doc('plots/' + p.id).delete(); if (studies[p.id]) await db.doc('studies/' + p.id).delete(); if (fins[p.id]) await db.doc('fin/' + p.id).delete(); if (cur.plot?.id === p.id) show({ ...GENERAL, plot: null }, false); $('dlg').close(); toast(t('حُذفت الأرض.', 'Plot deleted.')); } catch (x) { b.disabled = false; $('ferr').textContent = t('لم تُحذف. حاول مرة أخرى.', 'Not deleted. Try again.'); }
   };
 }
 $('add').onclick = () => plotForm();
@@ -289,18 +293,18 @@ const ASS = [[['الشقق', 'Apartments'], [['aptCost', 'تكلفة بناء ا
   [['المكاتب', 'Offices'], [['offCost', 'تكلفة بناء المتر', 'Build cost per m²'], ['offRent', 'إيجار المتر سنويًا', 'Yearly rent per m²'], ['offNet', 'المساحة القابلة للتأجير ٪', 'Lettable area %'], ['offOcc', 'الإشغال ٪', 'Occupancy %'], ['offOpex', 'مصاريف التشغيل ٪', 'Running costs %'], ['offYield', 'العائد المطلوب ٪', 'Yield %']]], [['عام', 'General'], [['soft', 'تصميم ورخص واحتياطي ٪', 'Design, permits, reserve %'], ['margin', 'هامش الربح المستهدف ٪', 'Target margin %']]]];
 let S = { area: 2000, coverage: 60, far: 0, floors: 8, land: 8e6, ...Core.DEFAULTS }, sid = '', saveT;
 function studyForm() {
-  const f = ([k, a, e]) => `<label class="f">${t(a, e)}<input type="number" inputmode="decimal" min="0" step="any" id="s-${k}" value="${S[k]}"></label>`;
+  const f = ([k, a, e]) => `<label class="f"><span>${t(a, e)} ${qb(k)}</span>${qa(k)}<input type="number" inputmode="decimal" min="0" step="any" id="s-${k}" value="${S[k]}"></label>`;
   $('sbase').innerHTML = `<label class="f w">${t('الأرض', 'Plot')}<select id="s-plot"></select></label>` + BASE.map(f).join(''); $('sass').innerHTML = ASS.map(g => `<h4>${t(...g[0])}</h4><div class="grid2">${g[1].map(f).join('')}</div>`).join('');
-  $('s-plot').onchange = e => { const p = plots().find(x => x.id === e.target.value); p ? studyFor(p) : (sid = '', studyRun()); }; studyPick(); studyRun();
+  finForm(); $('s-plot').onchange = e => { const p = plots().find(x => x.id === e.target.value); p ? studyFor(p) : (sid = '', studyRun()); }; studyPick(); studyRun();
 }
-function studyPick() { const s = $('s-plot'); if (!s) return; s.innerHTML = `<option value="">${t('أرقام تجريبية', 'Trial numbers')}</option>` + plots().map(p => `<option value="${esc(p.id)}">${esc(pname(p))}</option>`).join(''); if (![...s.options].some(o => o.value === sid)) sid = ''; s.value = sid; }
+function studyPick() { const s = $('s-plot'); if (!s) return; s.innerHTML = `<option value="">${t('أرقام تجريبية', 'Trial numbers')}</option>` + plots().map(p => `<option value="${esc(p.id)}">${esc(pname(p))}</option>`).join(''); if (![...s.options].some(o => o.value === sid)) sid = ''; s.value = sid; finPick(); }
 function fill() { Object.keys(S).forEach(k => $('s-' + k) && ($('s-' + k).value = S[k])); studyPick(); studyRun(); }
-function studyFor(p) { const o = studies[p.id] || {}; sid = p.id; S = { ...asmp(p), area: num(p.area), coverage: num(p.coverage) || 60, far: num(p.far), floors: pfloors(p), land: landOf(p), otype: otype(p), built: p.use === 'res' }; fill(); }
+function studyFor(p) { const o = studies[p.id] || {}; sid = p.id; S = { ...asmp(p), area: num(p.area), coverage: num(p.coverage) || 60, far: num(p.far), floors: pfloors(p), land: landOf(p), otype: otype(p), built: p.use === 'res' }; fill(); if (fid !== p.id) finShow(p); }
 /* the four things to do with a plot: sell it as it is, sell it with a licence, build and sell, build and rent */
 const OPT = { sell: ['بيع الأرض كما هي', 'Sell the land as it is'], permit: ['بيعها بعد استخراج الرخصة', 'Sell it after getting the licence'], build: ['بناؤها ثم بيع الوحدات', 'Build, then sell the units'], rent: ['بناؤها ثم تأجيرها', 'Build, then rent it out'] };
 const pct = x => x === null || x === undefined ? '—' : `<bdi dir="ltr">${(x * 100).toFixed(1)}%</bdi>`;
 const otype = p => bestType(p) === 'villas' ? 'villas' : 'apts';
-const landOf = p => num(studies[p.id]?.land) || num(p.price) || num(p.area) * (Core.PRICE[p.da] || 0); // no price entered: the district average
+const landOf = p => num(p.price) || num(p.area) * (Core.PRICE[p.da] || 0); // no price entered: the district average
 const asmp = p => ({ ...Core.DEFAULTS, ...Core.LOCAL[p.da], ...studies[p.id]?.a }); // the district's own prices where we studied them, then the owner's edits
 const plotOpts = p => Core.options({ area: num(p.area), coverage: num(p.coverage) || 60, floors: pfloors(p), far: num(p.far), land: landOf(p), type: otype(p), built: p.use === 'res' }, asmp(p));
 const inYear = y => y ? t(`السنة ${y}`, `year ${y}`) : t('أكثر من 60 سنة', 'over 60 years');
@@ -376,6 +380,117 @@ function saveStudy() { // the plot's own area, floors and coverage stay in its r
 }
 $('sreset').onclick = () => { const p = plots().find(x => x.id === sid); S = { ...S, ...Core.DEFAULTS, ...(p && Core.LOCAL[p.da]) }; fill(); saveStudy(); };
 
+/* ---------- each plot's prices, costs and result, laid out like the owner's project sheet ---------- */
+// [key, kind, Arabic, English, Arabic help, English help]. Kinds: m area, u SAR per m², r SAR, p percent (its amount shows below), y years; capitals are worked out: T SAR, M area, P percent, U SAR per m²
+const FIN = [
+  [['الأرض', 'Land'], [
+    ['area', 'm', 'مساحة الأرض', 'Land area', 'كم متر مربع أرضك. تلقاها في الصك.', 'How many square metres the land is. It is in the deed.'],
+    ['ppm', 'u', 'سعر متر الأرض', 'Land price per m²', 'سعر المتر الواحد من الأرض. نضربه في المساحة فيطلع سعر الأرض كلها.', 'The price of one square metre of land. Times the area, it gives the price of the whole plot.'],
+    ['land', 'T', 'سعر الأرض كلها', 'Price of the whole plot', 'المساحة × سعر المتر.', 'Area × price per m².'],
+    ['com', 'p', 'عمولة السعي', 'Broker commission', 'أجر الوسيط العقاري، والمعتاد 2.5% من سعر الأرض. إذا ما فيه وسيط اكتب 0.', 'What the broker takes, usually 2.5% of the land price. Type 0 if there is no broker.'],
+    ['tax', 'p', 'ضريبة التصرفات العقارية', 'Real estate transaction tax', 'ضريبة تُدفع للدولة لما تنتقل ملكية الأرض، وهي 5% من سعرها. إذا الأرض ما راح تنتقل ملكيتها اكتب 0.', 'A state tax paid when the land changes owner, 5% of its price. Type 0 if ownership will not change.'],
+    ['landT', 'T', 'مجموع تكلفة الأرض', 'Total land cost', 'سعر الأرض + العمولة + الضريبة.', 'Land price + commission + tax.', 1]]],
+  [['البناء', 'Building'], [
+    ['flats', 'm', 'مساحة الشقق أو الوحدات', 'Apartments or units', 'المساحة اللي يسكن فيها الناس. هي اللي تجيب الدخل.', 'The space people live in. This is what brings in the money.'],
+    ['serv', 'm', 'المواقف والممرات والخدمات', 'Parking, corridors and services', 'مساحة لازم تنبني لكنها ما تجيب دخل: مواقف وممرات ومصاعد.', 'Space that must be built but earns nothing: parking, corridors, lifts.'],
+    ['hotel', 'm', 'مساحة الفندق', 'Hotel', 'إذا في المشروع فندق اكتب مساحته. إذا ما فيه اكتب 0.', 'If the project has a hotel, type its area. If not, type 0.'],
+    ['bua', 'm', 'كل مساحة البناء', 'Total built area', 'مجموع المساحات الثلاث اللي فوق. وتقدر تكتب الرقم من المخطط.', 'The three areas above added together. You can type the figure from the drawings instead.'],
+    ['cost', 'u', 'تكلفة بناء المتر', 'Build cost per m²', 'كم يكلفك المتر الواحد: مواد وعمالة وتشطيب. الأفضل تحط سعر مقاولك.', 'What one square metre costs: materials, labour and finishing. Best to use your contractor’s price.'],
+    ['build', 'T', 'مجموع تكلفة البناء', 'Total build cost', 'كل مساحة البناء × تكلفة المتر.', 'Total built area × cost per m².', 1]]],
+  [['مصاريف المشروع', 'Project expenses'], [
+    ['dev', 'p', 'أتعاب المطور', 'Developer fee', 'أجر الشركة اللي تدير المشروع من أوله لآخره. نسبة من تكلفة البناء.', 'What the company running the project takes. A share of the build cost.'],
+    ['eng', 'p', 'التصميم والإشراف والرخص', 'Design, supervision and permits', 'للمكتب الهندسي والرخص الحكومية. نسبة من تكلفة البناء.', 'For the engineering office and government permits. A share of the build cost.'],
+    ['years', 'y', 'مدة المشروع', 'Project length', 'كم سنة من البداية إلى أن يخلص المشروع. نقسم عليها العائد عشان نعرف عائد السنة الواحدة.', 'Years from start to finish. The return is divided by it to get the return for one year.'],
+    ['mgmt', 'r', 'رسوم إدارة الصندوق', 'Fund management fees', 'أجر الشركة المرخصة اللي تدير صندوق المشروع، عن المدة كلها. إذا ما فيه صندوق اكتب 0.', 'What the licensed fund manager takes over the whole period. Type 0 if there is no fund.'],
+    ['est', 'r', 'رسوم تأسيس الصندوق', 'Fund set-up fee', 'تُدفع مرة واحدة عشان يبدأ الصندوق رسميًا. إذا ما فيه صندوق اكتب 0.', 'Paid once to open the fund officially. Type 0 if there is no fund.'],
+    ['cust', 'r', 'رسوم أمين الحفظ', 'Custody fees', 'أمين الحفظ جهة مستقلة تحفظ أصول الصندوق باسمه، مثل الحارس. إذا ما فيه صندوق اكتب 0.', 'An independent party that holds the fund’s assets, like a guard. Type 0 if there is no fund.'],
+    ['arr', 'r', 'رسوم ترتيب الصندوق', 'Fund arrangement fee', 'أجر اللي يجهز خطة الصندوق وعقوده قبل البداية. إذا ما فيه صندوق اكتب 0.', 'For preparing the fund’s plan and contracts before it starts. Type 0 if there is no fund.'],
+    ['loan', 'p', 'التمويل من البنك', 'Bank loan', 'مبلغ يسلّفك إياه البنك، وهو هنا نسبة من سعر الأرض. هذا مو مصروف؛ المصروف هو الخانة اللي تحته.', 'Money the bank lends, here a share of the land price. The loan is not an expense; its cost is the next line.'],
+    ['finc', 'p', 'تكلفة التمويل', 'Cost of the loan', 'الزيادة اللي يأخذها البنك فوق المبلغ اللي سلّفه، عن المدة كلها.', 'What the bank takes on top of the money it lent, over the whole period.'],
+    ['mkt', 'p', 'التسويق', 'Marketing', 'إعلانات وعروض عشان الناس تعرف المشروع. نسبة من الدخل.', 'Ads and offers so people hear about the project. A share of the income.'],
+    ['risk', 'p', 'احتياطي وتأمين', 'Reserve and insurance', 'مبلغ على جنب للمفاجآت. نسبة من تكلفة البناء.', 'Money set aside for surprises. A share of the build cost.'],
+    ['total', 'T', 'مجموع تكلفة المشروع', 'Total project cost', 'الأرض + البناء + كل المصاريف.', 'Land + building + all the expenses.', 1]]],
+  [['الدخل', 'Income'], [
+    ['sFlats', 'm', 'المساحة القابلة للبيع: شقق أو وحدات', 'Sellable area: apartments or units', 'نفس مساحة الشقق. إذا بتحتفظ بجزء منها، اكتب الباقي فقط.', 'Same as the apartments area. If you will keep some, type only the rest.'],
+    ['sHotel', 'm', 'المساحة القابلة للبيع: فندق', 'Sellable area: hotel', 'مساحة الفندق إذا كانت من ضمن البيع.', 'The hotel area, if it is part of the sale.'],
+    ['sShop', 'm', 'المساحة القابلة للبيع: محلات', 'Sellable area: shops', 'مساحة المحلات والمعارض إذا موجودة.', 'The area of shops and showrooms, if any.'],
+    ['sell', 'M', 'مجموع المساحة القابلة للبيع', 'Total sellable area', 'الشقق + الفندق + المحلات.', 'Apartments + hotel + shops.'],
+    ['price', 'u', 'متوسط سعر بيع المتر', 'Average sale price per m²', 'بكم ينباع المتر الواحد من الشقق. شوف أسعار المشاريع الجديدة في نفس الحي.', 'What one square metre sells for. Look at new projects in the same district.'],
+    ['rev', 'T', 'الدخل المتوقع', 'Expected income', 'المساحة القابلة للبيع × سعر المتر.', 'Sellable area × price per m².', 1],
+    ['exit', 'p', 'رسوم وافي ونهاية المشروع', 'Wafi and exit fees', 'رسوم برنامج البيع على الخارطة (وافي) وأجر مدير الصندوق عند نهاية المشروع. نسبة من الدخل.', 'Fees of the off-plan sales programme (Wafi) and of the fund manager when the project ends. A share of the income.']]],
+  [['النتيجة', 'Result'], [
+    ['profit', 'T', 'الربح الصافي', 'Net profit', 'الدخل ناقص كل التكاليف والرسوم. هذا اللي يبقى في اليد.', 'Income minus all costs and fees. This is what is left.', 1],
+    ['margin', 'P', 'هامش الربح', 'Profit margin', 'من كل 100 ريال دخل، كم ريال يبقى ربحًا.', 'Out of every 100 riyals of income, how many stay as profit.'],
+    ['roi', 'P', 'العائد على المشروع (ROI)', 'Project return (ROI)', 'مقابل كل 100 ريال صرفتها، كم ريال ربحت فوقها.', 'For every 100 riyals spent, how many you earned on top.'],
+    ['yearly', 'P', 'العائد في السنة', 'Return per year', 'العائد على المشروع مقسوم على عدد السنوات.', 'The project return divided by the number of years.'],
+    ['even', 'U', 'أقل سعر متر يغطي التكلفة', 'Break-even price per m²', 'لو انباع المتر بهذا السعر ترجع كل التكاليف بدون زيادة. فوقه يبدأ الربح.', 'At this price per m² all costs come back with nothing extra. Above it, profit starts.']]],
+  // the owner only: figures of a private fund are not for a public page
+  [['من أين يأتي المبلغ؟ (لك فقط)', 'Where the money comes from (only you)'], [
+    ['late', 'p', 'مبالغ مؤجلة للمقاول', 'Held back from the contractor', 'جزء من حق المقاول تدفعه بعد ما يخلص شغله. نسبة من تكلفة البناء.', 'Part of the contractor’s pay, paid after the work is done. A share of the build cost.'],
+    ['offp', 'p', 'دفعات المشترين قبل التسليم', 'Buyers’ payments before handover', 'اللي يدفعه المشترون والمشروع لسه ينبني (البيع على الخارطة). نسبة من الدخل.', 'What buyers pay while the project is still being built (off-plan sales). A share of the income.'],
+    ['loanS', 'T', 'من البنك', 'From the bank', 'مبلغ التمويل من البنك، من قسم المصاريف.', 'The bank loan, from the expenses above.'],
+    ['eq', 'r', 'مال الملاك والمستثمرين', 'Owners’ and investors’ money', 'اللي لازم يدفعه الملاك والمستثمرون. إذا تركته فاضي نحسب الباقي اللي يحتاجه المشروع.', 'What owners and investors must put in. Leave it empty and we work out what the project still needs.'],
+    ['fund', 'T', 'مجموع المبالغ', 'All the money', 'كل المصادر الأربعة مع بعض.', 'All four sources together.', 1],
+    ['roe', 'P', 'العائد على مال الملاك (ROE)', 'Return on that money (ROE)', 'مقابل كل 100 ريال دفعها الملاك والمستثمرون، كم ريال ربح.', 'For every 100 riyals owners and investors put in, how many are profit.']]]];
+const HELP = { area: ['كم متر مربع الأرض.', 'How many square metres the land is.'], coverage: ['كم من الأرض ينبني عليه. 60٪ يعني 60 متر من كل 100 متر، والباقي يبقى فاضي.', 'How much of the land is built on. 60% means 60 of every 100 m²; the rest stays open.'], far: ['كم مرة تقدر تبني مساحة الأرض فوق بعض. 2 يعني تبني ضعف مساحة الأرض.', 'How many times the land area you may build. 2 means twice the land area.'], floors: ['كم دور في المبنى.', 'How many floors the building has.'], land: ['سعر الأرض كلها، مو سعر المتر.', 'The price of the whole plot, not per m².'],
+  aptCost: ['كم يكلف بناء متر الشقق مع التشطيب.', 'Cost to build one m² of apartments, finished.'], aptSale: ['بكم ينباع متر الشقة.', 'What one m² of apartment sells for.'], aptNet: ['من كل 100 متر مبني، كم متر شقق. الباقي ممرات ومصاعد.', 'Of every 100 built m², how many are apartments. The rest is corridors and lifts.'], vilCost: ['كم يكلف بناء متر الفيلا مع التشطيب.', 'Cost to build one m² of villa, finished.'], vilSale: ['بكم ينباع متر الفيلا.', 'What one m² of villa sells for.'], vilNet: ['من كل 100 متر مبني، كم متر داخل الفلل نفسها.', 'Of every 100 built m², how many are inside the villas.'],
+  brok: ['أجر الوسيط من ثمن البيع.', 'What the broker takes from the sale.'], permitUp: ['كم يزيد سعر الأرض لما تصير معها رخصة بناء جاهزة.', 'How much more the land is worth once it has a building licence.'], permitCost: ['تكلفة المخططات والرخصة لكل متر بناء.', 'Cost of drawings and licence for each built m².'], permitMonths: ['كم شهر تنتظر الرخصة.', 'How many months the licence takes.'], fee: ['رسم سنوي على الأرض الفاضية داخل المدينة. يوقف لما ينبني عليها.', 'A yearly fee on empty land in the city. It stops once the land is built on.'], aptRent: ['إيجار المتر من الشقة في السنة. شقة 100 متر × هذا الرقم = إيجارها السنوي.', 'Yearly rent of one m². A 100 m² flat × this figure = its yearly rent.'], vilRent: ['إيجار المتر من الفيلا في السنة.', 'Yearly rent of one m² of villa.'], rentOpex: ['صيانة وإدارة وأيام تكون فيها الشقق فاضية. من كل 100 ريال إيجار كم يروح.', 'Repairs, management and empty days: how much of every 100 riyals of rent goes.'], buildYears: ['كم سنة يأخذ البناء.', 'How many years building takes.'], hold: ['كم سنة تأخذ إيجار قبل ما تبيع.', 'How many years you collect rent before selling.'], alt: ['لو بعت الأرض اليوم وشغّلت فلوسها، كم تربح في السنة. نقارن به باقي الخيارات.', 'If you sold today and invested the money, what it earns a year. The other options are compared with it.'],
+  offCost: ['كم يكلف بناء متر المكاتب.', 'Cost to build one m² of offices.'], offRent: ['إيجار متر المكتب في السنة.', 'Yearly rent of one m² of office.'], offNet: ['من كل 100 متر مبني، كم متر يتأجر.', 'Of every 100 built m², how many can be let.'], offOcc: ['من كل 100 متر، كم متر مؤجر فعلًا. الباقي فاضي.', 'Of every 100 m², how many are really let.'], offOpex: ['مصاريف المبنى من كل 100 ريال إيجار: كهرباء ونظافة وصيانة.', 'Building costs out of every 100 riyals of rent: power, cleaning, repairs.'], offYield: ['كم يبي المشتري عائد سنوي من المبنى. كل ما زاد الرقم قلّت قيمة المبنى.', 'The yearly return a buyer wants. The higher it is, the less the building is worth.'], soft: ['مخططات ورخص ومبلغ للمفاجآت، من كل 100 ريال بناء.', 'Drawings, permits and a reserve, out of every 100 riyals of building.'], margin: ['كم تبي تربح من كل 100 ريال تصرفها.', 'How much you want to earn on every 100 riyals spent.'] };
+const qb = k => HELP[k] ? `<button type="button" class="q" aria-expanded="false" aria-label="${t('اشرح هذه الخانة', 'Explain this field')}">${t('؟', '?')}</button>` : '', qa = k => HELP[k] ? `<span class="qa" hidden>${t(...HELP[k])}</span>` : '';
+$('study').addEventListener('click', e => { const b = e.target.closest('.q'); if (!b) return; const x = b.closest('.fr,label.f').querySelector('.qa'); x.hidden = !x.hidden; b.setAttribute('aria-expanded', !x.hidden); });
+
+let fid = '', flist = '', fsave = null; const fdirty = new Set(); // plots typed on and not saved (for visitors: never saved)
+const finOwn = id => ({ ...fins[id], ...(num(studies[id]?.eq) && { eq: studies[id].eq }) });
+const finCalc = p => { const a = { ...Core.DEFAULTS, ...Core.LOCAL[p.da] }, vil = otype(p) === 'villas', area = num(p.area), gfa = num(p.far) ? area * num(p.far) : area * (num(p.coverage) || 60) / 100 * pfloors(p);
+  return Core.fin({ area, gfa, vil, ppm: landOf(p) / (area || 1), net: vil ? a.vilNet : a.aptNet, price: vil ? a.vilSale : a.aptSale }, Core.FILE[p.id], finOwn(p.id)); };
+const finNum = s => { s = s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[,٬\s]/g, ''); return s === '' ? null : /^\d*\.?\d+$|^\d+\.$/.test(s) ? +s : NaN; };
+const finTxt = (kind, x) => (+x).toLocaleString('en-US', { maximumFractionDigits: kind === 'p' || kind === 'y' ? 2 : 0 });
+const UNIT = { m: ['م²', 'm²'], u: ['ريال', 'SAR'], r: ['ريال', 'SAR'], p: ['%', '%'], y: ['سنة', 'yrs'], T: ['ريال', 'SAR'], M: ['م²', 'm²'], P: ['%', '%'], U: ['ريال', 'SAR'] };
+function finForm() { $('fin').innerHTML = ''; fid = flist = ''; }
+function finPick() { const ps = plots(), key = ps.map(p => p.id + pname(p)).join(); if (key === flist) return; flist = key; const p = ps.find(x => x.id === fid) || ps.find(x => x.id === sid) || ps[0]; p ? finShow(p) : ($('fin').innerHTML = '', fid = ''); }
+function finFresh() { const p = plots().find(x => x.id === fid); if (p) $('fin').contains(document.activeElement) ? finRun() : finShow(p); }
+function finShow(p) {
+  finFlush(); fid = p.id; const file = !!Core.FILE[p.id];
+  const row = ([k, kind, a, e, ha, he, sum]) => `<div class="fr ${/[A-Z]/.test(kind) ? 'T' : ''} ${sum ? 'sum' : ''}"><span class="l">${/[A-Z]/.test(kind) ? `<span>${t(a, e)}</span>` : `<label for="n-${k}">${t(a, e)}</label>`}<button type="button" class="q" aria-expanded="false" aria-label="${t('اشرح: ' + a, 'Explain: ' + e)}">${t('؟', '?')}</button></span><span class="v">${/[A-Z]/.test(kind) ? `<bdi dir="ltr" data-t="${k}" data-kind="${kind}"></bdi>` : `<input id="n-${k}" data-k="${k}" data-kind="${kind}" type="text" inputmode="decimal" dir="ltr" autocomplete="off">`}<small>${t(...UNIT[kind])}</small></span>${kind === 'p' ? `<span class="a">= <bdi dir="ltr" data-s="${k}"></bdi> ${t('ريال', 'SAR')}</span>` : ''}<span class="qa" hidden>${t(ha, he)}</span><span class="fn" data-n="${k}" hidden></span></div>`;
+  $('fin').innerHTML = `<h3>${t('أسعار وتكلفة', 'Prices and costs')}: ${esc(pname(p))}</h3><label class="f"><span>${t('اختر الأرض', 'Choose a plot')}</span><select id="n-plot">${plots().map(x => `<option value="${esc(x.id)}" ${x.id === p.id ? 'selected' : ''}>${esc(pname(x))}</option>`).join('')}</select></label>
+    <p>${t('غيّر أي رقم والنتيجة تتغير مباشرة. اضغط «؟» بجنب أي خانة لتعرف معناها.', 'Change any number and the result follows. Tap “?” beside a field to see what it means.')} ${file ? t('أرقام البداية من ملف دراسة مشروع المربع.', 'The starting figures come from the Al Murabba project file.') : t('أرقام البداية تقديرية: نسب ملف المربع نفسها، والبناء 2,000 ريال للمتر، وسعر البيع متوسط المدينة، ورسوم الصندوق 0 لأن ما فيه صندوق. ضع أرقام أرضك.', 'The starting figures are estimates: the Al Murabba file’s percentages, building at SAR 2,000 per m², city-average sale prices, and fund fees of 0 because there is no fund. Put in this plot’s own.')}</p>
+    <div class="ftop">${[['total', t('التكلفة كلها', 'Total cost')], ['rev', t('الدخل المتوقع', 'Expected income')], ['profit', t('الربح الصافي', 'Net profit')], ['roi', t('العائد (ROI)', 'Return (ROI)')]].map(([k, l]) => `<div><span>${l}</span><b data-top="${k}"></b></div>`).join('')}</div>
+    <div class="fgs">${FIN.slice(0, owner ? 6 : 5).map(g => `<section><h4>${t(...g[0])}</h4>${g[1].map(row).join('')}</section>`).join('')}</div>
+    <div class="act" style="margin-top:16px"><button type="button" class="btn sm" id="n-reset">${t('استعادة أرقام البداية', 'Restore the starting figures')}</button><span class="fst" id="n-st" role="status">${owner ? t('كل تغيير ينحفظ تلقائيًا.', 'Every change is saved by itself.') : t('تغييرك يظهر لك أنت فقط ولا ينحفظ.', 'Your changes are only on your screen and are not saved.')}</span></div>`;
+  $('n-plot').onchange = e => studyFor(plots().find(x => x.id === e.target.value));
+  $('n-reset').onclick = e => { const b = e.currentTarget; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = t('تأكيد: امسح تعديلاتي', 'Confirm: clear my changes'); return; } delete fins[fid]; if (studies[fid]?.eq && owner) { delete studies[fid].eq; } fdirty.add(fid); finSave(1); finShow(p); };
+  finRun();
+}
+function finRun() {
+  const p = plots().find(x => x.id === fid); if (!p) return; const box = $('fin'), v = finCalc(p), o = finOwn(fid), at = (a, f) => box.querySelectorAll(`[data-${a}]`).forEach(x => f(x, x.dataset[a]));
+  at('k', (x, k) => { if (x !== document.activeElement) x.value = finTxt(x.dataset.kind, v[k]); x.classList.toggle('on', o[k] !== undefined); });
+  at('t', (x, k) => x.textContent = x.dataset.kind === 'P' ? v[k].toFixed(1) : fmt(v[k])); at('s', (x, k) => x.textContent = fmt(v[k + 'S'])); at('top', (x, k) => x.innerHTML = k === 'roi' ? `<bdi dir="ltr">${v.roi.toFixed(1)}%</bdi>` : money(v[k]));
+  const note = (k, s) => { const x = box.querySelector(`[data-n="${k}"]`); if (x) { x.hidden = !s; if (x.innerHTML !== s) x.innerHTML = s; } }, site = landOf(p) / (num(p.area) || 1);
+  note('ppm', site && Math.abs(v.ppm / site - 1) > .005 ? t(`السعر المكتوب لهذه الأرض في الموقع: ${fmt(site)} ريال للمتر.`, `This plot is listed on the site at SAR ${fmt(site)} per m².`) : '');
+  note('flats', !num(p.far) && o.flats === undefined ? t('عامل البناء غير مسجل لهذه الأرض، فالمساحة هنا تقدير. صحّحها من الرخصة.', 'No floor area ratio is recorded for this plot, so this area is a guess. Correct it from the licence.') : '');
+  note('bua', Math.round(v.bua) !== Math.round(v.parts) ? `${t(`مجموع المساحات فوق ${fmt(v.parts)} م²، وهذا رقم مختلف.`, `The areas above add up to ${fmt(v.parts)} m², which is different.`)} <button type="button" data-fix="bua">${t('استخدم المجموع', 'Use the total')}</button>` : '');
+  note('eq', v.eq - v.need > 1 ? t(`المشروع يحتاج ${fmt(v.need)} ريال فقط بهذه الأرقام.`, `On these numbers the project needs only SAR ${fmt(v.need)}.`) : v.need - v.eq > 1 ? t(`المشروع يحتاج ${fmt(v.need)} ريال بهذه الأرقام.`, `On these numbers the project needs SAR ${fmt(v.need)}.`) : '');
+  note('profit', v.profit < 0 ? t(`بهذه الأسعار الدخل لا يغطي التكلفة. يغطيها إذا وصل سعر المتر ${fmt(v.even)} ريال.`, `At these prices income does not cover the cost. It would at SAR ${fmt(v.even)} per m².`) : '');
+}
+function finSet(k, x) { // null goes back to the starting figure
+  if (k === 'eq') { const { eq, ...s } = studies[fid] || {}; studies[fid] = x === null ? s : { ...s, eq: x }; } else { const { [k]: _, ...f } = fins[fid] || {}; fins[fid] = x === null ? f : { ...f, [k]: x }; }
+  fdirty.add(fid); finRun(); finSave(0, k === 'eq');
+}
+const finState = s => { if ($('n-st')) $('n-st').textContent = s; };
+function finSave(now, eq) {
+  if (!owner || !db || !rows.some(p => p.id === fid)) return; const id = fid; eq = eq || now || !!fsave?.eq; clearTimeout(fsave?.t);
+  const run = async () => { fsave = null; const n = JSON.stringify(fins[id] || {});
+    try { await db.doc('fin/' + id).set({ v: JSON.parse(n) }); if (eq && studies[id]) await db.doc('studies/' + id).set(JSON.parse(JSON.stringify(studies[id]))); if (n === JSON.stringify(fins[id] || {}) && !fsave) fdirty.delete(id); if (id === fid) finState(t('انحفظ.', 'Saved.')); }
+    catch (x) { console.error(x); toast(t('لم يُحفظ التغيير. حاول مرة أخرى.', 'The change was not saved. Try again.')); if (id === fid) finState(t('لم يُحفظ آخر تغيير.', 'The last change was not saved.')); } };
+  fsave = { run, eq, t: setTimeout(run, now ? 0 : 900) }; finState(t('جارٍ الحفظ…', 'Saving…'));
+}
+function finFlush() { if (fsave) { clearTimeout(fsave.t); fsave.run(); } }
+addEventListener('pagehide', finFlush);
+$('fin').addEventListener('input', e => { const x = e.target, k = x.dataset.k; if (!k) return; const n = finNum(x.value), bad = n !== null && (Number.isNaN(n) || (x.dataset.kind === 'p' && n > 100)); x.setAttribute('aria-invalid', bad); if (!bad) finSet(k, n); });
+$('fin').addEventListener('focusin', e => { const x = e.target; if (x.dataset.k) { x.value = x.value.replace(/,/g, ''); x.select(); } });
+$('fin').addEventListener('focusout', e => { const x = e.target; if (x.dataset.k) { x.removeAttribute('aria-invalid'); setTimeout(finRun); } });
+$('fin').addEventListener('click', e => { if (e.target.closest('[data-fix]')) finSet('bua', finCalc(plots().find(x => x.id === fid)).parts); });
+
 /* ---------- start ---------- */
 function start(d) {
   if (d?.S) { S = { ...S, ...d.S }; sid = d.sid || ''; } setLang(); setTimeout(start3D, 30);
@@ -387,11 +502,12 @@ async function data() {
   const late = setTimeout(() => { if (state === 'loading') { state = 'slow'; render(); } }, 10000), use = n => window.claude?.use ? window.claude.use(n).catch(() => null) : null;
   const [u, b] = await Promise.all([use('user'), use('db')]); owner = !!(await u?.canEdit()); db = b;
   if (!db) { // signed-out visitors cannot read the database: they get the last published copy
-    clearTimeout(late); const c = await fetch('published.json').then(r => r.json()).catch(() => ({})); rows = c.plots || []; settings = { phone: Core.phone(c.phone) }; state = 'none'; return render(); }
+    clearTimeout(late); const c = await fetch('published.json').then(r => r.json()).catch(() => ({})); rows = c.plots || []; fins = c.fin || {}; settings = { phone: Core.phone(c.phone) }; state = 'none'; return render(); }
   const fail = e => { clearTimeout(late); console.error(e); if (state === 'loading') state = 'slow'; render(); };
   db.collection('plots').onSnapshot(s => { rows = s.docs.map(x => ({ ...x.data(), id: x.id })); if (rows.length || !s.metadata.fromCache) { clearTimeout(late); state = 'ready'; } render(); }, fail);
   db.doc('site/settings').onSnapshot(s => { settings = { phone: Core.phone(s.data()?.phone) }; render(); }, () => {});
-  db.collection('studies').onSnapshot(s => { studies = Object.fromEntries(s.docs.map(x => [x.id, x.data()])); render(); }, () => {});
+  db.collection('fin').onSnapshot(s => { fins = { ...Object.fromEntries(s.docs.map(x => [x.id, { ...x.data().v }])), ...Object.fromEntries([...fdirty].filter(i => fins[i]).map(i => [i, fins[i]])) }; finFresh(); }, () => {});
+  db.collection('studies').onSnapshot(s => { studies = Object.fromEntries(s.docs.map(x => [x.id, x.data()])); render(); finFresh(); }, () => {});
 }
 const hot = window.claude?.hot; hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
 }
