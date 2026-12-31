@@ -56,7 +56,7 @@ function setLang() {
   doc.lang = en ? 'en' : 'ar'; doc.dir = en ? 'ltr' : 'rtl'; texts.forEach(([e, a, b]) => e.textContent = t(a, b));
   document.querySelectorAll('#fam button').forEach(b => b.setAttribute('aria-pressed', b.dataset.site === who));
   document.title = (who === 'A' ? '' : t(`أراضي ${who} | `, `${who} plots | `)) + t('أكزان للاستثمار والتطوير العقاري', 'Akzan Real Estate Investment & Development'); $('lang').textContent = t('EN', 'ع'); $('lang').lang = t('en', 'ar'); $('lang').setAttribute('aria-label', t('Switch to English', 'التحويل إلى العربية'));
-  $('world').setAttribute('aria-label', t('مبنى ثلاثي الأبعاد على أرض في الرياض', '3D building on a plot in Riyadh')); $('styleImg').alt = t('مبنى بطابع أكزان: واجهة من الحجر الأبيض مع ألواح خشبية ونوافذ بإطارات سوداء وبرجولات على السطح، بين أشجار النخيل', 'A building in the Akzan style: a white stone facade with wood slat panels, black-framed windows and roof pergolas, among palm trees'); $('map').setAttribute('aria-label', t('خريطة أحياء الرياض', 'Map of Riyadh districts')); $('dx').setAttribute('aria-label', t('إغلاق', 'Close')); $('types').setAttribute('aria-label', t('نوع المبنى', 'Building type'));
+  $('world').setAttribute('aria-label', t('مبنى ثلاثي الأبعاد على أرض في الرياض', '3D building on a plot in Riyadh')); $('styleImg').alt = t('مبنى بطابع أكزان: واجهة من الحجر الأبيض مع ألواح خشبية ونوافذ بإطارات سوداء وبرجولات على السطح، بين أشجار النخيل', 'A building in the Akzan style: a white stone facade with wood slat panels, black-framed windows and roof pergolas, among palm trees'); $('design').alt = t('برجان بلون الطين النجدي وشرائط زجاج متموجة فيها نباتات، بينهما مبنى من 3 أدوار', 'Two clay-coloured Najdi towers with wavy planted strips of glass and a 3-storey building between them'); $('map').setAttribute('aria-label', t('خريطة أحياء الرياض', 'Map of Riyadh districts')); $('dx').setAttribute('aria-label', t('إغلاق', 'Close')); $('types').setAttribute('aria-label', t('نوع المبنى', 'Building type'));
   const keep = (id, o) => { const v = $(id).value; $(id).innerHTML = o.map(([k, l]) => `<option value="${k}">${l}</option>`).join(''); $(id).value = v || o[0][0]; };
   keep('fuse', [['all', t('الكل', 'All')], ...Object.keys(USE).map(k => [k, nm(USE, k)])]); keep('sort', [['new', t('الأحدث', 'Newest')], ['big', t('الأكبر مساحة', 'Largest')], ['low', t('الأقل سعرًا', 'Lowest price')]]);
   studyForm(); hero(); sunLabel(); render(); layout();
@@ -99,6 +99,7 @@ function onPick(i) {
 }
 function tagMove() { const a = !$('tag').hidden && World.anchor(); if (!a) return; const g = $('tag'), w = $('hero').clientWidth, W = g.offsetWidth; g.style.transform = `translate(${Math.max(10, Math.min(w - W - 10, a.x + 30))}px,${Math.max(80, a.y - g.offsetHeight / 2)}px)`; }
 function layout() { // keep the building in the part of the hero the text leaves free
+  $('hero').classList.toggle('pic', who === 'A' && $('kit').hidden && (!cur.plot || cur.plot.id === 'land01'));
   if (!alive) return; const h = $('hero').getBoundingClientRect();
   if (innerWidth > 820) return World.layout({ x: en ? -.2 : .2, y: -.015, v: .72, w: .5 });
   const a = document.querySelector('.top').getBoundingClientRect().bottom - h.top, b = document.querySelector('.ctl').getBoundingClientRect().top - h.top, c = (a + b) / 2 / h.height;
