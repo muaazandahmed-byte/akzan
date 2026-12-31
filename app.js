@@ -509,7 +509,7 @@ async function data() {
   const late = setTimeout(() => { if (state === 'loading') { state = 'slow'; render(); } }, 10000), use = n => window.claude?.use ? window.claude.use(n).catch(() => null) : null;
   const [u, b] = await Promise.all([use('user'), use('db')]); owner = !!(await u?.canEdit()); db = b;
   if (!db) { // signed-out visitors cannot read the database: they get the last published copy
-    clearTimeout(late); const c = await fetch('published.json?v=07a04fc3').then(r => r.json()).catch(() => ({})); rows = c.plots || []; fins = c.fin || {}; settings = { phone: Core.phone(c.phone) }; state = 'none'; return render(); }
+    clearTimeout(late); const c = await fetch('published.json?v=d0e25a2e').then(r => r.json()).catch(() => ({})); rows = c.plots || []; fins = c.fin || {}; settings = { phone: Core.phone(c.phone) }; state = 'none'; return render(); }
   const fail = e => { clearTimeout(late); console.error(e); if (state === 'loading') state = 'slow'; render(); };
   db.collection('plots').onSnapshot(s => { rows = s.docs.map(x => ({ ...x.data(), id: x.id })); if (rows.length || !s.metadata.fromCache) { clearTimeout(late); state = 'ready'; } render(); }, fail);
   db.doc('site/settings').onSnapshot(s => { settings = { phone: Core.phone(s.data()?.phone) }; render(); }, () => {});
