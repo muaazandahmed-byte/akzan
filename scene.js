@@ -147,7 +147,7 @@ window.World = (() => {
   const glow = (c, d, n, o = {}) => { const m = new T.MeshStandardMaterial({ color: 0x120c08, emissive: C(c), ...o }); m.userData.glow = [d, n]; return m; };
 
   /* ---------- buildings ---------- */
-  // One house style for every type, after the Luluat Al-Omran render: white stone frame, black window
+  // One house style for every type, after the Akzan render: white stone frame, black window
   // surrounds, full-height wood-slat panels, glass balconies under black pergolas with cream shades, warm uplights.
   const FH = { office: 4.1, apts: 3.5, villas: 3.6 };
   const pick = (x, y, z, w, h, d, info) => { const p = new T.Mesh(unit, mats.stone); p.visible = false; p.position.set(x, y + h / 2, z); p.scale.set(w, h, d); p.userData = info; plot.add(p); picks.push(p); };

@@ -12,7 +12,7 @@ const Prices = (() => {
     const view = () => {
       const R = Stable.panel(el, L, open, E, false), bar = el.querySelector('.ed'); Sheet.wire(el, R, SRC);
       if (can) { bar.innerHTML = '<button type="button">غيّر الأسعار</button><p role="status"></p>'; bar.firstChild.onclick = edit; bar.lastChild.textContent = note || (store.get()?.at === (E.at || 0) ? 'عندك تعديلات ما انحفظت. اضغط الزر وكمّلها.' : 'الزر يظهر لك أنت فقط.'); }
-      else if (host === self && parent !== self) bar.innerHTML = `<p>هذه أسعار التقدير الأول. <a href="${SITE}" target="_blank" rel="noopener">غيّر الأسعار من موقع لؤلؤة العمران</a></p>`;
+      else if (host === self && parent !== self) bar.innerHTML = `<p>هذه أسعار التقدير الأول. <a href="${SITE}" target="_blank" rel="noopener">غيّر الأسعار من موقع أكزان</a></p>`;
     };
     function edit() {
       const old = store.get(), draft = old?.at === (E.at || 0) ? old.typed : {}, R = Stable.panel(el, L, open, E, true), bar = el.querySelector('.ed'), at = E.at || 0; note = '';
