@@ -247,7 +247,7 @@ function detail(p) {
   open(pname(p), `<div data-p="${plots().indexOf(p)}"><p style="font-size:18px">${esc(pdist(p))}${badge(p)}</p>${CTX[p.id] ? `<div class="ctx"><b>${t('ماذا حولها', 'Around it')}</b><p>${CTX[p.id][0]}</p><b>${t('ماذا نقترح', 'What we suggest')}</b><p>${CTX[p.id][1]}</p></div>` : ''}${file}
     <table style="margin:14px 0"><tbody><tr><th>${t('المساحة', 'Area')}</th><td>${m2(num(p.area))}</td></tr>${price(p) ? `<tr><th>${t('السعر', 'Price')}</th><td>${ownPrice(p) || price(p)}</td></tr>` : ''}${facts(p).map(f => `<tr><th>${f[0]}</th><td>${f[1]}</td></tr>`).join('')}${p.license ? `<tr><th>${t('رقم ترخيص الإعلان العقاري', 'Advertising licence number')}</th><td><bdi>${esc(p.license)}</bdi></td></tr>` : ''}</tbody></table>
     ${p.note ? `<p style="white-space:pre-line;margin-bottom:16px">${esc(p.note)}</p>` : ''}${mine.length ? `<div class="sample"><b>${t('بيانات الأرض', 'Plot records')}</b><table><tbody>${mine.map(f => `<tr><th>${f[0]}</th><td>${f[1]}</td></tr>`).join('')}</tbody></table></div>` : ''}${owner && !p.sample && !p.license ? `<p class="sample">${t('أضف رقم ترخيص الإعلان من الهيئة العامة للعقار قبل نشر هذه الأرض.', 'Add the REGA advertising licence number before you publish this plot.')}</p>` : ''}
-    <div class="act">${file ? '' : `<button class="btn full" data-do="show">${t('شاهد المبنى عليها', 'See it built')}</button>${mallBtn(p)}${PDFS[p.id] ? `<a class="btn" href="${PDFS[p.id]}" download>${t('تنزيل الدراسة PDF', 'Download the study (PDF)')}</a>` : ''}${planBtn(p)}${sv}`}${p.status === 'sold' || !STATUS[p.status] ? '' : waBtn(ask(p), t('اسأل على واتساب', 'Ask on WhatsApp'))}${c ? `<a class="btn" href="https://www.google.com/maps?q=${c[0]},${c[1]}" target="_blank" rel="noopener">${exact ? t('الموقع على الخريطة', 'Open in Maps') : t('الحي على الخريطة', 'District in Maps')}</a>` : ''}${amanaBtn(p)}<button class="btn" data-do="study">${t('ادرسها', 'Study it')}</button></div></div>`);
+    <div class="act">${file ? '' : `<button class="btn full" data-do="show">${t('شاهد المبنى عليها', 'See it built')}</button>${sv}${mallBtn(p)}${PDFS[p.id] ? `<a class="btn" href="${PDFS[p.id]}" download>${t('تنزيل الدراسة PDF', 'Download the study (PDF)')}</a>` : ''}${planBtn(p)}`}${p.status === 'sold' || !STATUS[p.status] ? '' : waBtn(ask(p), t('اسأل على واتساب', 'Ask on WhatsApp'))}${c ? `<a class="btn" href="https://www.google.com/maps?q=${c[0]},${c[1]}" target="_blank" rel="noopener">${exact ? t('الموقع على الخريطة', 'Open in Maps') : t('الحي على الخريطة', 'District in Maps')}</a>` : ''}${amanaBtn(p)}<button class="btn" data-do="study">${t('ادرسها', 'Study it')}</button></div></div>`);
 }
 $('cmpgo').onclick = () => {
   const l = plots().filter(p => cmp.has(p.id)), line = (h, f) => `<tr><th>${h}</th>${l.map(p => `<td>${f(p) || '–'}</td>`).join('')}</tr>`;
@@ -501,7 +501,7 @@ $('fin').addEventListener('click', e => { if (e.target.closest('[data-fix]')) fi
 /* ---------- start ---------- */
 function start(d) {
   if (d?.S) { S = { ...S, ...d.S }; sid = d.sid || ''; } setLang(); setTimeout(start3D, 30);
-  fetch('districts.json').then(r => r.json()).then(j => { D = j; drawMap(); render(); if (d?.form) plotForm(rows.find(p => p.id === d.id) || (d.id ? { id: d.id } : {}), d.form); }).catch(() => $('where').textContent = t('تعذّر تحميل الخريطة.', 'The map could not be loaded.'));
+  fetch('districts.json?v=d14567dc').then(r => r.json()).then(j => { D = j; drawMap(); render(); if (d?.form) plotForm(rows.find(p => p.id === d.id) || (d.id ? { id: d.id } : {}), d.form); }).catch(() => $('where').textContent = t('تعذّر تحميل الخريطة.', 'The map could not be loaded.'));
   window.claude?.hot?.snapshot?.(() => ({ S, sid, id: editId, form: $('pf') ? Object.fromEntries([...$('pf').elements].filter(e => e.id.startsWith('f-')).map(e => [e.id, e.type === 'checkbox' ? e.checked : e.value])) : null }));
   data();
 }
@@ -509,7 +509,7 @@ async function data() {
   const late = setTimeout(() => { if (state === 'loading') { state = 'slow'; render(); } }, 10000), use = n => window.claude?.use ? window.claude.use(n).catch(() => null) : null;
   const [u, b] = await Promise.all([use('user'), use('db')]); owner = !!(await u?.canEdit()); db = b;
   if (!db) { // signed-out visitors cannot read the database: they get the last published copy
-    clearTimeout(late); const c = await fetch('published.json').then(r => r.json()).catch(() => ({})); rows = c.plots || []; fins = c.fin || {}; settings = { phone: Core.phone(c.phone) }; state = 'none'; return render(); }
+    clearTimeout(late); const c = await fetch('published.json?v=07a04fc3').then(r => r.json()).catch(() => ({})); rows = c.plots || []; fins = c.fin || {}; settings = { phone: Core.phone(c.phone) }; state = 'none'; return render(); }
   const fail = e => { clearTimeout(late); console.error(e); if (state === 'loading') state = 'slow'; render(); };
   db.collection('plots').onSnapshot(s => { rows = s.docs.map(x => ({ ...x.data(), id: x.id })); if (rows.length || !s.metadata.fromCache) { clearTimeout(late); state = 'ready'; } render(); }, fail);
   db.doc('site/settings').onSnapshot(s => { settings = { phone: Core.phone(s.data()?.phone) }; render(); }, () => {});
